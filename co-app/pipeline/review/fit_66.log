@@ -1,0 +1,95 @@
+== params: {"buoy_f13":0.35,"jet_cap_away":0}
+  TN1637 S1  0.9m upwind, exhaust toward      NIST  142.0 ours   156.9  x1.10
+  TN1637 S2  0.9m upwind, exhaust away        NIST  134.0 ours   170.5  x1.27
+  TN1637 S5  4.6m upwind                      NIST   21.0 ours    25.4  x1.21
+  TN1637 Fig7 0.9m upwind, 0.05 m2 window     NIST  129.0 ours   154.0  x1.19
+  TN1637 Fig7 4.6m upwind, 0.05 m2 window     NIST   19.0 ours    25.0  x1.32
+  TN1637 Fig7 7.6m upwind                     NIST    3.0 ours     5.1  x1.71
+  TN1637 Fig7 0.9m downwind                   NIST    1.0 ours     0.0  x0.00
+  TN1637 Fig7 4.6m downwind                   NIST    1.0 ours     0.0  x0.00
+  TN1637 Fig8 0.9m, 1 m/s                     NIST  695.0 ours  1049.1  x1.51
+  TN1637 Fig8 0.9m, 1 m/s, dT=-20C            NIST  715.0 ours   883.6  x1.24
+  TN1637 Fig8 0.9m, 1 m/s, dT=+10C            NIST   15.0 ours   980.3  x65.35  [w=0]
+  TN1637 Fig8 0.9m, 10 m/s                    NIST   75.0 ours    74.9  x1.00
+  TN1637 Fig8 4.6m, 1 m/s                     NIST   85.0 ours    66.5  x0.78
+  TN1637 Fig8 4.6m, 1 m/s, dT=-20C            NIST   89.0 ours    62.0  x0.70
+  TN1637 Fig8 4.6m, 10 m/s                    NIST   20.0 ours    14.3  x0.72
+  TN1637 Fig8 7.6m, 1 m/s                     NIST   12.0 ours    13.2  x1.10
+  TN1637 Fig8 7.6m, 10 m/s                    NIST    3.0 ours     2.9  x0.98
+  TN1637 Fig8 0.9m, 1 m/s, wind 30deg off     NIST    3.0 ours   657.5  x219.16  [w=0]
+  TN1637 Fig8 0.9m, 10 m/s, wind 30deg off    NIST    3.0 ours    45.6  x15.19  [w=0]
+  TN1637 Fig8 4.6m, 1 m/s, wind 30deg off     NIST    3.0 ours    52.8  x17.61  [w=0]
+  TN1666 S1  T d= 1.8 U= 1          NIST   1400 ours  1287.0  x0.92
+  TN1666 S2  T d= 4.6 U= 1          NIST    468 ours   150.1  x0.32
+  TN1666 S3  T d= 9.1 U= 1          NIST     13 ours    13.7  x1.05
+  TN1666 S4  T d=10.7 U= 1          NIST      3 ours     8.8  x2.94
+  TN1666 S5  T d= 1.8 U= 5          NIST   1400 ours   416.0  x0.30
+  TN1666 S6  T d= 4.6 U= 5          NIST   1310 ours    68.1  x0.05
+  TN1666 S7  T d= 9.1 U= 5          NIST    141 ours     5.4  x0.04
+  TN1666 S8  T d=10.7 U= 5          NIST    117 ours     3.3  x0.03
+  TN1666 S9  T d= 1.8 U=10          NIST    305 ours   218.9  x0.72
+  TN1666 S10 T d= 4.6 U=10          NIST     32 ours    39.2  x1.23
+  TN1666 S11 T d= 9.1 U=10          NIST     46 ours     3.1  x0.07
+  TN1666 S12 T d=10.7 U=10          NIST     62 ours     1.9  x0.03
+  TN1666 S25 A d= 1.8 U= 1          NIST    110 ours   383.1  x3.48
+  TN1666 S26 A d= 4.6 U= 1          NIST      3 ours    92.1  x30.69
+  TN1666 S27 A d= 9.1 U= 1          NIST     17 ours    10.7  x0.63
+  TN1666 S28 A d=10.7 U= 1          NIST      2 ours     7.1  x3.57
+  TN1666 S29 A d= 1.8 U= 5          NIST    224 ours   173.5  x0.77
+  TN1666 S30 A d= 4.6 U= 5          NIST     97 ours    39.5  x0.41
+  TN1666 S31 A d= 9.1 U= 5          NIST    107 ours     4.0  x0.04
+  TN1666 S32 A d=10.7 U= 5          NIST     84 ours     2.5  x0.03
+  TN1666 S33 A d= 1.8 U=10          NIST     21 ours    99.1  x4.72
+  TN1666 S34 A d= 4.6 U=10          NIST     33 ours    22.8  x0.69
+  TN1666 S35 A d= 9.1 U=10          NIST     31 ours     2.3  x0.07
+  TN1666 S36 A d=10.7 U=10          NIST     44 ours     1.4  x0.03
+  rms log error: TN1637 fitted cases 0.293 | TN1666 (DH-B_(2)) 2.092
+NM: loss 23.6309 after 249 iters
+NM: loss 17.6342 after 249 iters
+== JOINT FIT
+  TN1637 S1  0.9m upwind, exhaust toward      NIST  142.0 ours    40.5  x0.28
+  TN1637 S2  0.9m upwind, exhaust away        NIST  134.0 ours    50.8  x0.38
+  TN1637 S5  4.6m upwind                      NIST   21.0 ours    32.3  x1.54
+  TN1637 Fig7 0.9m upwind, 0.05 m2 window     NIST  129.0 ours    42.0  x0.33
+  TN1637 Fig7 4.6m upwind, 0.05 m2 window     NIST   19.0 ours    33.5  x1.76
+  TN1637 Fig7 7.6m upwind                     NIST    3.0 ours    30.3  x10.09
+  TN1637 Fig7 0.9m downwind                   NIST    1.0 ours     0.0  x0.01
+  TN1637 Fig7 4.6m downwind                   NIST    1.0 ours     0.0  x0.00
+  TN1637 Fig8 0.9m, 1 m/s                     NIST  695.0 ours   345.6  x0.50
+  TN1637 Fig8 0.9m, 1 m/s, dT=-20C            NIST  715.0 ours   306.1  x0.43
+  TN1637 Fig8 0.9m, 1 m/s, dT=+10C            NIST   15.0 ours   322.0  x21.47  [w=0]
+  TN1637 Fig8 0.9m, 10 m/s                    NIST   75.0 ours    19.3  x0.26
+  TN1637 Fig8 4.6m, 1 m/s                     NIST   85.0 ours   440.5  x5.18
+  TN1637 Fig8 4.6m, 1 m/s, dT=-20C            NIST   89.0 ours   370.3  x4.16
+  TN1637 Fig8 4.6m, 10 m/s                    NIST   20.0 ours    13.3  x0.67
+  TN1637 Fig8 7.6m, 1 m/s                     NIST   12.0 ours    89.1  x7.43
+  TN1637 Fig8 7.6m, 10 m/s                    NIST    3.0 ours    11.7  x3.91
+  TN1637 Fig8 0.9m, 1 m/s, wind 30deg off     NIST    3.0 ours   213.7  x71.23  [w=0]
+  TN1637 Fig8 0.9m, 10 m/s, wind 30deg off    NIST    3.0 ours    12.6  x4.19  [w=0]
+  TN1637 Fig8 4.6m, 1 m/s, wind 30deg off     NIST    3.0 ours   280.5  x93.50  [w=0]
+  TN1666 S1  T d= 1.8 U= 1          NIST   1400 ours  1333.7  x0.95
+  TN1666 S2  T d= 4.6 U= 1          NIST    468 ours   289.8  x0.62
+  TN1666 S3  T d= 9.1 U= 1          NIST     13 ours    22.9  x1.76
+  TN1666 S4  T d=10.7 U= 1          NIST      3 ours    16.2  x5.40
+  TN1666 S5  T d= 1.8 U= 5          NIST   1400 ours   351.8  x0.25
+  TN1666 S6  T d= 4.6 U= 5          NIST   1310 ours   233.4  x0.18
+  TN1666 S7  T d= 9.1 U= 5          NIST    141 ours    86.8  x0.62
+  TN1666 S8  T d=10.7 U= 5          NIST    117 ours    63.2  x0.54
+  TN1666 S9  T d= 1.8 U=10          NIST    305 ours   172.0  x0.56
+  TN1666 S10 T d= 4.6 U=10          NIST     32 ours   120.6  x3.77
+  TN1666 S11 T d= 9.1 U=10          NIST     46 ours    54.5  x1.18
+  TN1666 S12 T d=10.7 U=10          NIST     62 ours    42.1  x0.68
+  TN1666 S25 A d= 1.8 U= 1          NIST    110 ours    87.8  x0.80
+  TN1666 S26 A d= 4.6 U= 1          NIST      3 ours    30.7  x10.22
+  TN1666 S27 A d= 9.1 U= 1          NIST     17 ours    13.1  x0.77
+  TN1666 S28 A d=10.7 U= 1          NIST      2 ours    10.3  x5.17
+  TN1666 S29 A d= 1.8 U= 5          NIST    224 ours   212.1  x0.95
+  TN1666 S30 A d= 4.6 U= 5          NIST     97 ours   117.0  x1.21
+  TN1666 S31 A d= 9.1 U= 5          NIST    107 ours    48.6  x0.45
+  TN1666 S32 A d=10.7 U= 5          NIST     84 ours    36.9  x0.44
+  TN1666 S33 A d= 1.8 U=10          NIST     21 ours   119.2  x5.68
+  TN1666 S34 A d= 4.6 U=10          NIST     33 ours    74.0  x2.24
+  TN1666 S35 A d= 9.1 U=10          NIST     31 ours    35.8  x1.16
+  TN1666 S36 A d=10.7 U=10          NIST     44 ours    28.4  x0.65
+  rms log error: TN1637 fitted cases 1.159 | TN1666 (DH-B_(2)) 0.902
+{"wall_gain": 10.4506, "ww_frac": 0.9406, "k_pool_u": 3.0, "sigz_a": 0.03, "sigth_a": 0.03, "buoy_f13": 0.2832, "jet_len": 2.3484, "ww_pow": 1.5113}

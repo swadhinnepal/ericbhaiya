@@ -1,0 +1,29 @@
+fit pair_AH-A_AH-C families=4 rows=1152807 trees=377 15.6s
+fit pair_AH-A_DH-A families=4 rows=1330641 trees=377 18.0s
+fit pair_AH-A_DH-B families=4 rows=1171083 trees=377 16.2s
+fit pair_AH-A_DH-C families=4 rows=1395126 trees=377 20.2s
+fit pair_AH-A_MH-A families=4 rows=1520499 trees=377 22.6s
+fit pair_AH-C_DH-A families=4 rows=1223813 trees=377 17.4s
+fit pair_AH-C_DH-B families=4 rows=1064255 trees=377 14.9s
+fit pair_AH-C_DH-C families=4 rows=1288298 trees=377 18.1s
+fit pair_AH-C_MH-A families=4 rows=1413671 trees=377 19.8s
+fit pair_DH-A_DH-B families=4 rows=1242089 trees=377 15.2s
+fit pair_DH-A_DH-C families=4 rows=1466132 trees=377 18.6s
+fit pair_DH-A_MH-A families=4 rows=1591505 trees=377 21.7s
+fit pair_DH-B_DH-C families=4 rows=1306574 trees=377 19.1s
+fit pair_DH-B_MH-A families=4 rows=1431947 trees=377 19.2s
+fit pair_DH-C_MH-A families=4 rows=1655990 trees=377 23.4s
+pairs done 315s
+fit outer_AH-A families=5 rows=1642539 trees=377 23.1s
+AH-A {'1.0': {'m9': 73.18776690158576, 'n_calib_spots': 3874, 'allowed_misses': 3}, '0.15': {'m9': 126.78618591587738, 'n_calib_spots': 584, 'allowed_misses': 0}} 341s
+fit outer_AH-C families=5 rows=1535711 trees=377 20.0s
+AH-C {'1.0': {'m9': 60.22160892982424, 'n_calib_spots': 3719, 'allowed_misses': 3}, '0.15': {'m9': 124.9978444975154, 'n_calib_spots': 530, 'allowed_misses': 0}} 364s
+fit outer_DH-A families=5 rows=1713545 trees=377 21.0s
+DH-A {'1.0': {'m9': 66.45661563412897, 'n_calib_spots': 3744, 'allowed_misses': 3}, '0.15': {'m9': 150.00107549958403, 'n_calib_spots': 567, 'allowed_misses': 0}} 388s
+fit outer_DH-B families=5 rows=1553987 trees=377 21.0s
+DH-B {'1.0': {'m9': 56.045810461716684, 'n_calib_spots': 3451, 'allowed_misses': 3}, '0.15': {'m9': 139.65463981078204, 'n_calib_spots': 473, 'allowed_misses': 0}} 412s
+fit outer_DH-C families=5 rows=1778030 trees=377 22.2s
+DH-C {'1.0': {'m9': 65.98643195537836, 'n_calib_spots': 4069, 'allowed_misses': 4}, '0.15': {'m9': 181.43498100199741, 'n_calib_spots': 592, 'allowed_misses': 0}} 437s
+fit outer_MH-A families=5 rows=1903403 trees=377 24.8s
+MH-A {'1.0': {'m9': 56.19063898620752, 'n_calib_spots': 4273, 'allowed_misses': 4}, '0.15': {'m9': 146.36247343092697, 'n_calib_spots': 644, 'allowed_misses': 0}} 465s
+done 464.94522070884705

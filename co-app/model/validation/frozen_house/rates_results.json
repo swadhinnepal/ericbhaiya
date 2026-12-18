@@ -1,0 +1,3800 @@
+{
+ "note": "post-hoc, not pre-registered; see scripts/frozen_rates_eval.py docstring",
+ "m9_used": {
+  "3.0": 132.271,
+  "1.5": 132.271,
+  "1.0": 67.774,
+  "0.45": 132.271,
+  "0.225": 132.271,
+  "0.15": 132.271
+ },
+ "band_turns_deg": {
+  "30.0": [
+   -41.25,
+   -33.0,
+   -24.75,
+   -16.5,
+   -8.25,
+   8.25,
+   16.5,
+   24.75,
+   33.0,
+   41.25
+  ],
+  "0.0": [
+   -11.25,
+   -5.625,
+   5.625,
+   11.25
+  ]
+ },
+ "n_candidate_cases_recomputed": 9877,
+ "tables": {
+  "q3|merge0|shipping_rule": {
+   "<9": {
+    "n": 31125,
+    "RED": 6905,
+    "YELLOW": 20163,
+    "GREEN": 4057
+   },
+   "9-70": {
+    "n": 14063,
+    "RED": 9285,
+    "YELLOW": 4778,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 14812,
+    "RED": 14224,
+    "YELLOW": 588,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0676,
+   "green_share_of_lt9": 0.1303,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q3|merge0|+band_north0": {
+   "<9": {
+    "n": 31125,
+    "RED": 6905,
+    "YELLOW": 21311,
+    "GREEN": 2909
+   },
+   "9-70": {
+    "n": 14063,
+    "RED": 9285,
+    "YELLOW": 4778,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 14812,
+    "RED": 14224,
+    "YELLOW": 588,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0485,
+   "green_share_of_lt9": 0.0935,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q3|merge0|+band_north30": {
+   "<9": {
+    "n": 31125,
+    "RED": 6905,
+    "YELLOW": 22962,
+    "GREEN": 1258
+   },
+   "9-70": {
+    "n": 14063,
+    "RED": 9285,
+    "YELLOW": 4778,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 14812,
+    "RED": 14224,
+    "YELLOW": 588,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.021,
+   "green_share_of_lt9": 0.0404,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q3|merge0|+house_blocks": {
+   "<9": {
+    "n": 31125,
+    "RED": 6905,
+    "YELLOW": 23477,
+    "GREEN": 743
+   },
+   "9-70": {
+    "n": 14063,
+    "RED": 9285,
+    "YELLOW": 4778,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 14812,
+    "RED": 14224,
+    "YELLOW": 588,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0124,
+   "green_share_of_lt9": 0.0239,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q3|merge0|+house_blocks+band_north0": {
+   "<9": {
+    "n": 31125,
+    "RED": 6905,
+    "YELLOW": 23660,
+    "GREEN": 560
+   },
+   "9-70": {
+    "n": 14063,
+    "RED": 9285,
+    "YELLOW": 4778,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 14812,
+    "RED": 14224,
+    "YELLOW": 588,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0093,
+   "green_share_of_lt9": 0.018,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q3|merge0|+house_blocks+band_north30": {
+   "<9": {
+    "n": 31125,
+    "RED": 6905,
+    "YELLOW": 23972,
+    "GREEN": 248
+   },
+   "9-70": {
+    "n": 14063,
+    "RED": 9285,
+    "YELLOW": 4778,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 14812,
+    "RED": 14224,
+    "YELLOW": 588,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0041,
+   "green_share_of_lt9": 0.008,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q3|merge0|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 31125,
+    "RED": 6905,
+    "YELLOW": 23101,
+    "GREEN": 1119
+   },
+   "9-70": {
+    "n": 14063,
+    "RED": 9285,
+    "YELLOW": 4778,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 14812,
+    "RED": 14224,
+    "YELLOW": 588,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0186,
+   "green_share_of_lt9": 0.036,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q1.5|merge0|shipping_rule": {
+   "<9": {
+    "n": 36391,
+    "RED": 7285,
+    "YELLOW": 23684,
+    "GREEN": 5422
+   },
+   "9-70": {
+    "n": 12797,
+    "RED": 7729,
+    "YELLOW": 5068,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 10812,
+    "RED": 10434,
+    "YELLOW": 378,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0904,
+   "green_share_of_lt9": 0.149,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q1.5|merge0|+band_north0": {
+   "<9": {
+    "n": 36391,
+    "RED": 7285,
+    "YELLOW": 25092,
+    "GREEN": 4014
+   },
+   "9-70": {
+    "n": 12797,
+    "RED": 7729,
+    "YELLOW": 5068,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 10812,
+    "RED": 10434,
+    "YELLOW": 378,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0669,
+   "green_share_of_lt9": 0.1103,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q1.5|merge0|+band_north30": {
+   "<9": {
+    "n": 36391,
+    "RED": 7285,
+    "YELLOW": 27362,
+    "GREEN": 1744
+   },
+   "9-70": {
+    "n": 12797,
+    "RED": 7729,
+    "YELLOW": 5068,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 10812,
+    "RED": 10434,
+    "YELLOW": 378,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0291,
+   "green_share_of_lt9": 0.0479,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q1.5|merge0|+house_blocks": {
+   "<9": {
+    "n": 36391,
+    "RED": 7285,
+    "YELLOW": 28025,
+    "GREEN": 1081
+   },
+   "9-70": {
+    "n": 12797,
+    "RED": 7729,
+    "YELLOW": 5068,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 10812,
+    "RED": 10434,
+    "YELLOW": 378,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.018,
+   "green_share_of_lt9": 0.0297,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q1.5|merge0|+house_blocks+band_north0": {
+   "<9": {
+    "n": 36391,
+    "RED": 7285,
+    "YELLOW": 28305,
+    "GREEN": 801
+   },
+   "9-70": {
+    "n": 12797,
+    "RED": 7729,
+    "YELLOW": 5068,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 10812,
+    "RED": 10434,
+    "YELLOW": 378,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0134,
+   "green_share_of_lt9": 0.022,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q1.5|merge0|+house_blocks+band_north30": {
+   "<9": {
+    "n": 36391,
+    "RED": 7285,
+    "YELLOW": 28759,
+    "GREEN": 347
+   },
+   "9-70": {
+    "n": 12797,
+    "RED": 7729,
+    "YELLOW": 5068,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 10812,
+    "RED": 10434,
+    "YELLOW": 378,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0058,
+   "green_share_of_lt9": 0.0095,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q1.5|merge0|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 36391,
+    "RED": 7285,
+    "YELLOW": 27594,
+    "GREEN": 1512
+   },
+   "9-70": {
+    "n": 12797,
+    "RED": 7729,
+    "YELLOW": 5068,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 10812,
+    "RED": 10434,
+    "YELLOW": 378,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0252,
+   "green_share_of_lt9": 0.0415,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q1|merge0|shipping_rule": {
+   "<9": {
+    "n": 39264,
+    "RED": 7328,
+    "YELLOW": 24717,
+    "GREEN": 7219
+   },
+   "9-70": {
+    "n": 12163,
+    "RED": 7265,
+    "YELLOW": 4896,
+    "GREEN": 2
+   },
+   ">=70": {
+    "n": 8573,
+    "RED": 8308,
+    "YELLOW": 265,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.1203,
+   "green_share_of_lt9": 0.1839,
+   "green_truth_ge9": 2,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 3284,
+     "merge_id": 0,
+     "house": "AH-A_(1)_23.prj",
+     "d_m": 7.8,
+     "wind_ms": 3.36,
+     "truth_ppm": 10.08,
+     "pred_worst_ppm": 0.1073
+    },
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 22.16,
+     "pred_worst_ppm": 0.1041
+    }
+   ],
+   "n_spots": 60000
+  },
+  "q1|merge0|+band_north0": {
+   "<9": {
+    "n": 39264,
+    "RED": 7328,
+    "YELLOW": 26177,
+    "GREEN": 5759
+   },
+   "9-70": {
+    "n": 12163,
+    "RED": 7265,
+    "YELLOW": 4896,
+    "GREEN": 2
+   },
+   ">=70": {
+    "n": 8573,
+    "RED": 8308,
+    "YELLOW": 265,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.096,
+   "green_share_of_lt9": 0.1467,
+   "green_truth_ge9": 2,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 3284,
+     "merge_id": 0,
+     "house": "AH-A_(1)_23.prj",
+     "d_m": 7.8,
+     "wind_ms": 3.36,
+     "truth_ppm": 10.08,
+     "pred_worst_ppm": 0.1073
+    },
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 22.16,
+     "pred_worst_ppm": 0.1041
+    }
+   ],
+   "n_spots": 60000
+  },
+  "q1|merge0|+band_north30": {
+   "<9": {
+    "n": 39264,
+    "RED": 7328,
+    "YELLOW": 28875,
+    "GREEN": 3061
+   },
+   "9-70": {
+    "n": 12163,
+    "RED": 7265,
+    "YELLOW": 4897,
+    "GREEN": 1
+   },
+   ">=70": {
+    "n": 8573,
+    "RED": 8308,
+    "YELLOW": 265,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.051,
+   "green_share_of_lt9": 0.078,
+   "green_truth_ge9": 1,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 22.16,
+     "pred_worst_ppm": 0.1041
+    }
+   ],
+   "n_spots": 60000
+  },
+  "q1|merge0|+house_blocks": {
+   "<9": {
+    "n": 39264,
+    "RED": 7328,
+    "YELLOW": 30412,
+    "GREEN": 1524
+   },
+   "9-70": {
+    "n": 12163,
+    "RED": 7265,
+    "YELLOW": 4898,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 8573,
+    "RED": 8308,
+    "YELLOW": 265,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0254,
+   "green_share_of_lt9": 0.0388,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q1|merge0|+house_blocks+band_north0": {
+   "<9": {
+    "n": 39264,
+    "RED": 7328,
+    "YELLOW": 30706,
+    "GREEN": 1230
+   },
+   "9-70": {
+    "n": 12163,
+    "RED": 7265,
+    "YELLOW": 4898,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 8573,
+    "RED": 8308,
+    "YELLOW": 265,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0205,
+   "green_share_of_lt9": 0.0313,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q1|merge0|+house_blocks+band_north30": {
+   "<9": {
+    "n": 39264,
+    "RED": 7328,
+    "YELLOW": 31286,
+    "GREEN": 650
+   },
+   "9-70": {
+    "n": 12163,
+    "RED": 7265,
+    "YELLOW": 4898,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 8573,
+    "RED": 8308,
+    "YELLOW": 265,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0108,
+   "green_share_of_lt9": 0.0166,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q1|merge0|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 39264,
+    "RED": 7328,
+    "YELLOW": 29332,
+    "GREEN": 2604
+   },
+   "9-70": {
+    "n": 12163,
+    "RED": 7265,
+    "YELLOW": 4898,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 8573,
+    "RED": 8308,
+    "YELLOW": 265,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0434,
+   "green_share_of_lt9": 0.0663,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.45|merge0|shipping_rule": {
+   "<9": {
+    "n": 44239,
+    "RED": 6922,
+    "YELLOW": 29843,
+    "GREEN": 7474
+   },
+   "9-70": {
+    "n": 11236,
+    "RED": 7081,
+    "YELLOW": 4154,
+    "GREEN": 1
+   },
+   ">=70": {
+    "n": 4525,
+    "RED": 4394,
+    "YELLOW": 131,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.1246,
+   "green_share_of_lt9": 0.1689,
+   "green_truth_ge9": 1,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 9.97,
+     "pred_worst_ppm": 0.0468
+    }
+   ],
+   "n_spots": 60000
+  },
+  "q0.45|merge0|+band_north0": {
+   "<9": {
+    "n": 44239,
+    "RED": 6922,
+    "YELLOW": 31339,
+    "GREEN": 5978
+   },
+   "9-70": {
+    "n": 11236,
+    "RED": 7081,
+    "YELLOW": 4154,
+    "GREEN": 1
+   },
+   ">=70": {
+    "n": 4525,
+    "RED": 4394,
+    "YELLOW": 131,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0997,
+   "green_share_of_lt9": 0.1351,
+   "green_truth_ge9": 1,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 9.97,
+     "pred_worst_ppm": 0.0468
+    }
+   ],
+   "n_spots": 60000
+  },
+  "q0.45|merge0|+band_north30": {
+   "<9": {
+    "n": 44239,
+    "RED": 6922,
+    "YELLOW": 34057,
+    "GREEN": 3260
+   },
+   "9-70": {
+    "n": 11236,
+    "RED": 7081,
+    "YELLOW": 4154,
+    "GREEN": 1
+   },
+   ">=70": {
+    "n": 4525,
+    "RED": 4394,
+    "YELLOW": 131,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0544,
+   "green_share_of_lt9": 0.0737,
+   "green_truth_ge9": 1,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 9.97,
+     "pred_worst_ppm": 0.0468
+    }
+   ],
+   "n_spots": 60000
+  },
+  "q0.45|merge0|+house_blocks": {
+   "<9": {
+    "n": 44239,
+    "RED": 6922,
+    "YELLOW": 35745,
+    "GREEN": 1572
+   },
+   "9-70": {
+    "n": 11236,
+    "RED": 7081,
+    "YELLOW": 4155,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 4525,
+    "RED": 4394,
+    "YELLOW": 131,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0262,
+   "green_share_of_lt9": 0.0355,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.45|merge0|+house_blocks+band_north0": {
+   "<9": {
+    "n": 44239,
+    "RED": 6922,
+    "YELLOW": 36039,
+    "GREEN": 1278
+   },
+   "9-70": {
+    "n": 11236,
+    "RED": 7081,
+    "YELLOW": 4155,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 4525,
+    "RED": 4394,
+    "YELLOW": 131,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0213,
+   "green_share_of_lt9": 0.0289,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.45|merge0|+house_blocks+band_north30": {
+   "<9": {
+    "n": 44239,
+    "RED": 6922,
+    "YELLOW": 36618,
+    "GREEN": 699
+   },
+   "9-70": {
+    "n": 11236,
+    "RED": 7081,
+    "YELLOW": 4155,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 4525,
+    "RED": 4394,
+    "YELLOW": 131,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0117,
+   "green_share_of_lt9": 0.0158,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.45|merge0|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 44239,
+    "RED": 6922,
+    "YELLOW": 34545,
+    "GREEN": 2772
+   },
+   "9-70": {
+    "n": 11236,
+    "RED": 7081,
+    "YELLOW": 4155,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 4525,
+    "RED": 4394,
+    "YELLOW": 131,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0462,
+   "green_share_of_lt9": 0.0627,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.225|merge0|shipping_rule": {
+   "<9": {
+    "n": 48336,
+    "RED": 6223,
+    "YELLOW": 33356,
+    "GREEN": 8757
+   },
+   "9-70": {
+    "n": 9886,
+    "RED": 6595,
+    "YELLOW": 3291,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 1778,
+    "RED": 1714,
+    "YELLOW": 64,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.1459,
+   "green_share_of_lt9": 0.1812,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.225|merge0|+band_north0": {
+   "<9": {
+    "n": 48336,
+    "RED": 6223,
+    "YELLOW": 34875,
+    "GREEN": 7238
+   },
+   "9-70": {
+    "n": 9886,
+    "RED": 6595,
+    "YELLOW": 3291,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 1778,
+    "RED": 1714,
+    "YELLOW": 64,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.1206,
+   "green_share_of_lt9": 0.1497,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.225|merge0|+band_north30": {
+   "<9": {
+    "n": 48336,
+    "RED": 6223,
+    "YELLOW": 37789,
+    "GREEN": 4324
+   },
+   "9-70": {
+    "n": 9886,
+    "RED": 6595,
+    "YELLOW": 3291,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 1778,
+    "RED": 1714,
+    "YELLOW": 64,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0721,
+   "green_share_of_lt9": 0.0895,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.225|merge0|+house_blocks": {
+   "<9": {
+    "n": 48336,
+    "RED": 6223,
+    "YELLOW": 40215,
+    "GREEN": 1898
+   },
+   "9-70": {
+    "n": 9886,
+    "RED": 6595,
+    "YELLOW": 3291,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 1778,
+    "RED": 1714,
+    "YELLOW": 64,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0316,
+   "green_share_of_lt9": 0.0393,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.225|merge0|+house_blocks+band_north0": {
+   "<9": {
+    "n": 48336,
+    "RED": 6223,
+    "YELLOW": 40552,
+    "GREEN": 1561
+   },
+   "9-70": {
+    "n": 9886,
+    "RED": 6595,
+    "YELLOW": 3291,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 1778,
+    "RED": 1714,
+    "YELLOW": 64,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.026,
+   "green_share_of_lt9": 0.0323,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.225|merge0|+house_blocks+band_north30": {
+   "<9": {
+    "n": 48336,
+    "RED": 6223,
+    "YELLOW": 41166,
+    "GREEN": 947
+   },
+   "9-70": {
+    "n": 9886,
+    "RED": 6595,
+    "YELLOW": 3291,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 1778,
+    "RED": 1714,
+    "YELLOW": 64,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0158,
+   "green_share_of_lt9": 0.0196,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.225|merge0|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 48336,
+    "RED": 6223,
+    "YELLOW": 38455,
+    "GREEN": 3658
+   },
+   "9-70": {
+    "n": 9886,
+    "RED": 6595,
+    "YELLOW": 3291,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 1778,
+    "RED": 1714,
+    "YELLOW": 64,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.061,
+   "green_share_of_lt9": 0.0757,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.15|merge0|shipping_rule": {
+   "<9": {
+    "n": 50597,
+    "RED": 5670,
+    "YELLOW": 35449,
+    "GREEN": 9478
+   },
+   "9-70": {
+    "n": 8606,
+    "RED": 5772,
+    "YELLOW": 2834,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 797,
+    "RED": 767,
+    "YELLOW": 30,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.158,
+   "green_share_of_lt9": 0.1873,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.15|merge0|+band_north0": {
+   "<9": {
+    "n": 50597,
+    "RED": 5670,
+    "YELLOW": 36941,
+    "GREEN": 7986
+   },
+   "9-70": {
+    "n": 8606,
+    "RED": 5772,
+    "YELLOW": 2834,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 797,
+    "RED": 767,
+    "YELLOW": 30,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.1331,
+   "green_share_of_lt9": 0.1578,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.15|merge0|+band_north30": {
+   "<9": {
+    "n": 50597,
+    "RED": 5670,
+    "YELLOW": 39942,
+    "GREEN": 4985
+   },
+   "9-70": {
+    "n": 8606,
+    "RED": 5772,
+    "YELLOW": 2834,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 797,
+    "RED": 767,
+    "YELLOW": 30,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0831,
+   "green_share_of_lt9": 0.0985,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.15|merge0|+house_blocks": {
+   "<9": {
+    "n": 50597,
+    "RED": 5670,
+    "YELLOW": 42866,
+    "GREEN": 2061
+   },
+   "9-70": {
+    "n": 8606,
+    "RED": 5772,
+    "YELLOW": 2834,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 797,
+    "RED": 767,
+    "YELLOW": 30,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0343,
+   "green_share_of_lt9": 0.0407,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.15|merge0|+house_blocks+band_north0": {
+   "<9": {
+    "n": 50597,
+    "RED": 5670,
+    "YELLOW": 43179,
+    "GREEN": 1748
+   },
+   "9-70": {
+    "n": 8606,
+    "RED": 5772,
+    "YELLOW": 2834,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 797,
+    "RED": 767,
+    "YELLOW": 30,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0291,
+   "green_share_of_lt9": 0.0345,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.15|merge0|+house_blocks+band_north30": {
+   "<9": {
+    "n": 50597,
+    "RED": 5670,
+    "YELLOW": 43832,
+    "GREEN": 1095
+   },
+   "9-70": {
+    "n": 8606,
+    "RED": 5772,
+    "YELLOW": 2834,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 797,
+    "RED": 767,
+    "YELLOW": 30,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0182,
+   "green_share_of_lt9": 0.0216,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q0.15|merge0|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 50597,
+    "RED": 5670,
+    "YELLOW": 40758,
+    "GREEN": 4169
+   },
+   "9-70": {
+    "n": 8606,
+    "RED": 5772,
+    "YELLOW": 2834,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 797,
+    "RED": 767,
+    "YELLOW": 30,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0695,
+   "green_share_of_lt9": 0.0824,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 60000
+  },
+  "q3|all_merges|shipping_rule": {
+   "<9": {
+    "n": 119341,
+    "RED": 27715,
+    "YELLOW": 75973,
+    "GREEN": 15653
+   },
+   "9-70": {
+    "n": 53826,
+    "RED": 37247,
+    "YELLOW": 16579,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 56789,
+    "RED": 54686,
+    "YELLOW": 2103,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0681,
+   "green_share_of_lt9": 0.1312,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q3|all_merges|+band_north0": {
+   "<9": {
+    "n": 119341,
+    "RED": 27715,
+    "YELLOW": 80501,
+    "GREEN": 11125
+   },
+   "9-70": {
+    "n": 53826,
+    "RED": 37247,
+    "YELLOW": 16579,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 56789,
+    "RED": 54686,
+    "YELLOW": 2103,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0484,
+   "green_share_of_lt9": 0.0932,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q3|all_merges|+band_north30": {
+   "<9": {
+    "n": 119341,
+    "RED": 27715,
+    "YELLOW": 86893,
+    "GREEN": 4733
+   },
+   "9-70": {
+    "n": 53826,
+    "RED": 37247,
+    "YELLOW": 16579,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 56789,
+    "RED": 54686,
+    "YELLOW": 2103,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0206,
+   "green_share_of_lt9": 0.0397,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q3|all_merges|+house_blocks": {
+   "<9": {
+    "n": 119341,
+    "RED": 27715,
+    "YELLOW": 88666,
+    "GREEN": 2960
+   },
+   "9-70": {
+    "n": 53826,
+    "RED": 37247,
+    "YELLOW": 16579,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 56789,
+    "RED": 54686,
+    "YELLOW": 2103,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0129,
+   "green_share_of_lt9": 0.0248,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q3|all_merges|+house_blocks+band_north0": {
+   "<9": {
+    "n": 119341,
+    "RED": 27715,
+    "YELLOW": 89429,
+    "GREEN": 2197
+   },
+   "9-70": {
+    "n": 53826,
+    "RED": 37247,
+    "YELLOW": 16579,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 56789,
+    "RED": 54686,
+    "YELLOW": 2103,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0096,
+   "green_share_of_lt9": 0.0184,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q3|all_merges|+house_blocks+band_north30": {
+   "<9": {
+    "n": 119341,
+    "RED": 27715,
+    "YELLOW": 90690,
+    "GREEN": 936
+   },
+   "9-70": {
+    "n": 53826,
+    "RED": 37247,
+    "YELLOW": 16579,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 56789,
+    "RED": 54686,
+    "YELLOW": 2103,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0041,
+   "green_share_of_lt9": 0.0078,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q3|all_merges|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 119341,
+    "RED": 27715,
+    "YELLOW": 87446,
+    "GREEN": 4180
+   },
+   "9-70": {
+    "n": 53826,
+    "RED": 37247,
+    "YELLOW": 16579,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 56789,
+    "RED": 54686,
+    "YELLOW": 2103,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0182,
+   "green_share_of_lt9": 0.035,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q1.5|all_merges|shipping_rule": {
+   "<9": {
+    "n": 139461,
+    "RED": 28822,
+    "YELLOW": 89742,
+    "GREEN": 20897
+   },
+   "9-70": {
+    "n": 49053,
+    "RED": 30759,
+    "YELLOW": 18294,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 41442,
+    "RED": 40096,
+    "YELLOW": 1346,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0909,
+   "green_share_of_lt9": 0.1498,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q1.5|all_merges|+band_north0": {
+   "<9": {
+    "n": 139461,
+    "RED": 28822,
+    "YELLOW": 95222,
+    "GREEN": 15417
+   },
+   "9-70": {
+    "n": 49053,
+    "RED": 30759,
+    "YELLOW": 18294,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 41442,
+    "RED": 40096,
+    "YELLOW": 1346,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.067,
+   "green_share_of_lt9": 0.1105,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q1.5|all_merges|+band_north30": {
+   "<9": {
+    "n": 139461,
+    "RED": 28822,
+    "YELLOW": 103889,
+    "GREEN": 6750
+   },
+   "9-70": {
+    "n": 49053,
+    "RED": 30759,
+    "YELLOW": 18294,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 41442,
+    "RED": 40096,
+    "YELLOW": 1346,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0294,
+   "green_share_of_lt9": 0.0484,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q1.5|all_merges|+house_blocks": {
+   "<9": {
+    "n": 139461,
+    "RED": 28822,
+    "YELLOW": 106462,
+    "GREEN": 4177
+   },
+   "9-70": {
+    "n": 49053,
+    "RED": 30759,
+    "YELLOW": 18294,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 41442,
+    "RED": 40096,
+    "YELLOW": 1346,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0182,
+   "green_share_of_lt9": 0.03,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q1.5|all_merges|+house_blocks+band_north0": {
+   "<9": {
+    "n": 139461,
+    "RED": 28822,
+    "YELLOW": 107569,
+    "GREEN": 3070
+   },
+   "9-70": {
+    "n": 49053,
+    "RED": 30759,
+    "YELLOW": 18294,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 41442,
+    "RED": 40096,
+    "YELLOW": 1346,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0134,
+   "green_share_of_lt9": 0.022,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q1.5|all_merges|+house_blocks+band_north30": {
+   "<9": {
+    "n": 139461,
+    "RED": 28822,
+    "YELLOW": 109298,
+    "GREEN": 1341
+   },
+   "9-70": {
+    "n": 49053,
+    "RED": 30759,
+    "YELLOW": 18294,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 41442,
+    "RED": 40096,
+    "YELLOW": 1346,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0058,
+   "green_share_of_lt9": 0.0096,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q1.5|all_merges|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 139461,
+    "RED": 28822,
+    "YELLOW": 104803,
+    "GREEN": 5836
+   },
+   "9-70": {
+    "n": 49053,
+    "RED": 30759,
+    "YELLOW": 18294,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 41442,
+    "RED": 40096,
+    "YELLOW": 1346,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0254,
+   "green_share_of_lt9": 0.0418,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q1|all_merges|shipping_rule": {
+   "<9": {
+    "n": 150470,
+    "RED": 29111,
+    "YELLOW": 93479,
+    "GREEN": 27880
+   },
+   "9-70": {
+    "n": 46619,
+    "RED": 28896,
+    "YELLOW": 17718,
+    "GREEN": 5
+   },
+   ">=70": {
+    "n": 32867,
+    "RED": 31915,
+    "YELLOW": 952,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.1213,
+   "green_share_of_lt9": 0.1853,
+   "green_truth_ge9": 5,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 3284,
+     "merge_id": 0,
+     "house": "AH-A_(1)_23.prj",
+     "d_m": 7.8,
+     "wind_ms": 3.36,
+     "truth_ppm": 10.08,
+     "pred_worst_ppm": 0.1073
+    },
+    {
+     "case_id": 3284,
+     "merge_id": 1,
+     "house": "AH-A_(1)_23.prj",
+     "d_m": 7.8,
+     "wind_ms": 3.36,
+     "truth_ppm": 10.08,
+     "pred_worst_ppm": 0.1016
+    },
+    {
+     "case_id": 3284,
+     "merge_id": 2,
+     "house": "AH-A_(1)_23.prj",
+     "d_m": 7.8,
+     "wind_ms": 3.36,
+     "truth_ppm": 10.08,
+     "pred_worst_ppm": 0.0795
+    },
+    {
+     "case_id": 3284,
+     "merge_id": 3,
+     "house": "AH-A_(1)_23.prj",
+     "d_m": 7.8,
+     "wind_ms": 3.36,
+     "truth_ppm": 10.08,
+     "pred_worst_ppm": 0.1083
+    },
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 22.16,
+     "pred_worst_ppm": 0.1041
+    }
+   ],
+   "n_spots": 229956
+  },
+  "q1|all_merges|+band_north0": {
+   "<9": {
+    "n": 150470,
+    "RED": 29111,
+    "YELLOW": 99165,
+    "GREEN": 22194
+   },
+   "9-70": {
+    "n": 46619,
+    "RED": 28896,
+    "YELLOW": 17719,
+    "GREEN": 4
+   },
+   ">=70": {
+    "n": 32867,
+    "RED": 31915,
+    "YELLOW": 952,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0965,
+   "green_share_of_lt9": 0.1475,
+   "green_truth_ge9": 4,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 3284,
+     "merge_id": 0,
+     "house": "AH-A_(1)_23.prj",
+     "d_m": 7.8,
+     "wind_ms": 3.36,
+     "truth_ppm": 10.08,
+     "pred_worst_ppm": 0.1073
+    },
+    {
+     "case_id": 3284,
+     "merge_id": 1,
+     "house": "AH-A_(1)_23.prj",
+     "d_m": 7.8,
+     "wind_ms": 3.36,
+     "truth_ppm": 10.08,
+     "pred_worst_ppm": 0.1016
+    },
+    {
+     "case_id": 3284,
+     "merge_id": 2,
+     "house": "AH-A_(1)_23.prj",
+     "d_m": 7.8,
+     "wind_ms": 3.36,
+     "truth_ppm": 10.08,
+     "pred_worst_ppm": 0.0795
+    },
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 22.16,
+     "pred_worst_ppm": 0.1041
+    }
+   ],
+   "n_spots": 229956
+  },
+  "q1|all_merges|+band_north30": {
+   "<9": {
+    "n": 150470,
+    "RED": 29111,
+    "YELLOW": 109607,
+    "GREEN": 11752
+   },
+   "9-70": {
+    "n": 46619,
+    "RED": 28896,
+    "YELLOW": 17722,
+    "GREEN": 1
+   },
+   ">=70": {
+    "n": 32867,
+    "RED": 31915,
+    "YELLOW": 952,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0511,
+   "green_share_of_lt9": 0.0781,
+   "green_truth_ge9": 1,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 22.16,
+     "pred_worst_ppm": 0.1041
+    }
+   ],
+   "n_spots": 229956
+  },
+  "q1|all_merges|+house_blocks": {
+   "<9": {
+    "n": 150470,
+    "RED": 29111,
+    "YELLOW": 115532,
+    "GREEN": 5827
+   },
+   "9-70": {
+    "n": 46619,
+    "RED": 28896,
+    "YELLOW": 17723,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 32867,
+    "RED": 31915,
+    "YELLOW": 952,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0253,
+   "green_share_of_lt9": 0.0387,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q1|all_merges|+house_blocks+band_north0": {
+   "<9": {
+    "n": 150470,
+    "RED": 29111,
+    "YELLOW": 116669,
+    "GREEN": 4690
+   },
+   "9-70": {
+    "n": 46619,
+    "RED": 28896,
+    "YELLOW": 17723,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 32867,
+    "RED": 31915,
+    "YELLOW": 952,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0204,
+   "green_share_of_lt9": 0.0312,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q1|all_merges|+house_blocks+band_north30": {
+   "<9": {
+    "n": 150470,
+    "RED": 29111,
+    "YELLOW": 118889,
+    "GREEN": 2470
+   },
+   "9-70": {
+    "n": 46619,
+    "RED": 28896,
+    "YELLOW": 17723,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 32867,
+    "RED": 31915,
+    "YELLOW": 952,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0107,
+   "green_share_of_lt9": 0.0164,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q1|all_merges|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 150470,
+    "RED": 29111,
+    "YELLOW": 111383,
+    "GREEN": 9976
+   },
+   "9-70": {
+    "n": 46619,
+    "RED": 28896,
+    "YELLOW": 17723,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 32867,
+    "RED": 31915,
+    "YELLOW": 952,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0434,
+   "green_share_of_lt9": 0.0663,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.45|all_merges|shipping_rule": {
+   "<9": {
+    "n": 169524,
+    "RED": 27586,
+    "YELLOW": 113152,
+    "GREEN": 28786
+   },
+   "9-70": {
+    "n": 43104,
+    "RED": 28113,
+    "YELLOW": 14989,
+    "GREEN": 2
+   },
+   ">=70": {
+    "n": 17328,
+    "RED": 16856,
+    "YELLOW": 472,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.1252,
+   "green_share_of_lt9": 0.1698,
+   "green_truth_ge9": 2,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 9.97,
+     "pred_worst_ppm": 0.0468
+    },
+    {
+     "case_id": 15263,
+     "merge_id": 3,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 9.97,
+     "pred_worst_ppm": 0.0646
+    }
+   ],
+   "n_spots": 229956
+  },
+  "q0.45|all_merges|+band_north0": {
+   "<9": {
+    "n": 169524,
+    "RED": 27586,
+    "YELLOW": 118869,
+    "GREEN": 23069
+   },
+   "9-70": {
+    "n": 43104,
+    "RED": 28113,
+    "YELLOW": 14990,
+    "GREEN": 1
+   },
+   ">=70": {
+    "n": 17328,
+    "RED": 16856,
+    "YELLOW": 472,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.1003,
+   "green_share_of_lt9": 0.1361,
+   "green_truth_ge9": 1,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 9.97,
+     "pred_worst_ppm": 0.0468
+    }
+   ],
+   "n_spots": 229956
+  },
+  "q0.45|all_merges|+band_north30": {
+   "<9": {
+    "n": 169524,
+    "RED": 27586,
+    "YELLOW": 129469,
+    "GREEN": 12469
+   },
+   "9-70": {
+    "n": 43104,
+    "RED": 28113,
+    "YELLOW": 14990,
+    "GREEN": 1
+   },
+   ">=70": {
+    "n": 17328,
+    "RED": 16856,
+    "YELLOW": 472,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0542,
+   "green_share_of_lt9": 0.0736,
+   "green_truth_ge9": 1,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [
+    {
+     "case_id": 15263,
+     "merge_id": 0,
+     "house": "AH-C_(2)_23.prj",
+     "d_m": 8.61,
+     "wind_ms": 2.56,
+     "truth_ppm": 9.97,
+     "pred_worst_ppm": 0.0468
+    }
+   ],
+   "n_spots": 229956
+  },
+  "q0.45|all_merges|+house_blocks": {
+   "<9": {
+    "n": 169524,
+    "RED": 27586,
+    "YELLOW": 135926,
+    "GREEN": 6012
+   },
+   "9-70": {
+    "n": 43104,
+    "RED": 28113,
+    "YELLOW": 14991,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 17328,
+    "RED": 16856,
+    "YELLOW": 472,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0261,
+   "green_share_of_lt9": 0.0355,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.45|all_merges|+house_blocks+band_north0": {
+   "<9": {
+    "n": 169524,
+    "RED": 27586,
+    "YELLOW": 137086,
+    "GREEN": 4852
+   },
+   "9-70": {
+    "n": 43104,
+    "RED": 28113,
+    "YELLOW": 14991,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 17328,
+    "RED": 16856,
+    "YELLOW": 472,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0211,
+   "green_share_of_lt9": 0.0286,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.45|all_merges|+house_blocks+band_north30": {
+   "<9": {
+    "n": 169524,
+    "RED": 27586,
+    "YELLOW": 139294,
+    "GREEN": 2644
+   },
+   "9-70": {
+    "n": 43104,
+    "RED": 28113,
+    "YELLOW": 14991,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 17328,
+    "RED": 16856,
+    "YELLOW": 472,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0115,
+   "green_share_of_lt9": 0.0156,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.45|all_merges|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 169524,
+    "RED": 27586,
+    "YELLOW": 131377,
+    "GREEN": 10561
+   },
+   "9-70": {
+    "n": 43104,
+    "RED": 28113,
+    "YELLOW": 14991,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 17328,
+    "RED": 16856,
+    "YELLOW": 472,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0459,
+   "green_share_of_lt9": 0.0623,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.225|all_merges|shipping_rule": {
+   "<9": {
+    "n": 185228,
+    "RED": 25036,
+    "YELLOW": 126646,
+    "GREEN": 33546
+   },
+   "9-70": {
+    "n": 37934,
+    "RED": 25985,
+    "YELLOW": 11949,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 6794,
+    "RED": 6530,
+    "YELLOW": 264,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.1459,
+   "green_share_of_lt9": 0.1811,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.225|all_merges|+band_north0": {
+   "<9": {
+    "n": 185228,
+    "RED": 25036,
+    "YELLOW": 132363,
+    "GREEN": 27829
+   },
+   "9-70": {
+    "n": 37934,
+    "RED": 25985,
+    "YELLOW": 11949,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 6794,
+    "RED": 6530,
+    "YELLOW": 264,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.121,
+   "green_share_of_lt9": 0.1502,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.225|all_merges|+band_north30": {
+   "<9": {
+    "n": 185228,
+    "RED": 25036,
+    "YELLOW": 143650,
+    "GREEN": 16542
+   },
+   "9-70": {
+    "n": 37934,
+    "RED": 25985,
+    "YELLOW": 11949,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 6794,
+    "RED": 6530,
+    "YELLOW": 264,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0719,
+   "green_share_of_lt9": 0.0893,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.225|all_merges|+house_blocks": {
+   "<9": {
+    "n": 185228,
+    "RED": 25036,
+    "YELLOW": 153056,
+    "GREEN": 7136
+   },
+   "9-70": {
+    "n": 37934,
+    "RED": 25985,
+    "YELLOW": 11949,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 6794,
+    "RED": 6530,
+    "YELLOW": 264,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.031,
+   "green_share_of_lt9": 0.0385,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.225|all_merges|+house_blocks+band_north0": {
+   "<9": {
+    "n": 185228,
+    "RED": 25036,
+    "YELLOW": 154275,
+    "GREEN": 5917
+   },
+   "9-70": {
+    "n": 37934,
+    "RED": 25985,
+    "YELLOW": 11949,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 6794,
+    "RED": 6530,
+    "YELLOW": 264,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0257,
+   "green_share_of_lt9": 0.0319,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.225|all_merges|+house_blocks+band_north30": {
+   "<9": {
+    "n": 185228,
+    "RED": 25036,
+    "YELLOW": 156621,
+    "GREEN": 3571
+   },
+   "9-70": {
+    "n": 37934,
+    "RED": 25985,
+    "YELLOW": 11949,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 6794,
+    "RED": 6530,
+    "YELLOW": 264,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0155,
+   "green_share_of_lt9": 0.0193,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.225|all_merges|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 185228,
+    "RED": 25036,
+    "YELLOW": 146298,
+    "GREEN": 13894
+   },
+   "9-70": {
+    "n": 37934,
+    "RED": 25985,
+    "YELLOW": 11949,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 6794,
+    "RED": 6530,
+    "YELLOW": 264,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0604,
+   "green_share_of_lt9": 0.075,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.15|all_merges|shipping_rule": {
+   "<9": {
+    "n": 193921,
+    "RED": 22917,
+    "YELLOW": 134634,
+    "GREEN": 36370
+   },
+   "9-70": {
+    "n": 32992,
+    "RED": 22781,
+    "YELLOW": 10211,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 3043,
+    "RED": 2909,
+    "YELLOW": 134,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.1582,
+   "green_share_of_lt9": 0.1876,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.15|all_merges|+band_north0": {
+   "<9": {
+    "n": 193921,
+    "RED": 22917,
+    "YELLOW": 140421,
+    "GREEN": 30583
+   },
+   "9-70": {
+    "n": 32992,
+    "RED": 22781,
+    "YELLOW": 10211,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 3043,
+    "RED": 2909,
+    "YELLOW": 134,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.133,
+   "green_share_of_lt9": 0.1577,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.15|all_merges|+band_north30": {
+   "<9": {
+    "n": 193921,
+    "RED": 22917,
+    "YELLOW": 151979,
+    "GREEN": 19025
+   },
+   "9-70": {
+    "n": 32992,
+    "RED": 22781,
+    "YELLOW": 10211,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 3043,
+    "RED": 2909,
+    "YELLOW": 134,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0827,
+   "green_share_of_lt9": 0.0981,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.15|all_merges|+house_blocks": {
+   "<9": {
+    "n": 193921,
+    "RED": 22917,
+    "YELLOW": 163230,
+    "GREEN": 7774
+   },
+   "9-70": {
+    "n": 32992,
+    "RED": 22781,
+    "YELLOW": 10211,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 3043,
+    "RED": 2909,
+    "YELLOW": 134,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0338,
+   "green_share_of_lt9": 0.0401,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.15|all_merges|+house_blocks+band_north0": {
+   "<9": {
+    "n": 193921,
+    "RED": 22917,
+    "YELLOW": 164407,
+    "GREEN": 6597
+   },
+   "9-70": {
+    "n": 32992,
+    "RED": 22781,
+    "YELLOW": 10211,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 3043,
+    "RED": 2909,
+    "YELLOW": 134,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0287,
+   "green_share_of_lt9": 0.034,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.15|all_merges|+house_blocks+band_north30": {
+   "<9": {
+    "n": 193921,
+    "RED": 22917,
+    "YELLOW": 166895,
+    "GREEN": 4109
+   },
+   "9-70": {
+    "n": 32992,
+    "RED": 22781,
+    "YELLOW": 10211,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 3043,
+    "RED": 2909,
+    "YELLOW": 134,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0179,
+   "green_share_of_lt9": 0.0212,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  },
+  "q0.15|all_merges|+named_basement_only+band_north30": {
+   "<9": {
+    "n": 193921,
+    "RED": 22917,
+    "YELLOW": 155213,
+    "GREEN": 15791
+   },
+   "9-70": {
+    "n": 32992,
+    "RED": 22781,
+    "YELLOW": 10211,
+    "GREEN": 0
+   },
+   ">=70": {
+    "n": 3043,
+    "RED": 2909,
+    "YELLOW": 134,
+    "GREEN": 0
+   },
+   "green_share_all_spots": 0.0687,
+   "green_share_of_lt9": 0.0814,
+   "green_truth_ge9": 0,
+   "green_truth_ge70": 0,
+   "green_ge9_details": [],
+   "n_spots": 229956
+  }
+ },
+ "per_house_green": {
+  "q3|shipping_rule": {
+   "AH-A_(1)_23.prj": {
+    "green": 1077,
+    "lt9": 4886,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 743,
+    "lt9": 5132,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 907,
+    "lt9": 5679,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 707,
+    "lt9": 4814,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5026,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 623,
+    "lt9": 5588,
+    "green_ge9": 0
+   }
+  },
+  "q3|+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 791,
+    "lt9": 4886,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 560,
+    "lt9": 5132,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 646,
+    "lt9": 5679,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 504,
+    "lt9": 4814,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5026,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 408,
+    "lt9": 5588,
+    "green_ge9": 0
+   }
+  },
+  "q3|+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 391,
+    "lt9": 4886,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 248,
+    "lt9": 5132,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 276,
+    "lt9": 5679,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 204,
+    "lt9": 4814,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5026,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 139,
+    "lt9": 5588,
+    "green_ge9": 0
+   }
+  },
+  "q3|+house_blocks": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 4886,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 743,
+    "lt9": 5132,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5679,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 4814,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5026,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 5588,
+    "green_ge9": 0
+   }
+  },
+  "q3|+house_blocks+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 4886,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 560,
+    "lt9": 5132,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5679,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 4814,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5026,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 5588,
+    "green_ge9": 0
+   }
+  },
+  "q3|+house_blocks+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 4886,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 248,
+    "lt9": 5132,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5679,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 4814,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5026,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 5588,
+    "green_ge9": 0
+   }
+  },
+  "q3|+named_basement_only+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 391,
+    "lt9": 4886,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 248,
+    "lt9": 5132,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 276,
+    "lt9": 5679,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 204,
+    "lt9": 4814,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5026,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 5588,
+    "green_ge9": 0
+   }
+  },
+  "q1.5|shipping_rule": {
+   "AH-A_(1)_23.prj": {
+    "green": 1362,
+    "lt9": 5767,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1081,
+    "lt9": 6058,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 1097,
+    "lt9": 6473,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 992,
+    "lt9": 5710,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5953,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 890,
+    "lt9": 6430,
+    "green_ge9": 0
+   }
+  },
+  "q1.5|+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 1038,
+    "lt9": 5767,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 801,
+    "lt9": 6058,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 824,
+    "lt9": 6473,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 721,
+    "lt9": 5710,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5953,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 630,
+    "lt9": 6430,
+    "green_ge9": 0
+   }
+  },
+  "q1.5|+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 501,
+    "lt9": 5767,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 347,
+    "lt9": 6058,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 364,
+    "lt9": 6473,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 300,
+    "lt9": 5710,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5953,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 232,
+    "lt9": 6430,
+    "green_ge9": 0
+   }
+  },
+  "q1.5|+house_blocks": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5767,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1081,
+    "lt9": 6058,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6473,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 5710,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5953,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 6430,
+    "green_ge9": 0
+   }
+  },
+  "q1.5|+house_blocks+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5767,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 801,
+    "lt9": 6058,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6473,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 5710,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5953,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 6430,
+    "green_ge9": 0
+   }
+  },
+  "q1.5|+house_blocks+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5767,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 347,
+    "lt9": 6058,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6473,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 5710,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5953,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 6430,
+    "green_ge9": 0
+   }
+  },
+  "q1.5|+named_basement_only+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 501,
+    "lt9": 5767,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 347,
+    "lt9": 6058,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 364,
+    "lt9": 6473,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 300,
+    "lt9": 5710,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 5953,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 6430,
+    "green_ge9": 0
+   }
+  },
+  "q1|shipping_rule": {
+   "AH-A_(1)_23.prj": {
+    "green": 1700,
+    "lt9": 6253,
+    "green_ge9": 1
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1524,
+    "lt9": 6524,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 1437,
+    "lt9": 6878,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 1356,
+    "lt9": 6264,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6444,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 1204,
+    "lt9": 6901,
+    "green_ge9": 1
+   }
+  },
+  "q1|+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 1392,
+    "lt9": 6253,
+    "green_ge9": 1
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1230,
+    "lt9": 6524,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 1130,
+    "lt9": 6878,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 1070,
+    "lt9": 6264,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6444,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 939,
+    "lt9": 6901,
+    "green_ge9": 1
+   }
+  },
+  "q1|+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 803,
+    "lt9": 6253,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 650,
+    "lt9": 6524,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 608,
+    "lt9": 6878,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 543,
+    "lt9": 6264,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6444,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 458,
+    "lt9": 6901,
+    "green_ge9": 1
+   }
+  },
+  "q1|+house_blocks": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6253,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1524,
+    "lt9": 6524,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6878,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 6264,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6444,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 6901,
+    "green_ge9": 0
+   }
+  },
+  "q1|+house_blocks+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6253,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1230,
+    "lt9": 6524,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6878,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 6264,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6444,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 6901,
+    "green_ge9": 0
+   }
+  },
+  "q1|+house_blocks+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6253,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 650,
+    "lt9": 6524,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6878,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 6264,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6444,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 6901,
+    "green_ge9": 0
+   }
+  },
+  "q1|+named_basement_only+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 803,
+    "lt9": 6253,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 650,
+    "lt9": 6524,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 608,
+    "lt9": 6878,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 543,
+    "lt9": 6264,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 6444,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 6901,
+    "green_ge9": 0
+   }
+  },
+  "q0.45|shipping_rule": {
+   "AH-A_(1)_23.prj": {
+    "green": 1749,
+    "lt9": 7089,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1572,
+    "lt9": 7381,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 1486,
+    "lt9": 7599,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 1421,
+    "lt9": 7134,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7320,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 1247,
+    "lt9": 7716,
+    "green_ge9": 1
+   }
+  },
+  "q0.45|+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 1441,
+    "lt9": 7089,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1278,
+    "lt9": 7381,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 1168,
+    "lt9": 7599,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 1110,
+    "lt9": 7134,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7320,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 982,
+    "lt9": 7716,
+    "green_ge9": 1
+   }
+  },
+  "q0.45|+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 845,
+    "lt9": 7089,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 699,
+    "lt9": 7381,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 645,
+    "lt9": 7599,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 583,
+    "lt9": 7134,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7320,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 489,
+    "lt9": 7716,
+    "green_ge9": 1
+   }
+  },
+  "q0.45|+house_blocks": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7089,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1572,
+    "lt9": 7381,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7599,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 7134,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7320,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 7716,
+    "green_ge9": 0
+   }
+  },
+  "q0.45|+house_blocks+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7089,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1278,
+    "lt9": 7381,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7599,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 7134,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7320,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 7716,
+    "green_ge9": 0
+   }
+  },
+  "q0.45|+house_blocks+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7089,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 699,
+    "lt9": 7381,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7599,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 7134,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7320,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 7716,
+    "green_ge9": 0
+   }
+  },
+  "q0.45|+named_basement_only+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 845,
+    "lt9": 7089,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 699,
+    "lt9": 7381,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 645,
+    "lt9": 7599,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 583,
+    "lt9": 7134,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7320,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 7716,
+    "green_ge9": 0
+   }
+  },
+  "q0.225|shipping_rule": {
+   "AH-A_(1)_23.prj": {
+    "green": 1958,
+    "lt9": 7751,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1898,
+    "lt9": 8072,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 1712,
+    "lt9": 8208,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 1686,
+    "lt9": 7914,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8036,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 1503,
+    "lt9": 8355,
+    "green_ge9": 0
+   }
+  },
+  "q0.225|+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 1671,
+    "lt9": 7751,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1561,
+    "lt9": 8072,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 1443,
+    "lt9": 8208,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 1358,
+    "lt9": 7914,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8036,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 1205,
+    "lt9": 8355,
+    "green_ge9": 0
+   }
+  },
+  "q0.225|+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 1049,
+    "lt9": 7751,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 947,
+    "lt9": 8072,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 870,
+    "lt9": 8208,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 792,
+    "lt9": 7914,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8036,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 666,
+    "lt9": 8355,
+    "green_ge9": 0
+   }
+  },
+  "q0.225|+house_blocks": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7751,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1898,
+    "lt9": 8072,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8208,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 7914,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8036,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 8355,
+    "green_ge9": 0
+   }
+  },
+  "q0.225|+house_blocks+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7751,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1561,
+    "lt9": 8072,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8208,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 7914,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8036,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 8355,
+    "green_ge9": 0
+   }
+  },
+  "q0.225|+house_blocks+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 7751,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 947,
+    "lt9": 8072,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8208,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 7914,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8036,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 8355,
+    "green_ge9": 0
+   }
+  },
+  "q0.225|+named_basement_only+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 1049,
+    "lt9": 7751,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 947,
+    "lt9": 8072,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 870,
+    "lt9": 8208,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 792,
+    "lt9": 7914,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8036,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 8355,
+    "green_ge9": 0
+   }
+  },
+  "q0.15|shipping_rule": {
+   "AH-A_(1)_23.prj": {
+    "green": 2081,
+    "lt9": 8148,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 2061,
+    "lt9": 8456,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 1869,
+    "lt9": 8507,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 1823,
+    "lt9": 8336,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8464,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 1644,
+    "lt9": 8686,
+    "green_ge9": 0
+   }
+  },
+  "q0.15|+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 1785,
+    "lt9": 8148,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1748,
+    "lt9": 8456,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 1578,
+    "lt9": 8507,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 1521,
+    "lt9": 8336,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8464,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 1354,
+    "lt9": 8686,
+    "green_ge9": 0
+   }
+  },
+  "q0.15|+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 1150,
+    "lt9": 8148,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1095,
+    "lt9": 8456,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 1011,
+    "lt9": 8507,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 913,
+    "lt9": 8336,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8464,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 816,
+    "lt9": 8686,
+    "green_ge9": 0
+   }
+  },
+  "q0.15|+house_blocks": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8148,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 2061,
+    "lt9": 8456,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8507,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 8336,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8464,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 8686,
+    "green_ge9": 0
+   }
+  },
+  "q0.15|+house_blocks+band_north0": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8148,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1748,
+    "lt9": 8456,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8507,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 8336,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8464,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 8686,
+    "green_ge9": 0
+   }
+  },
+  "q0.15|+house_blocks+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8148,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1095,
+    "lt9": 8456,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8507,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 0,
+    "lt9": 8336,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8464,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 8686,
+    "green_ge9": 0
+   }
+  },
+  "q0.15|+named_basement_only+band_north30": {
+   "AH-A_(1)_23.prj": {
+    "green": 1150,
+    "lt9": 8148,
+    "green_ge9": 0
+   },
+   "AH-A_(2)_23.prj": {
+    "green": 1095,
+    "lt9": 8456,
+    "green_ge9": 0
+   },
+   "AH-B_(1)_23.prj": {
+    "green": 1011,
+    "lt9": 8507,
+    "green_ge9": 0
+   },
+   "AH-B_(2)_23.prj": {
+    "green": 913,
+    "lt9": 8336,
+    "green_ge9": 0
+   },
+   "AH-C_(1)_23.prj": {
+    "green": 0,
+    "lt9": 8464,
+    "green_ge9": 0
+   },
+   "AH-C_(2)_23.prj": {
+    "green": 0,
+    "lt9": 8686,
+    "green_ge9": 0
+   }
+  }
+ },
+ "house_block_spots": {
+  "merge0": {
+   "basement": 40000,
+   "gt13_rooms": 0,
+   "by_house": {
+    "AH-A_(1)_23.prj": 1.0,
+    "AH-A_(2)_23.prj": 0.0,
+    "AH-B_(1)_23.prj": 1.0,
+    "AH-B_(2)_23.prj": 1.0,
+    "AH-C_(1)_23.prj": 0.0,
+    "AH-C_(2)_23.prj": 1.0
+   }
+  },
+  "all_merges": {
+   "basement": 153230,
+   "gt13_rooms": 0,
+   "by_house": {
+    "AH-A_(1)_23.prj": 1.0,
+    "AH-A_(2)_23.prj": 0.0,
+    "AH-B_(1)_23.prj": 1.0,
+    "AH-B_(2)_23.prj": 1.0,
+    "AH-C_(1)_23.prj": 0.0,
+    "AH-C_(2)_23.prj": 1.0
+   }
+  }
+ }
+}

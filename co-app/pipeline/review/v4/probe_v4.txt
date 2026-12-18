@@ -1,0 +1,14 @@
+== labels: room_peak_ppm
+distance probe: 300 situations x 9 distances, 3200 room curves
+rooms where CO RISES as the generator moves away (>20 % and >1 ppm): 229 (7.2 %), 101 of them reach >35 ppm somewhere
+median max-room peak vs distance: {1.0: 23.9, 1.5: 22.1, 2.0: 18.9, 3.0: 15.8, 4.5: 8.8, 7.0: 2.7, 10.0: 0.6, 15.0: 0.1, 20.0: 0.0}
+where the rises happen (counts):
+  by wind slice: {'main': 176, 'calm': 53}
+  by exhaust: {'random': 72, 'away': 57, 'side': 52, 'toward': 48}
+  by first distance of the rise: {1.0: 113, 1.5: 35, 2.0: 70, 3.0: 6, 4.5: 2, 7.0: 2, 10.0: 1}
+          house        room  wind slice exhaust  from_d  to_d  ppm_before  ppm_after  n_windows
+DH-A_(2)_23.prj   bedroom_3  0.01  calm    away     1.0   1.5       573.9      798.6          3
+DH-A_(1)_23.prj dining_room  0.89  main  toward     1.0   1.5       210.7      364.8          1
+MH-A_(1)_23.prj  bathroom_2  2.00  main  random     1.0   1.5       101.2      291.8          1
+MH-A_(1)_23.prj   bedroom_3  2.00  main  random     1.0   1.5       111.4      279.4          1
+MH-A_(1)_23.prj     kitchen  2.00  main  random     1.0   1.5        92.8      267.2          1

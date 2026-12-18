@@ -1,0 +1,356 @@
+{
+ "features": [
+  "f_gen_dist_house_m",
+  "f_gen_dist_room_m",
+  "f_gen_downwind_room",
+  "f_gen_crosswind_room_m",
+  "f_exhaust_toward_room",
+  "f_room_area_m2",
+  "f_room_volume_m3",
+  "f_room_floor_z_m",
+  "f_room_ext_wall_len_m",
+  "f_room_faces_gen",
+  "f_room_wind_into_wall",
+  "f_room_open_win_area_m2",
+  "f_house_n_open_win",
+  "f_house_open_win_area_m2",
+  "f_gen_dist_open_win_m",
+  "f_wind_speed_ms",
+  "f_temp_diff_c",
+  "f_leak_factor",
+  "f_house_volume_m3",
+  "f_house_n_rooms",
+  "f_house_height_m",
+  "f_house_ext_wall_len_m",
+  "f_plume_room_max_ppm",
+  "f_plume_room_mean_ppm",
+  "f_plume_room_windward_ppm",
+  "f_plume_room_win_ppm",
+  "f_plume_house_max_ppm",
+  "f_plume_house_mean_ppm",
+  "f_plume_house_windward_ppm",
+  "f_plume_openwin_flux"
+ ],
+ "id_columns": [
+  "case_id",
+  "house_name",
+  "room_name",
+  "is_bedroom",
+  "distance_m",
+  "q_kg_h"
+ ],
+ "targets": [
+  "y_peak_ppm",
+  "y_mean_ppm",
+  "y_peak_ppm_cautious",
+  "y_mean_ppm_cautious",
+  "y_peak_ppm_upper",
+  "y_mean_ppm_upper"
+ ],
+ "extra_columns": [
+  "base_house",
+  "variant",
+  "temp_c",
+  "indoor_c",
+  "merge_id",
+  "merge_kind",
+  "merge_level",
+  "n_rooms_true",
+  "n_rooms_visible",
+  "n_members"
+ ],
+ "n_rows": 1288606,
+ "n_cases": 60000,
+ "units": "targets in ppm (mole fraction) at 1 kg/h CO (scale linearly with kg/h); features: see model/FEATURE_SPEC.md",
+ "group_column_for_validation": "base_house (hold out all variants of a house together)",
+ "feature_ranges": {
+  "f_gen_dist_house_m": {
+   "min": 0.5214815420639276,
+   "p01": 0.6782903251374026,
+   "p99": 19.22032260299787,
+   "max": 19.99912330091905
+  },
+  "f_gen_dist_room_m": {
+   "min": 0.5214815420639276,
+   "p01": 0.8013617837906833,
+   "p99": 25.677137766931615,
+   "max": 38.576636149800606
+  },
+  "f_gen_downwind_room": {
+   "min": -0.9999999999995565,
+   "p01": -0.9995161598922888,
+   "p99": 0.999474781566658,
+   "max": 0.9999999999959216
+  },
+  "f_gen_crosswind_room_m": {
+   "min": 2.2222098305491045e-05,
+   "p01": 0.1379921911924178,
+   "p99": 23.562979063837957,
+   "max": 38.850489841783975
+  },
+  "f_exhaust_toward_room": {
+   "min": -1.0000000000000002,
+   "p01": -1.0,
+   "p99": 1.0,
+   "max": 1.0000000000000002
+  },
+  "f_room_area_m2": {
+   "min": 0.9138248563888042,
+   "p01": 2.0651595572679518,
+   "p99": 131.8349217813766,
+   "max": 273.53196991137605
+  },
+  "f_room_volume_m3": {
+   "min": 2.029068957864561,
+   "p01": 5.225483269491665,
+   "p99": 508.1561207529806,
+   "max": 1597.4185278165623
+  },
+  "f_room_floor_z_m": {
+   "min": -2.925597725029673,
+   "p01": -2.8657077205680115,
+   "p99": 5.593326323540433,
+   "max": 5.851795719488349
+  },
+  "f_room_ext_wall_len_m": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 46.544932856661404,
+   "max": 69.36949696946364
+  },
+  "f_room_faces_gen": {
+   "min": -1.0,
+   "p01": -1.0,
+   "p99": 0.9996984354718446,
+   "max": 0.9999999997816175
+  },
+  "f_room_wind_into_wall": {
+   "min": -1.0,
+   "p01": -1.0,
+   "p99": 0.9999007548840674,
+   "max": 0.9999999996050734
+  },
+  "f_room_open_win_area_m2": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 1.5124949999999953,
+   "max": 5.8514
+  },
+  "f_house_n_open_win": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 6.0,
+   "max": 6.0
+  },
+  "f_house_open_win_area_m2": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 2.9429949999999954,
+   "max": 5.8514
+  },
+  "f_gen_dist_open_win_m": {
+   "min": 0.9041505625210384,
+   "p01": 1.4126681522064122,
+   "p99": 50.0,
+   "max": 50.0
+  },
+  "f_wind_speed_ms": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 9.652287213477491,
+   "max": 9.999882010187529
+  },
+  "f_temp_diff_c": {
+   "min": 5.2840017410460405e-05,
+   "p01": 0.12551431508889976,
+   "p99": 28.63038069848949,
+   "max": 31.911935916844357
+  },
+  "f_leak_factor": {
+   "min": 0.6000106617818751,
+   "p01": 0.6139188986478745,
+   "p99": 1.986125456144534,
+   "max": 1.9999998102786596
+  },
+  "f_house_volume_m3": {
+   "min": 69.93068255797647,
+   "p01": 112.65785507874392,
+   "p99": 707.4511882402553,
+   "max": 1597.4185278165623
+  },
+  "f_house_n_rooms": {
+   "min": 1.0,
+   "p01": 1.0,
+   "p99": 11.0,
+   "max": 11.0
+  },
+  "f_house_height_m": {
+   "min": 2.1942034296358233,
+   "p01": 2.224255454583707,
+   "p99": 8.614065183769577,
+   "max": 8.777193579232524
+  },
+  "f_house_ext_wall_len_m": {
+   "min": 19.070335098949826,
+   "p01": 28.73974121377187,
+   "p99": 98.0620025283641,
+   "max": 122.03303960437674
+  },
+  "f_plume_room_max_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 849.3043449266829,
+   "max": 8555.70507388422
+  },
+  "f_plume_room_mean_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 357.6460366188285,
+   "max": 4605.580204660963
+  },
+  "f_plume_room_windward_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 410.5852315352815,
+   "max": 4605.580204660963
+  },
+  "f_plume_room_win_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 227.33994705635325,
+   "max": 3471.31005623718
+  },
+  "f_plume_house_max_ppm": {
+   "min": 1.5448871544351918e-05,
+   "p01": 0.0007895628840457611,
+   "p99": 1675.1246472017644,
+   "max": 8555.70507388422
+  },
+  "f_plume_house_mean_ppm": {
+   "min": 1.9799330439052936e-06,
+   "p01": 0.00016487812001066861,
+   "p99": 231.60989943838038,
+   "max": 501.48430601723834
+  },
+  "f_plume_house_windward_ppm": {
+   "min": 3.666852266269188e-07,
+   "p01": 4.0742440201858184e-05,
+   "p99": 304.74664923362553,
+   "max": 1605.1597560749922
+  },
+  "f_plume_openwin_flux": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 322.618487316566,
+   "max": 3934.1315946267796
+  }
+ },
+ "targets_note": "y_peak_ppm / y_mean_ppm: central plume (NIST TN 1637 fit). *_cautious: cautious plume (NIST TN 1666 fit, TN 1637 as a soft floor), same CONTAM run. The cautious label is not higher in every row; *_upper = max(central, cautious) per room. All f_plume_* features use the central plume.",
+ "source_sweep": "frozen_ah.parquet",
+ "created": "2026-12-17 19:38:43",
+ "source_code_version_sha1": "49bcdbee2b6d",
+ "features_code_version_sha1": "49bcdbee2b6d",
+ "geometry": "app: every room's exterior walls found with app_ext_walls (RoomFeatures.extWallPieces)",
+ "merge_augmentation": {
+  "merge_variants_per_case": 3,
+  "merge_seed": 4004,
+  "rule": "merge_id 0 = CONTAM's rooms; 1..n = merges of same-floor neighbours (shared wall >= 0.5 m), partial (random target count), per_floor or whole house; merged room = box around the members, lowest floor, height to the highest ceiling, app_ext_walls; peak label = max of members, 8-h mean = CONTAM-volume-weighted mean; *_upper = max(central, cautious) of the row",
+  "rows_by_merge_kind": {
+   "partial": 602764,
+   "none": 560000,
+   "per_floor": 95979,
+   "whole": 29863
+  },
+  "room_lists_by_merge_kind": {
+   "partial": 101676,
+   "none": 60000,
+   "per_floor": 38417,
+   "whole": 29863
+  },
+  "room_lists_by_n_rooms_visible": {
+   "1": 29863,
+   "2": 19272,
+   "3": 28128,
+   "4": 17481,
+   "5": 17634,
+   "6": 17639,
+   "7": 17748,
+   "8": 24497,
+   "9": 35265,
+   "10": 12429,
+   "11": 10000
+  },
+  "rows_by_n_rooms_visible": {
+   "1": 29863,
+   "2": 38544,
+   "3": 84384,
+   "4": 69924,
+   "5": 88170,
+   "6": 105834,
+   "7": 124236,
+   "8": 195976,
+   "9": 317385,
+   "10": 124290,
+   "11": 110000
+  }
+ },
+ "merge_columns": [
+  "merge_id",
+  "merge_kind",
+  "merge_level",
+  "n_rooms_true",
+  "n_rooms_visible",
+  "n_members"
+ ],
+ "design_ranges": {
+  "f_gen_dist_house_m": [
+   0.9,
+   20.0
+  ],
+  "f_gen_dist_room_m": [
+   0.9,
+   null
+  ],
+  "f_gen_crosswind_room_m": [
+   0.0,
+   null
+  ],
+  "f_house_n_open_win": [
+   0,
+   6
+  ],
+  "f_gen_dist_open_win_m": [
+   null,
+   50.0
+  ],
+  "f_wind_speed_ms": [
+   0.0,
+   10.0
+  ],
+  "f_temp_diff_c": [
+   0.0,
+   32.0
+  ],
+  "f_leak_factor": [
+   0.6,
+   2.0
+  ],
+  "f_gen_downwind_room": [
+   -1.0,
+   1.0
+  ],
+  "f_exhaust_toward_room": [
+   -1.0,
+   1.0
+  ],
+  "f_room_faces_gen": [
+   -1.0,
+   1.0
+  ],
+  "f_room_wind_into_wall": [
+   -1.0,
+   1.0
+  ]
+ },
+ "design_ranges_note": "Limits the sweep sampled these inputs over (or that hold by definition; None = use feature_ranges). Observed min/max in feature_ranges can sit a hair inside them. For the app's out-of-range check use design_ranges where given, else feature_ranges."
+}

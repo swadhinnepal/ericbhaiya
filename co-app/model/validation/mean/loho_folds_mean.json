@@ -1,0 +1,398 @@
+[
+ {
+  "held_out": "DH-A_(1)",
+  "n_test_rows": 66672,
+  "mono": {
+   "params": {
+    "max_depth": 6,
+    "learning_rate": 0.08,
+    "min_child_weight": 30,
+    "subsample": 1.0,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 3.0
+   },
+   "n_trees": 205,
+   "inner_rmse_log10": 0.4836075068186023,
+   "monotone": {
+    "f_gen_dist_house_m": -1,
+    "f_gen_dist_room_m": -1,
+    "f_gen_dist_open_win_m": -1,
+    "f_plume_room_max_ppm": 1,
+    "f_plume_room_mean_ppm": 1,
+    "f_plume_room_windward_ppm": 1,
+    "f_plume_room_win_ppm": 1,
+    "f_plume_house_max_ppm": 1,
+    "f_plume_house_mean_ppm": 1,
+    "f_plume_house_windward_ppm": 1,
+    "f_plume_openwin_flux": 1
+   }
+  },
+  "margins_log10": {
+   "room": {
+    "1": {
+     "0": 2.23038428822714,
+     "0.001": 1.8885367157514683,
+     "0.005": 1.573771534359037,
+     "0.01": 1.4165141860600106,
+     "0.02": 1.2535418848152748
+    },
+    "0.15": {
+     "0": 1.7999845682192235,
+     "0.001": 1.7999845682192235,
+     "0.005": 1.7908434210825352,
+     "0.01": 1.7381845651674657,
+     "0.02": 1.5950127779055028
+    }
+   },
+   "spot": {
+    "1": {
+     "0": 1.6816723326798073,
+     "0.001": 1.4718890468235604,
+     "0.005": 1.1028448919411293,
+     "0.01": 0.9166325310822121,
+     "0.02": 0.7875906805153481
+    },
+    "0.15": {
+     "0": 1.3526992736864476,
+     "0.001": 1.3526992736864476,
+     "0.005": 1.3526992736864476,
+     "0.01": 1.264398568730393,
+     "0.02": 1.2507356344271092
+    }
+   }
+  },
+  "inner_oof_rmse_log10": 0.49171169736248477,
+  "plume_baseline_feature": "f_plume_house_windward_ppm",
+  "seconds": 40.5
+ },
+ {
+  "held_out": "DH-A_(2)",
+  "n_test_rows": 83330,
+  "mono": {
+   "params": {
+    "max_depth": 8,
+    "learning_rate": 0.08,
+    "min_child_weight": 10,
+    "subsample": 0.7,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.5
+   },
+   "n_trees": 81,
+   "inner_rmse_log10": 0.4734861606794746,
+   "monotone": {
+    "f_gen_dist_house_m": -1,
+    "f_gen_dist_room_m": -1,
+    "f_gen_dist_open_win_m": -1,
+    "f_plume_room_max_ppm": 1,
+    "f_plume_room_mean_ppm": 1,
+    "f_plume_room_windward_ppm": 1,
+    "f_plume_room_win_ppm": 1,
+    "f_plume_house_max_ppm": 1,
+    "f_plume_house_mean_ppm": 1,
+    "f_plume_house_windward_ppm": 1,
+    "f_plume_openwin_flux": 1
+   }
+  },
+  "margins_log10": {
+   "room": {
+    "1": {
+     "0": 2.000630689656316,
+     "0.001": 1.7380617315526596,
+     "0.005": 1.4924565235729805,
+     "0.01": 1.3939996043797127,
+     "0.02": 1.2628299574013344
+    },
+    "0.15": {
+     "0": 2.2360023497152715,
+     "0.001": 2.2360023497152715,
+     "0.005": 2.1488630710649876,
+     "0.01": 2.100880080323258,
+     "0.02": 1.992351347069779
+    }
+   },
+   "spot": {
+    "1": {
+     "0": 1.5323685685749642,
+     "0.001": 1.3035955409165016,
+     "0.005": 1.0011579374428383,
+     "0.01": 0.9058958868141762,
+     "0.02": 0.7771549800987831
+    },
+    "0.15": {
+     "0": 1.2766466079759984,
+     "0.001": 1.2766466079759984,
+     "0.005": 1.2766466079759984,
+     "0.01": 1.172454112629929,
+     "0.02": 1.089971774678269
+    }
+   }
+  },
+  "inner_oof_rmse_log10": 0.48642521201640915,
+  "plume_baseline_feature": "f_plume_house_windward_ppm",
+  "seconds": 47.4
+ },
+ {
+  "held_out": "DH-B_(1)",
+  "n_test_rows": 91663,
+  "mono": {
+   "params": {
+    "max_depth": 8,
+    "learning_rate": 0.08,
+    "min_child_weight": 10,
+    "subsample": 0.7,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.5
+   },
+   "n_trees": 192,
+   "inner_rmse_log10": 0.4091105030727002,
+   "monotone": {
+    "f_gen_dist_house_m": -1,
+    "f_gen_dist_room_m": -1,
+    "f_gen_dist_open_win_m": -1,
+    "f_plume_room_max_ppm": 1,
+    "f_plume_room_mean_ppm": 1,
+    "f_plume_room_windward_ppm": 1,
+    "f_plume_room_win_ppm": 1,
+    "f_plume_house_max_ppm": 1,
+    "f_plume_house_mean_ppm": 1,
+    "f_plume_house_windward_ppm": 1,
+    "f_plume_openwin_flux": 1
+   }
+  },
+  "margins_log10": {
+   "room": {
+    "1": {
+     "0": 1.9411434585805527,
+     "0.001": 1.6876509765740029,
+     "0.005": 1.4428856650944344,
+     "0.01": 1.3164106587525002,
+     "0.02": 1.1725233773346535
+    },
+    "0.15": {
+     "0": 2.2812685905504613,
+     "0.001": 2.2812685905504613,
+     "0.005": 2.1835762499380498,
+     "0.01": 2.1581245599794774,
+     "0.02": 1.9809570251512914
+    }
+   },
+   "spot": {
+    "1": {
+     "0": 1.223021862899839,
+     "0.001": 0.9614386538620583,
+     "0.005": 0.7874398807640663,
+     "0.01": 0.7188413719292275,
+     "0.02": 0.6345755437965981
+    },
+    "0.15": {
+     "0": 1.382035845379868,
+     "0.001": 1.382035845379868,
+     "0.005": 1.382035845379868,
+     "0.01": 1.298299068074265,
+     "0.02": 1.0110822855043797
+    }
+   }
+  },
+  "inner_oof_rmse_log10": 0.40609699067904387,
+  "plume_baseline_feature": "f_plume_house_windward_ppm",
+  "seconds": 97.5
+ },
+ {
+  "held_out": "DH-B_(2)",
+  "n_test_rows": 125010,
+  "mono": {
+   "params": {
+    "max_depth": 6,
+    "learning_rate": 0.08,
+    "min_child_weight": 30,
+    "subsample": 1.0,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 3.0
+   },
+   "n_trees": 222,
+   "inner_rmse_log10": 0.4712934221966744,
+   "monotone": {
+    "f_gen_dist_house_m": -1,
+    "f_gen_dist_room_m": -1,
+    "f_gen_dist_open_win_m": -1,
+    "f_plume_room_max_ppm": 1,
+    "f_plume_room_mean_ppm": 1,
+    "f_plume_room_windward_ppm": 1,
+    "f_plume_room_win_ppm": 1,
+    "f_plume_house_max_ppm": 1,
+    "f_plume_house_mean_ppm": 1,
+    "f_plume_house_windward_ppm": 1,
+    "f_plume_openwin_flux": 1
+   }
+  },
+  "margins_log10": {
+   "room": {
+    "1": {
+     "0": 2.1209768931027044,
+     "0.001": 1.8473843595589987,
+     "0.005": 1.5518826822395912,
+     "0.01": 1.4605765918846718,
+     "0.02": 1.331429062282621
+    },
+    "0.15": {
+     "0": 2.3123093484449773,
+     "0.001": 2.3123093484449773,
+     "0.005": 2.233969861130753,
+     "0.01": 2.222162031989136,
+     "0.02": 2.1111500798273473
+    }
+   },
+   "spot": {
+    "1": {
+     "0": 1.5480708757992379,
+     "0.001": 1.3692170361633889,
+     "0.005": 1.0751642564888588,
+     "0.01": 0.9387046674843422,
+     "0.02": 0.7874061445351235
+    },
+    "0.15": {
+     "0": 1.3250108896303563,
+     "0.001": 1.3250108896303563,
+     "0.005": 1.3250108896303563,
+     "0.01": 1.2125378786135106,
+     "0.02": 1.0489690242815404
+    }
+   }
+  },
+  "inner_oof_rmse_log10": 0.5100164565951845,
+  "plume_baseline_feature": "f_plume_house_windward_ppm",
+  "seconds": 38.3
+ },
+ {
+  "held_out": "DH-C_(1)",
+  "n_test_rows": 108316,
+  "mono": {
+   "params": {
+    "max_depth": 8,
+    "learning_rate": 0.08,
+    "min_child_weight": 10,
+    "subsample": 0.7,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0.5
+   },
+   "n_trees": 86,
+   "inner_rmse_log10": 0.4589095785552252,
+   "monotone": {
+    "f_gen_dist_house_m": -1,
+    "f_gen_dist_room_m": -1,
+    "f_gen_dist_open_win_m": -1,
+    "f_plume_room_max_ppm": 1,
+    "f_plume_room_mean_ppm": 1,
+    "f_plume_room_windward_ppm": 1,
+    "f_plume_room_win_ppm": 1,
+    "f_plume_house_max_ppm": 1,
+    "f_plume_house_mean_ppm": 1,
+    "f_plume_house_windward_ppm": 1,
+    "f_plume_openwin_flux": 1
+   }
+  },
+  "margins_log10": {
+   "room": {
+    "1": {
+     "0": 2.035716293251096,
+     "0.001": 1.7377322668786637,
+     "0.005": 1.4743948558922402,
+     "0.01": 1.392435548698484,
+     "0.02": 1.2896059731598488
+    },
+    "0.15": {
+     "0": 2.257592850785294,
+     "0.001": 2.257592850785294,
+     "0.005": 2.2031152485418706,
+     "0.01": 2.1363981901216893,
+     "0.02": 2.0502728162813573
+    }
+   },
+   "spot": {
+    "1": {
+     "0": 1.379660216962873,
+     "0.001": 1.273840544616758,
+     "0.005": 0.9531022886391274,
+     "0.01": 0.8415982107277504,
+     "0.02": 0.7287753204460732
+    },
+    "0.15": {
+     "0": 1.2178293405580907,
+     "0.001": 1.2178293405580907,
+     "0.005": 1.2178293405580907,
+     "0.01": 1.2139993845034032,
+     "0.02": 1.009769672017136
+    }
+   }
+  },
+  "inner_oof_rmse_log10": 0.48376019412602084,
+  "plume_baseline_feature": "f_plume_house_windward_ppm",
+  "seconds": 32.1
+ },
+ {
+  "held_out": "MH-A_(1)",
+  "n_test_rows": 58338,
+  "mono": {
+   "params": {
+    "max_depth": 6,
+    "learning_rate": 0.08,
+    "min_child_weight": 30,
+    "subsample": 1.0,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 3.0
+   },
+   "n_trees": 189,
+   "inner_rmse_log10": 0.4680035660701094,
+   "monotone": {
+    "f_gen_dist_house_m": -1,
+    "f_gen_dist_room_m": -1,
+    "f_gen_dist_open_win_m": -1,
+    "f_plume_room_max_ppm": 1,
+    "f_plume_room_mean_ppm": 1,
+    "f_plume_room_windward_ppm": 1,
+    "f_plume_room_win_ppm": 1,
+    "f_plume_house_max_ppm": 1,
+    "f_plume_house_mean_ppm": 1,
+    "f_plume_house_windward_ppm": 1,
+    "f_plume_openwin_flux": 1
+   }
+  },
+  "margins_log10": {
+   "room": {
+    "1": {
+     "0": 2.117505995428144,
+     "0.001": 1.8263071569259755,
+     "0.005": 1.5331246236916176,
+     "0.01": 1.4054139534588448,
+     "0.02": 1.2595605234261147
+    },
+    "0.15": {
+     "0": 1.980414980511704,
+     "0.001": 1.980414980511704,
+     "0.005": 1.7703859149027257,
+     "0.01": 1.655531757931748,
+     "0.02": 1.386034720997849
+    }
+   },
+   "spot": {
+    "1": {
+     "0": 1.5300168673153511,
+     "0.001": 1.367638734972059,
+     "0.005": 1.0148833374138466,
+     "0.01": 0.8769249896164528,
+     "0.02": 0.7417713979836098
+    },
+    "0.15": {
+     "0": 1.319766992192307,
+     "0.001": 1.319766992192307,
+     "0.005": 1.319766992192307,
+     "0.01": 1.1772565780687718,
+     "0.02": 1.0909802852678685
+    }
+   }
+  },
+  "inner_oof_rmse_log10": 0.4773611685083485,
+  "plume_baseline_feature": "f_plume_house_max_ppm",
+  "seconds": 39.4
+ }
+]

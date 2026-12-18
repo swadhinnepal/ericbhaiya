@@ -1,0 +1,79 @@
+--- pipeline/plume.py	2026-12-15 08:42:55.530946150 +0000
++++ pipeline/review/plume_patched.py	2026-12-15 08:43:30.493686639 +0000
+@@ -1,5 +1,5 @@
+ """
+-plume.py - how much generator CO sits outside each window, door and leak of a house.
++plume_patched.py (physics review copy of plume.py) - how much generator CO sits outside each window, door and leak of a house.
+ 
+ CONTAM only moves air between rooms. It must be told the outdoor CO at every opening.
+ NIST used CFD (a full fluid-dynamics simulation) for that. We use a simple, explainable
+@@ -67,6 +67,17 @@
+     "lw_pow": 8.0,        # sharpness of the leeward cavity edge at distance Rlw (steep:
+                           # TN 1637: "well diluted outside the recirculation zone")
+     "ww_pow": 4.0,        # sharpness of the windward eddy edge
++    # ---- added by the physics review (pipeline/review/PHYSICS_REVIEW.md) ----
++    "adv": 1.0,           # 1 = pool term uses the advection-diffusion point-source solution
++                          # (CO cannot diffuse far UPWIND against the wind); 0 = old isotropic pool
++    "ww_gate": 1.0,       # 1 = windward build-up only for openings DOWNWIND of the generator
++                          # (fix for build-up appearing on the upwind wall when the generator
++                          # is behind the house); 0 = old behaviour
++    "buoy_f13": 0.0,      # (buoyancy flux F, m4/s3)^(1/3) of the hot exhaust for Briggs plume
++                          # rise dh = 1.6 F^(1/3) x^(2/3) / u. ~0.35 for a 5 kW generator
++                          # (288 C, ~0.009 m3/s exhaust; TN 1666). 0 = off (old behaviour)
++    "jet_cap_away": 1.0,  # 1 = old: jet shift capped at half the distance to the house even when
++                          # the exhaust points AWAY; 0 = cap only applies when pointing toward the house
+ }
+ 
+ # Which constants are multiplied in the robustness sweep (x0.5 / x2).
+@@ -119,7 +130,12 @@
+ 
+     # exhaust jet: virtual source pushed out (never more than half way to the house)
+     ed = math.radians(gen["exhaust_dir"])
+-    jl = min(p["jet_len"], 0.5 * d_out) if d_out > 0 else 0.0
++    to_c = math.atan2(cx - gen["x"], cy - gen["y"])
++    toward_house = math.cos(ed - to_c)               # +1 exhaust points at the house centre
++    if p["jet_cap_away"] or toward_house > 0:
++        jl = min(p["jet_len"], 0.5 * d_out) if d_out > 0 else 0.0
++    else:
++        jl = p["jet_len"]
+     sx = gen["x"] + jl * math.sin(ed)
+     sy = gen["y"] + jl * math.cos(ed)
+     h = p["h_eff"]
+@@ -153,12 +169,21 @@
+         if along > 0.05:
+             sy_ = p["sig0"] + along * math.tan(sig_th)
+             sz_ = p["sig0"] + p["sigz_a"] * along
++            hx = h + 1.6 * p["buoy_f13"] * along ** (2.0 / 3.0) / u     # Briggs buoyant rise
+             c_plume = (q / (2 * math.pi * u * sy_ * sz_)
+                        * math.exp(-cross ** 2 / (2 * sy_ ** 2))
+-                       * (math.exp(-(z - h) ** 2 / (2 * sz_ ** 2)) + math.exp(-(z + h) ** 2 / (2 * sz_ ** 2))))
++                       * (math.exp(-(z - hx) ** 2 / (2 * sz_ ** 2)) + math.exp(-(z + hx) ** 2 / (2 * sz_ ** 2))))
+ 
+         # 2) calm-air pool around the generator (all directions, ground-reflected)
+         c_pool = q / (2 * math.pi * k * r)
++        if p["adv"]:
++            # steady point source in a uniform wind u with eddy diffusivity k (ground-reflected):
++            # C = q / (2 pi k r) * exp(-u (r - x) / (2 k)), x = distance downwind. Equal to the old
++            # pool straight downwind, but decays upwind on the length scale 2k/u (~3 m here).
++            # horizontal only: near the wall vertical mixing is fast, so height does not count
++            # as "upwind" distance
++            r_h = math.hypot(dx, dy)
++            c_pool *= math.exp(-p["adv"] * u * max(r_h - along, 0.0) / (2 * k))
+ 
+         # 4a) which way does this wall face relative to the generator?
+         nx, ny = math.sin(math.radians(o["wazm"])), math.cos(math.radians(o["wazm"]))
+@@ -170,7 +195,13 @@
+         into_wall = -(nx * wx + ny * wy)             # +1 when wind blows straight at the wall
+         c = c_plume + c_pool
+         if into_wall > 0:
+-            c *= 1.0 + p["wall_gain"] * into_wall ** p["ang_pow"] * ww_decay
++            gate = 1.0
++            if p["ww_gate"]:
++                # build-up needs the generator's plume to be blown INTO this wall: opening must be
++                # downwind of the source (cos of angle between wind and source->opening >= 0)
++                dh = math.hypot(dx, dy)
++                gate = max(0.0, along / dh) if dh > 1e-6 else 1.0
++            c *= 1.0 + p["wall_gain"] * into_wall ** p["ang_pow"] * ww_decay * gate
+         if facing < 0:
+             c *= p["shield"] + (1 - p["shield"]) * (1 + facing) ** 2
+ 

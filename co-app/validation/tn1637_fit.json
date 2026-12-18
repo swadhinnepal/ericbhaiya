@@ -1,0 +1,35 @@
+{
+ "mode": "fit",
+ "start_loss": 0.059136926629731336,
+ "loss": 0.059137397778946534,
+ "evaluations": 343,
+ "fit_keys": [
+  "wall_gain",
+  "ww_frac",
+  "k_pool",
+  "k_pool_u",
+  "sigz_a"
+ ],
+ "seconds": 21.1,
+ "rms_log_error": 0.24318182041210756,
+ "params": {
+  "jet_len": 1.0,
+  "u_min": 0.3,
+  "u_frac": 0.6,
+  "sig0": 0.5,
+  "sigth_a": 0.2,
+  "sigth_b": 0.4,
+  "sigz_a": 0.5,
+  "h_eff": 0.6,
+  "k_pool": 0.01,
+  "k_pool_u": 1.5738695314161089,
+  "wall_gain": 15.257541782843807,
+  "ww_frac": 0.4472482311192344,
+  "ang_pow": 2.0,
+  "shield": 0.15,
+  "cavity": 0.25,
+  "lw_cav": 45.0,
+  "lw_pow": 8.0,
+  "ww_pow": 4.0
+ }
+}

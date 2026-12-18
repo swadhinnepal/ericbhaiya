@@ -1,0 +1,333 @@
+import Foundation
+import CoreGraphics
+
+/// How the house was scanned.
+///
+/// Indoor: you walk through the rooms, so the scan sees the inside of the walls. Everything the phone
+/// did not see is "space we know nothing about" - it may be another room, not the outdoors.
+/// Outdoor: you walk around the outside of the house, so every wall the scan sees is an outside wall
+/// and every window and door it finds really does open to the outdoors.
+enum ScanMode: String, Codable, CaseIterable {
+    case indoor, outdoor
+
+    var label: String {
+        switch self {
+        case .indoor: return "Indoor scan"
+        case .outdoor: return "Outdoor scan"
+        }
+    }
+}
+
+/// A top-down plan of the house, in metres. x grows to the right, y grows down the screen.
+/// Built from the LiDAR scan (see ScanConverter) or the demo house below.
+struct HouseModel: Codable, Equatable {
+    var walls: [Wall]
+    var openings: [Opening]
+    var rooms: [Room]
+    /// Attached garage (or other non-living parts) as rectangles. Not rooms, but part of the
+    /// building outline the wind flows around (FEATURE_SPEC.md: house_rect includes the garage).
+    var garageRects: [CGRect] = []
+    /// How this plan was scanned. Old saved plans have no scan mode, so they read back as indoor.
+    var scanMode: ScanMode = .indoor
+
+    /// Where true north is on this plan. Definition (the one number every wind calculation uses):
+    /// the TRUE compass bearing, in degrees clockwise from true north, of the plan's screen-up
+    /// direction (-y). 0 = the top of the plan points north, 90 = it points east, 270 = west.
+    /// nil = nobody knows (an old saved plan, or the compass never gave a usable reading).
+    /// The plan itself comes from ARKit, whose axes point wherever the phone faced when the scan
+    /// started, so this is NOT 0 for a real scan. See HouseNorth.swift for the conversions.
+    var planNorthDeg: Double?
+    /// How sure we are of planNorthDeg, in degrees either way (the compass's own headingAccuracy,
+    /// or the spread of its readings during the scan, whichever is worse). nil = not measured.
+    var northAccuracyDeg: Double?
+    /// Where planNorthDeg came from. Old saved plans have none.
+    var northSource: NorthSource = .unknown
+
+    init(walls: [Wall], openings: [Opening], rooms: [Room],
+         garageRects: [CGRect] = [], scanMode: ScanMode = .indoor,
+         planNorthDeg: Double? = nil, northAccuracyDeg: Double? = nil, northSource: NorthSource = .unknown) {
+        self.walls = walls
+        self.openings = openings
+        self.rooms = rooms
+        self.garageRects = garageRects
+        self.scanMode = scanMode
+        self.planNorthDeg = planNorthDeg
+        self.northAccuracyDeg = northAccuracyDeg
+        self.northSource = northSource
+    }
+
+    /// Old house_plan.json files were saved before scanMode existed, so anything new is read with
+    /// decodeIfPresent and falls back to a sensible value. That way an old plan still opens.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        walls = try c.decode([Wall].self, forKey: .walls)
+        openings = try c.decode([Opening].self, forKey: .openings)
+        rooms = try c.decode([Room].self, forKey: .rooms)
+        garageRects = try c.decodeIfPresent([CGRect].self, forKey: .garageRects) ?? []
+        scanMode = try c.decodeIfPresent(ScanMode.self, forKey: .scanMode) ?? .indoor
+        // Plans saved before north was recorded: north is unknown, and the app asks for it.
+        planNorthDeg = try c.decodeIfPresent(Double.self, forKey: .planNorthDeg)
+        northAccuracyDeg = try c.decodeIfPresent(Double.self, forKey: .northAccuracyDeg)
+        northSource = (try? c.decodeIfPresent(NorthSource.self, forKey: .northSource)) ?? .unknown
+        if planNorthDeg == nil { northSource = .unknown }
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case walls, openings, rooms, garageRects, scanMode
+        case planNorthDeg, northAccuracyDeg, northSource
+    }
+
+    struct Wall: Codable, Equatable, Identifiable {
+        var id = UUID()
+        var start: CGPoint
+        var end: CGPoint
+        var isExterior: Bool = true
+        /// Does the far side of this wall really face the outdoors? Same thing as isExterior, but the
+        /// user can correct it: in an indoor scan a wall with nothing scanned behind it looks like an
+        /// outside wall even when the space behind it is just a room nobody scanned.
+        var facesOutside: Bool = true
+
+        init(id: UUID = UUID(), start: CGPoint, end: CGPoint,
+             isExterior: Bool = true, facesOutside: Bool? = nil) {
+            self.id = id
+            self.start = start
+            self.end = end
+            self.isExterior = isExterior
+            self.facesOutside = facesOutside ?? isExterior
+        }
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+            start = try c.decode(CGPoint.self, forKey: .start)
+            end = try c.decode(CGPoint.self, forKey: .end)
+            isExterior = try c.decodeIfPresent(Bool.self, forKey: .isExterior) ?? true
+            facesOutside = try c.decodeIfPresent(Bool.self, forKey: .facesOutside) ?? isExterior
+        }
+
+        enum CodingKeys: String, CodingKey {
+            case id, start, end, isExterior, facesOutside
+        }
+    }
+
+    /// What kind of hole in the wall this is. `opening` is the old name for an archway: scans saved
+    /// before archways had their own name still read back as `opening`, and it counts as an archway.
+    enum OpeningKind: String, Codable, CaseIterable {
+        case window, door, opening, vent, archway, hallway
+
+        var label: String {
+            switch self {
+            case .window: return "Window"
+            case .door: return "Door"
+            case .opening: return "Archway"
+            case .vent: return "Vent"
+            case .archway: return "Archway"
+            case .hallway: return "Hallway"
+            }
+        }
+
+        /// True for the kinds that join two parts of the inside of the house. Outside air does not
+        /// come in through these, so by default they do not lead outside.
+        /// Legacy `.opening` counts as an archway here.
+        var isInteriorByDefault: Bool {
+            switch self {
+            case .window, .door, .vent: return false
+            case .opening, .archway, .hallway: return true
+            }
+        }
+    }
+
+    struct Opening: Codable, Equatable, Identifiable {
+        var id = UUID()
+        var kind: OpeningKind
+        var position: CGPoint           // centre, top-down
+        var outwardNormal: CGVector     // unit vector pointing out of the house
+        var width: Double               // metres
+        var sillHeight: Double          // metres above floor (doors = 0)
+        var roomID: UUID?
+        /// Is it open tonight (e.g. a window cracked for the extension cord)? Closed openings
+        /// count as part of the wall's normal leakage, open ones are modelled separately.
+        var isOpen: Bool = false
+        /// Open area in m2 (window: width x how far it is opened; door: width x 2 m x fraction).
+        var openArea: Double = 0
+        /// True only when this opening joins the scanned space to the outdoors. An archway into the
+        /// hallway, or a doorway into a room nobody scanned, is NOT a way in for outside air, so it
+        /// is false there. Only openings with this set true feed the CO model.
+        var leadsOutside: Bool = true
+        /// True once the user has confirmed what this opening is. Until then the app shows a
+        /// "needs checking" badge, because RoomPlan's guess may be wrong.
+        var isLabeled: Bool = false
+
+        /// `leadsOutside: nil` means "work it out from the kind": a window, door or vent leads
+        /// outside, an archway or hallway does not.
+        init(id: UUID = UUID(), kind: OpeningKind, position: CGPoint, outwardNormal: CGVector,
+             width: Double, sillHeight: Double, roomID: UUID? = nil,
+             isOpen: Bool = false, openArea: Double = 0,
+             leadsOutside: Bool? = nil, isLabeled: Bool = false) {
+            self.id = id
+            self.kind = kind
+            self.position = position
+            self.outwardNormal = outwardNormal
+            self.width = width
+            self.sillHeight = sillHeight
+            self.roomID = roomID
+            self.isOpen = isOpen
+            self.openArea = openArea
+            self.leadsOutside = leadsOutside ?? !kind.isInteriorByDefault
+            self.isLabeled = isLabeled
+        }
+
+        /// Old saved plans have no leadsOutside and no isLabeled, so both fall back to the kind.
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+            kind = try c.decode(OpeningKind.self, forKey: .kind)
+            position = try c.decode(CGPoint.self, forKey: .position)
+            outwardNormal = try c.decode(CGVector.self, forKey: .outwardNormal)
+            width = try c.decode(Double.self, forKey: .width)
+            sillHeight = try c.decode(Double.self, forKey: .sillHeight)
+            roomID = try c.decodeIfPresent(UUID.self, forKey: .roomID)
+            isOpen = try c.decodeIfPresent(Bool.self, forKey: .isOpen) ?? false
+            openArea = try c.decodeIfPresent(Double.self, forKey: .openArea) ?? 0
+            leadsOutside = try c.decodeIfPresent(Bool.self, forKey: .leadsOutside) ?? !kind.isInteriorByDefault
+            isLabeled = try c.decodeIfPresent(Bool.self, forKey: .isLabeled) ?? false
+        }
+
+        enum CodingKeys: String, CodingKey {
+            case id, kind, position, outwardNormal, width, sillHeight, roomID
+            case isOpen, openArea, leadsOutside, isLabeled
+        }
+    }
+
+    struct Room: Codable, Equatable, Identifiable {
+        var id = UUID()
+        var name: String
+        var center: CGPoint
+        var size: CGSize
+        var isBedroom: Bool
+        /// Floor height above the ground in metres (0 = ground floor, about 2.7 = upstairs).
+        var floorZ: Double = 0
+        /// Room height in metres (2.44 if unknown).
+        var ceilingHeight: Double = 2.44
+        var rect: CGRect { CGRect(x: center.x - size.width / 2, y: center.y - size.height / 2,
+                                  width: size.width, height: size.height) }
+
+        init(id: UUID = UUID(), name: String, center: CGPoint, size: CGSize, isBedroom: Bool,
+             floorZ: Double = 0, ceilingHeight: Double = 2.44) {
+            self.id = id
+            self.name = name
+            self.center = center
+            self.size = size
+            self.isBedroom = isBedroom
+            self.floorZ = floorZ
+            self.ceilingHeight = ceilingHeight
+        }
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+            name = try c.decode(String.self, forKey: .name)
+            center = try c.decode(CGPoint.self, forKey: .center)
+            size = try c.decode(CGSize.self, forKey: .size)
+            isBedroom = try c.decodeIfPresent(Bool.self, forKey: .isBedroom) ?? false
+            floorZ = try c.decodeIfPresent(Double.self, forKey: .floorZ) ?? 0
+            ceilingHeight = try c.decodeIfPresent(Double.self, forKey: .ceilingHeight) ?? 2.44
+        }
+
+        enum CodingKeys: String, CodingKey {
+            case id, name, center, size, isBedroom, floorZ, ceilingHeight
+        }
+    }
+
+    var bounds: CGRect {
+        var pts = walls.flatMap { [$0.start, $0.end] }
+        if pts.isEmpty { pts = rooms.map(\.center) }
+        guard let first = pts.first else { return .zero }
+        var r = CGRect(origin: first, size: .zero)
+        for p in pts { r = r.union(CGRect(origin: p, size: .zero)) }
+        return r
+    }
+
+    /// Outline of the whole building, including an attached garage.
+    var buildingBounds: CGRect {
+        garageRects.reduce(bounds) { $0.union($1) }
+    }
+
+    /// The openings that really join the house to the outdoors. These are the only ones outside air
+    /// (and the generator's exhaust) can come in through, so they are the ones the CO model uses.
+    var outsideOpenings: [Opening] {
+        openings.filter(\.leadsOutside)
+    }
+
+    /// The openings the user has not confirmed yet. RoomPlan cannot tell an archway into the hallway
+    /// from a doorway to the outside, so these need a look in OpeningLabelView.
+    var unlabeledOpenings: [Opening] {
+        openings.filter { !$0.isLabeled }
+    }
+
+    /// What "there is no opening that leads outside" counts as, in metres. It is a real number on
+    /// purpose, not infinity: screens turn this distance into feet with Int(), and Int(infinity)
+    /// crashes the app. Anything this far away is further than any yard, so every rule that asks
+    /// "is it at least 20 ft away?" gives the same answer as infinity would.
+    static let noOpeningDistance = 1_000.0
+
+    /// Distance from a point to the nearest opening that leads outside (a window, door or vent).
+    /// Archways and hallways are left out on purpose: the 20 ft rule is about how far the generator
+    /// is from a way into the house, and an archway in the middle of the house is not one.
+    /// With no openings that lead outside at all, the answer is `noOpeningDistance`.
+    func nearestOpeningDistance(from p: CGPoint) -> Double {
+        let best = outsideOpenings
+            .map { Double(hypot($0.position.x - p.x, $0.position.y - p.y)) }
+            .filter { $0.isFinite }
+            .min()
+        return best ?? HouseModel.noOpeningDistance
+    }
+
+    func room(for opening: Opening) -> Room? {
+        if let id = opening.roomID, let r = rooms.first(where: { $0.id == id }) { return r }
+        return rooms.min { a, b in
+            hypot(a.center.x - opening.position.x, a.center.y - opening.position.y)
+                < hypot(b.center.x - opening.position.x, b.center.y - opening.position.y)
+        }
+    }
+}
+
+// MARK: - Demo house (a one-story ranch, about 50 x 32 ft) so the app works before a scan
+
+extension HouseModel {
+    static let demo: HouseModel = {
+        let w = 15.0, h = 9.8
+        func wall(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double, ext: Bool = true) -> Wall {
+            Wall(start: CGPoint(x: x1, y: y1), end: CGPoint(x: x2, y: y2), isExterior: ext)
+        }
+        let walls = [
+            wall(-w/2, -h/2, w/2, -h/2), wall(w/2, -h/2, w/2, h/2),
+            wall(w/2, h/2, -w/2, h/2), wall(-w/2, h/2, -w/2, -h/2),
+            wall(-1.5, -h/2, -1.5, h/2, ext: false), wall(-w/2, 0.6, w/2, 0.6, ext: false),
+            wall(3.5, -h/2, 3.5, 0.6, ext: false),
+        ]
+        let bed1 = Room(name: "Bedroom 1", center: CGPoint(x: -4.5, y: -2.2), size: CGSize(width: 6, height: 5.3), isBedroom: true)
+        let bed2 = Room(name: "Bedroom 2", center: CGPoint(x: -4.5, y: 2.7), size: CGSize(width: 6, height: 4.3), isBedroom: true)
+        let living = Room(name: "Living room", center: CGPoint(x: 1.0, y: -2.2), size: CGSize(width: 5, height: 5.3), isBedroom: false)
+        let kitchen = Room(name: "Kitchen", center: CGPoint(x: 5.5, y: -2.2), size: CGSize(width: 4, height: 5.3), isBedroom: false)
+        let family = Room(name: "Family room", center: CGPoint(x: 3.0, y: 2.7), size: CGSize(width: 9, height: 4.3), isBedroom: false)
+
+        func op(_ k: OpeningKind, _ x: Double, _ y: Double, _ nx: Double, _ ny: Double, _ room: Room) -> Opening {
+            Opening(kind: k, position: CGPoint(x: x, y: y), outwardNormal: CGVector(dx: nx, dy: ny),
+                    width: k == .door ? 0.9 : 1.0, sillHeight: k == .window ? 0.9 : 0, roomID: room.id,
+                    isLabeled: true)
+        }
+        // The demo house is made up, so its openings are already labelled: every one of them is a
+        // window, door or vent in an outside wall, and all of them lead outside.
+        let openings = [
+            op(.window, -4.5, -h/2, 0, -1, bed1), op(.window, -w/2, -2.2, -1, 0, bed1),
+            op(.window, -4.5, h/2, 0, 1, bed2), op(.window, -w/2, 2.7, -1, 0, bed2),
+            op(.window, 1.0, -h/2, 0, -1, living), op(.door, 2.6, -h/2, 0, -1, living),
+            op(.window, 5.5, -h/2, 0, -1, kitchen), op(.vent, w/2, -1.0, 1, 0, kitchen),
+            op(.window, 3.0, h/2, 0, 1, family), op(.door, 6.0, h/2, 0, 1, family),
+        ]
+        // The demo house is drawn with north at the top of the plan, so north is known: 0 degrees.
+        return HouseModel(walls: walls, openings: openings, rooms: [bed1, bed2, living, kitchen, family],
+                          planNorthDeg: 0, northSource: .manual)
+    }()
+}

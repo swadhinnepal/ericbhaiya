@@ -1,0 +1,1014 @@
+import SwiftUI
+import UIKit
+import SceneKit
+import simd
+
+// MARK: - How much detail to draw
+//
+// The same scene is used by three screens, so each one picks a budget.
+// Fewer streamlines = less maths when the scene is built and fewer triangles to draw.
+
+enum HouseSceneQuality: Equatable {
+    case full      // the Results screen: the main picture
+    case light     // the Place screen: still rich, but rebuilt whenever the generator moves
+    case hero      // the small turning scene on the Home screen
+
+    var exhaustLines: Int {
+        switch self {
+        case .full: return 170
+        case .light: return 110
+        case .hero: return 34
+        }
+    }
+
+    var airLines: Int {
+        switch self {
+        case .full: return 110
+        case .light: return 70
+        case .hero: return 26
+        }
+    }
+
+    /// Lines blown back OUT of each downwind opening.
+    var outflowLinesPerOpening: Int {
+        switch self {
+        case .full: return 4
+        case .light: return 3
+        case .hero: return 0
+        }
+    }
+
+    /// Lines through each archway / hallway, from room to room.
+    var interiorLinesPerGap: Int {
+        switch self {
+        case .full: return 3
+        case .light: return 2
+        case .hero: return 0
+        }
+    }
+
+    var exhaustBeads: Int {
+        switch self {
+        case .full: return 60
+        case .light: return 36
+        case .hero: return 6
+        }
+    }
+
+    var airBeads: Int {
+        switch self {
+        case .full: return 30
+        case .light: return 18
+        case .hero: return 4
+        }
+    }
+
+    /// Width in pixels of the CO picture painted on the ground (0 = don't paint it).
+    var fieldPixels: Int {
+        switch self {
+        case .full: return 96
+        case .light: return 64
+        case .hero: return 0
+        }
+    }
+
+    var framesPerSecond: Int {
+        switch self {
+        case .full, .light: return 60
+        case .hero: return 30
+        }
+    }
+}
+
+// MARK: - Building the scene
+//
+// Everything here is plain geometry: no physics, no per-frame work. The only things that
+// move afterwards are (a) a texture sliding along the streamlines and (b) a few beads and
+// arrows running SCNActions, which the graphics chip handles on its own.
+
+enum HouseSceneBuilder {
+
+    /// Names so the view can find the parts it updates while a finger is down.
+    enum NodeName {
+        static let flow = "flow"
+        static let generator = "generator"
+        static let generatorTurn = "generatorTurn"
+        static let distance = "distance"
+    }
+
+    /// Everything except the generator and the distance line (those are rebuilt on their own).
+    static func buildWorld(_ inputs: AirflowInputs, options: HouseSceneOptions) -> SCNNode {
+        let root = SCNNode()
+        let field = AirflowVelocityField(inputs: inputs)
+
+        if options.showCOField && options.quality.fieldPixels > 0 {
+            root.addChildNode(groundField(inputs, pixels: options.quality.fieldPixels))
+        }
+        if options.showZone && !inputs.zone.isEmpty {
+            root.addChildNode(zoneField(inputs))
+        }
+        root.addChildNode(groundGrid(field.world))
+        root.addChildNode(house(inputs, options: options))
+        if options.showGhost, let ghost = scannedGhost(inputs) { root.addChildNode(ghost) }
+        if options.showRooms { root.addChildNode(rooms(inputs, options: options)) }
+        root.addChildNode(openings(inputs, options: options))
+        if options.showRings { root.addChildNode(openingRings(inputs.house)) }
+        if options.showWindArrow { root.addChildNode(windArrow(inputs, field: field)) }
+        if options.showFlow {
+            let flow = streamlines(inputs, field: field, options: options)
+            flow.name = NodeName.flow
+            root.addChildNode(flow)
+        }
+        return root
+    }
+
+    // MARK: ground CO field
+
+    /// A coloured picture lying on the ground: blue = lower CO, red = higher CO.
+    /// Each pixel asks AirflowCOField.estimatedGroundCO for the CO at that spot.
+    private static func groundField(_ inputs: AirflowInputs, pixels n: Int) -> SCNNode {
+        let world = PlanMapper.worldRect(for: inputs.house)
+        let houseRect = inputs.house.bounds
+        // Paint straight into a byte buffer and make one picture at the end. Filling each
+        // pixel with its own CoreGraphics call was about 9,000 calls per rebuild.
+        var bytes = [UInt8](repeating: 0, count: n * n * 4)
+        func byte(_ v: Double) -> UInt8 { UInt8(max(0, min(255, (v * 255).rounded()))) }
+        for row in 0..<n {
+            for col in 0..<n {
+                // pixel (col, row) -> plan point. Row 0 = the top of the plan.
+                let fx = (Double(col) + 0.5) / Double(n)
+                let fy = (Double(row) + 0.5) / Double(n)
+                let p = CGPoint(x: Double(world.minX) + fx * Double(world.width),
+                                y: Double(world.minY) + fy * Double(world.height))
+                let c = AirflowCOField.estimatedGroundCO(atPlan: p, inputs: inputs, houseRect: houseRect)
+                let t = AirflowCOField.normalized(c)
+                // fade out near the edge so the field has no hard border
+                let edge = min(fx, 1 - fx, fy, 1 - fy)
+                let vignette = min(1, edge / 0.12)
+                // Low CO stays a dim blue haze; only the plume itself gets bright. On an
+                // additive material, darker simply means more see-through.
+                let brightness = (0.06 + 0.52 * pow(t, 1.3)) * vignette
+                let rgb = CFDPalette.rgb(t) * brightness
+                let i = (row * n + col) * 4
+                bytes[i] = byte(rgb.x)
+                bytes[i + 1] = byte(rgb.y)
+                bytes[i + 2] = byte(rgb.z)
+                bytes[i + 3] = 255
+            }
+        }
+        let image = rgbaImage(bytes, size: n) ?? UIImage()
+        return groundPlane(image: image, world: world, y: 0.01, order: -10)
+    }
+
+    /// An opaque n x n picture from RGBA bytes.
+    private static func rgbaImage(_ bytes: [UInt8], size n: Int) -> UIImage? {
+        guard let provider = CGDataProvider(data: Data(bytes) as CFData),
+              let cg = CGImage(width: n, height: n, bitsPerComponent: 8, bitsPerPixel: 32,
+                               bytesPerRow: n * 4, space: CGColorSpaceCreateDeviceRGB(),
+                               bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+                               provider: provider, decode: nil, shouldInterpolate: true,
+                               intent: .defaultIntent)
+        else { return nil }
+        return UIImage(cgImage: cg)
+    }
+
+    /// The prediction's yard map: a soft dot for every square it looked at.
+    private static func zoneField(_ inputs: AirflowInputs) -> SCNNode {
+        let world = PlanMapper.worldRect(for: inputs.house)
+        let n = 128
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: n, height: n), format: format)
+        let image = renderer.image { ctx in
+            let dot = CGFloat(n) * CGFloat(1.9 / max(1, Double(world.width)))
+            for cell in inputs.zone {
+                let fx = (Double(cell.center.x) - Double(world.minX)) / Double(max(0.1, world.width))
+                let fy = (Double(cell.center.y) - Double(world.minY)) / Double(max(0.1, world.height))
+                guard fx > -0.05, fx < 1.05, fy > -0.05, fy < 1.05 else { continue }
+                let c = CGPoint(x: CGFloat(fx) * CGFloat(n), y: CGFloat(fy) * CGFloat(n))
+                let colour = UIColor(Theme.color(for: cell.level))
+                colour.withAlphaComponent(cell.level == .lower ? 0.30 : 0.16).setFill()
+                ctx.cgContext.fillEllipse(in: CGRect(x: c.x - dot / 2, y: c.y - dot / 2, width: dot, height: dot))
+            }
+        }
+        return groundPlane(image: image, world: world, y: 0.03, order: -8)
+    }
+
+    /// A flat picture lying on the yard.
+    private static func groundPlane(image: UIImage, world: CGRect, y: Double, order: Int) -> SCNNode {
+        let plane = SCNPlane(width: world.width, height: world.height)
+        let m = glowMaterial(.white)
+        m.diffuse.contents = image
+        // Smooth between pixels and between mip levels: without this the small picture is
+        // drawn as big hard-edged squares.
+        m.diffuse.magnificationFilter = .linear
+        m.diffuse.minificationFilter = .linear
+        m.diffuse.mipFilter = .linear
+        m.diffuse.wrapS = .clamp
+        m.diffuse.wrapT = .clamp
+        plane.materials = [m]
+        let node = SCNNode(geometry: plane)
+        node.eulerAngles.x = -.pi / 2                // lie flat, facing up
+        node.position = SCNVector3(x: Float(world.midX), y: Float(y), z: Float(world.midY))
+        node.renderingOrder = order
+        return node
+    }
+
+    /// Faint 2 m grid on the yard, like the flat plan.
+    private static func groundGrid(_ world: CGRect) -> SCNNode {
+        var pts: [SCNVector3] = []
+        var x = (Double(world.minX) / 2).rounded(.down) * 2
+        while x <= Double(world.maxX) {
+            pts.append(SCNVector3(x: Float(x), y: 0.02, z: Float(world.minY)))
+            pts.append(SCNVector3(x: Float(x), y: 0.02, z: Float(world.maxY)))
+            x += 2
+        }
+        var z = (Double(world.minY) / 2).rounded(.down) * 2
+        while z <= Double(world.maxY) {
+            pts.append(SCNVector3(x: Float(world.minX), y: 0.02, z: Float(z)))
+            pts.append(SCNVector3(x: Float(world.maxX), y: 0.02, z: Float(z)))
+            z += 2
+        }
+        return SCNNode(geometry: lineGeometry(pts, color: AirflowColors.ui(AirflowColors.white, brightness: 0.06)))
+    }
+
+    // MARK: house
+
+    /// Walls as see-through glowing panels with bright edges, a floor slab and the garage.
+    /// A wall that faces the outdoors is drawn brightest: that is the shell the wind hits.
+    private static func house(_ inputs: AirflowInputs, options: HouseSceneOptions) -> SCNNode {
+        let node = SCNNode()
+        let h = AirflowVelocityField.houseHeight
+        let house = inputs.house
+
+        // floor slab
+        let b = house.bounds
+        if b.width > 0.1 && b.height > 0.1 {
+            let slab = SCNBox(width: b.width, height: 0.08, length: b.height, chamferRadius: 0)
+            slab.materials = [glowMaterial(AirflowColors.ui(AirflowColors.ice, brightness: 0.07))]
+            let s = SCNNode(geometry: slab)
+            s.position = SCNVector3(x: Float(b.midX), y: 0.04, z: Float(b.midY))
+            node.addChildNode(s)
+        }
+
+        // the attached garage: a faint box, part of the building the wind flows around
+        for g in house.garageRects where g.width > 0.1 && g.height > 0.1 {
+            let box = SCNBox(width: g.width, height: CGFloat(h), length: g.height, chamferRadius: 0.05)
+            box.materials = [glowMaterial(AirflowColors.ui(AirflowColors.ice, brightness: 0.05))]
+            let n = SCNNode(geometry: box)
+            n.position = SCNVector3(x: Float(g.midX), y: Float(h / 2), z: Float(g.midY))
+            node.addChildNode(n)
+            if options.showLabels {
+                let tag = label("GARAGE", size: 9, color: AirflowColors.ui(AirflowColors.ice, brightness: 0.6))
+                tag.position = SCNVector3(x: Float(g.midX), y: Float(h + 0.4), z: Float(g.midY))
+                node.addChildNode(tag)
+            }
+        }
+
+        // walls: a panel each, and their outlines collected into line drawings
+        let outsidePanel = glowMaterial(AirflowColors.ui(AirflowColors.ice, brightness: 0.13))
+        let shellPanel = glowMaterial(AirflowColors.ui(AirflowColors.ice, brightness: 0.09))
+        let interiorPanel = glowMaterial(AirflowColors.ui(AirflowColors.ice, brightness: 0.05))
+        var bright: [SCNVector3] = []
+        var mid: [SCNVector3] = []
+        var dim: [SCNVector3] = []
+        for wall in house.walls {
+            let ax = Double(wall.start.x), az = Double(wall.start.y)
+            let bx = Double(wall.end.x), bz = Double(wall.end.y)
+            let length = hypot(bx - ax, bz - az)
+            guard length > 0.05 else { continue }
+            let panel = SCNPlane(width: CGFloat(length), height: CGFloat(h))
+            if wall.facesOutside {
+                panel.materials = [outsidePanel]
+            } else if wall.isExterior {
+                panel.materials = [shellPanel]
+            } else {
+                panel.materials = [interiorPanel]
+            }
+            let p = SCNNode(geometry: panel)
+            p.position = SCNVector3(x: Float((ax + bx) / 2), y: Float(h / 2), z: Float((az + bz) / 2))
+            p.eulerAngles.y = Float(yawAngle(dx: bx - ax, dz: bz - az))
+            node.addChildNode(p)
+
+            let a0 = SCNVector3(x: Float(ax), y: 0.03, z: Float(az)), b0 = SCNVector3(x: Float(bx), y: 0.03, z: Float(bz))
+            let a1 = SCNVector3(x: Float(ax), y: Float(h), z: Float(az)), b1 = SCNVector3(x: Float(bx), y: Float(h), z: Float(bz))
+            let edges = [a0, b0, a1, b1, a0, a1, b0, b1]
+            if wall.facesOutside {
+                bright += edges
+            } else if wall.isExterior {
+                mid += edges
+            } else {
+                dim += edges
+            }
+        }
+        if !bright.isEmpty { node.addChildNode(SCNNode(geometry: lineGeometry(bright, color: AirflowColors.ui(AirflowColors.ice, brightness: 0.95)))) }
+        if !mid.isEmpty { node.addChildNode(SCNNode(geometry: lineGeometry(mid, color: AirflowColors.ui(AirflowColors.ice, brightness: 0.6)))) }
+        if !dim.isEmpty { node.addChildNode(SCNNode(geometry: lineGeometry(dim, color: AirflowColors.ui(AirflowColors.ice, brightness: 0.3)))) }
+        return node
+    }
+
+    /// The LiDAR scan itself (RoomPlan's house.usdz) as a faint ghost, when there is one.
+    /// RoomPlan uses the same metres and the same x / z as our plan, but ScanConverter turned
+    /// the plan to line the walls up with x and y, so the ghost is turned by the same angle.
+    private static func scannedGhost(_ inputs: AirflowInputs) -> SCNNode? {
+        guard !inputs.usingDemoHouse else { return nil }
+        let url = ScanStore.folder.appendingPathComponent("house.usdz")
+        guard FileManager.default.fileExists(atPath: url.path),
+              let loaded = try? SCNScene(url: url, options: nil) else { return nil }
+        let ghost = SCNNode()
+        for child in loaded.rootNode.childNodes { ghost.addChildNode(child) }
+        let m = glowMaterial(AirflowColors.ui(AirflowColors.ice, brightness: 0.08))
+        ghost.enumerateHierarchy { node, _ in
+            if let g = node.geometry { g.materials = [m] }
+        }
+        // put the scan's floor on our ground (RoomPlan's origin is where the phone started)
+        let (low, _) = ghost.boundingBox
+        let holder = SCNNode()
+        holder.addChildNode(ghost)
+        ghost.position = SCNVector3(x: 0, y: -low.y, z: 0)
+        if let data = try? Data(contentsOf: ScanStore.folder.appendingPathComponent("scan_info.json")),
+           let info = try? JSONDecoder().decode(ScanStore.ScanInfo.self, from: data) {
+            holder.eulerAngles.y = Float(info.planRotation)
+        }
+        return holder
+    }
+
+    // MARK: rooms
+
+    /// Each room as a faint glowing box, tinted by its predicted ppm, with a floating label
+    /// that always turns to face you (name on top, ppm under it).
+    private static func rooms(_ inputs: AirflowInputs, options: HouseSceneOptions) -> SCNNode {
+        let node = SCNNode()
+        for room in inputs.house.rooms {
+            let ppm = inputs.roomPPM[room.id] ?? 0
+            let t = AirflowCOField.normalizedPPM(ppm)
+            let rgb = CFDPalette.rgb(t)
+            let w = max(0.3, Double(room.size.width) - 0.25)
+            let l = max(0.3, Double(room.size.height) - 0.25)
+            let boxHeight = max(1.4, room.ceilingHeight - 0.25)
+            let box = SCNBox(width: CGFloat(w), height: CGFloat(boxHeight), length: CGFloat(l), chamferRadius: 0.05)
+            box.materials = [glowMaterial(AirflowColors.ui(rgb, brightness: 0.05 + 0.14 * t))]
+            let b = SCNNode(geometry: box)
+            let floor = room.floorZ
+            b.position = SCNVector3(x: Float(room.center.x), y: Float(floor + boxHeight / 2), z: Float(room.center.y))
+            node.addChildNode(b)
+
+            guard options.showLabels else { continue }
+            let top = floor + boxHeight
+            let name = label(room.name.uppercased(), size: 11, color: AirflowColors.ui(AirflowColors.white, brightness: 0.95))
+            name.position = SCNVector3(x: Float(room.center.x), y: Float(top + 0.95), z: Float(room.center.y))
+            node.addChildNode(name)
+            let value = label("\(Int(ppm.rounded())) ppm", size: 11, color: AirflowColors.ui(rgb, brightness: 1))
+            value.position = SCNVector3(x: Float(room.center.x), y: Float(top + 0.6), z: Float(room.center.y))
+            node.addChildNode(value)
+        }
+        return node
+    }
+
+    // MARK: openings (the in / out arrows)
+
+    /// Every window, door, vent, archway and hallway:
+    ///   - a bright strip on the wall, plus a soft halo
+    ///   - outside openings get an arrow THROUGH the wall: pointing in where outdoor air comes
+    ///     in (coloured by how much CO is in that air), pointing out where indoor air leaves
+    ///   - archways and hallways get a violet arrow with a head at both ends: air moves between
+    ///     the two rooms, never in from outdoors
+    ///   - anything not labelled yet gets an amber question mark
+    private static func openings(_ inputs: AirflowInputs, options: HouseSceneOptions) -> SCNNode {
+        let node = SCNNode()
+        let blow = inputs.house.planBlowVector(for: inputs.weather)   // turned by the plan's north
+        for o in inputs.house.openings {
+            let heat = inputs.openingHeat[o.id] ?? 0
+            let span = AirflowVelocityField.openingSpan(o)
+            let nx = Double(o.outwardNormal.dx), nz = Double(o.outwardNormal.dy)
+            let along = yawAngle(dx: -nz, dz: nx)
+            let flow = AirflowVelocityField.flowDirection(for: o, blow: blow)
+            let middle = span.bottom + span.height / 2
+            let centre = SCNVector3(x: Float(Double(o.position.x) + nx * 0.04),
+                                    y: Float(middle),
+                                    z: Float(Double(o.position.y) + nz * 0.04))
+
+            // what colour is this opening tonight?
+            let rgb: SIMD3<Double>
+            if !o.leadsOutside {
+                rgb = AirflowColors.violet                    // inside the house
+            } else if flow > 0 {
+                rgb = CFDPalette.rgb(heat)                    // air coming in, coloured by its CO
+            } else {
+                rgb = AirflowColors.ice                       // indoor air going out
+            }
+
+            let strip = SCNPlane(width: CGFloat(max(0.2, o.width)), height: CGFloat(span.height))
+            strip.materials = [glowMaterial(AirflowColors.ui(rgb, brightness: o.leadsOutside ? 0.9 : 0.45))]
+            let s = SCNNode(geometry: strip)
+            s.position = centre
+            s.eulerAngles.y = Float(along)
+            node.addChildNode(s)
+
+            // a soft halo around it, brighter when more CO reaches it
+            let halo = SCNPlane(width: CGFloat(max(0.2, o.width) + 0.8), height: CGFloat(span.height + 0.8))
+            halo.cornerRadius = 0.4
+            let haloGlow = o.leadsOutside ? 0.12 + 0.25 * heat : 0.08
+            halo.materials = [glowMaterial(AirflowColors.ui(rgb, brightness: haloGlow))]
+            let hn = SCNNode(geometry: halo)
+            hn.position = centre
+            hn.eulerAngles.y = Float(along)
+            node.addChildNode(hn)
+
+            // the arrow
+            let aim = SCNNode()
+            aim.position = centre
+            if o.leadsOutside {
+                // in: along -normal (into the house). out: along +normal.
+                let dx = flow > 0 ? -nx : nx
+                let dz = flow > 0 ? -nz : nz
+                aim.eulerAngles.y = Float(yawAngle(dx: dx, dz: dz))
+                let size = 0.5 + 0.5 * min(1, abs(flow))
+                let a = arrow(length: 0.7 + 0.5 * size, thickness: 0.09,
+                              color: AirflowColors.ui(rgb, brightness: flow > 0 ? 1 : 0.75))
+                a.position = SCNVector3(x: 0.1, y: 0, z: 0)
+                a.runAction(SCNAction.repeatForever(SCNAction.sequence([
+                    SCNAction.moveBy(x: 0.22, y: 0, z: 0, duration: 0.9),
+                    SCNAction.moveBy(x: -0.22, y: 0, z: 0, duration: 0.01),
+                    SCNAction.wait(duration: 0.3),
+                ])))
+                aim.addChildNode(a)
+            } else {
+                // an interior gap: one arrow each way, so it reads as "air moves between rooms"
+                aim.eulerAngles.y = Float(yawAngle(dx: nx, dz: nz))
+                let colour = AirflowColors.ui(AirflowColors.violet, brightness: 0.9)
+                let out = arrow(length: 0.55, thickness: 0.07, color: colour)
+                out.position = SCNVector3(x: 0.12, y: 0, z: 0)
+                aim.addChildNode(out)
+                let back = arrow(length: 0.55, thickness: 0.07, color: colour)
+                back.position = SCNVector3(x: -0.12, y: 0, z: 0)
+                back.eulerAngles.y = .pi
+                aim.addChildNode(back)
+            }
+            node.addChildNode(aim)
+
+            guard options.showLabels else { continue }
+            // Only the openings where the air really moves get words, so the picture stays readable.
+            let text: String?
+            let textColour: SIMD3<Double>
+            if !o.leadsOutside {
+                text = o.kind.label.uppercased()              // ARCHWAY / HALLWAY
+                textColour = AirflowColors.violet
+            } else if flow > 0.3 {
+                text = "AIR IN"
+                textColour = rgb
+            } else if flow < -0.3 {
+                text = "AIR OUT"
+                textColour = AirflowColors.ice
+            } else {
+                text = nil                                    // a side wall: the arrow says enough
+                textColour = AirflowColors.ice
+            }
+            if let text {
+                let tag = label(text, size: 9, color: AirflowColors.ui(textColour, brightness: 1))
+                tag.position = SCNVector3(x: centre.x, y: Float(span.bottom + span.height + 0.35), z: centre.z)
+                node.addChildNode(tag)
+            }
+
+            // not labelled yet: say so, so it can be fixed on the Rooms & windows screen
+            if !o.isLabeled {
+                let ask = label("? NOT LABELLED", size: 9, color: AirflowColors.ui(AirflowColors.amber, brightness: 1))
+                ask.position = SCNVector3(x: centre.x, y: Float(span.bottom + span.height + 0.72), z: centre.z)
+                node.addChildNode(ask)
+            }
+        }
+        return node
+    }
+
+    // MARK: 20 ft rings
+
+    /// A dashed amber ring on the ground, 20 ft (6.1 m) around every opening that leads
+    /// outside (the CPSC distance). Archways and hallways are indoors, so they get none.
+    private static func openingRings(_ house: HouseModel) -> SCNNode {
+        let radius = SafetyRules.cpscFloorMeters
+        let dashes = 40
+        var verts: [SCNVector3] = []
+        var idx: [UInt32] = []
+        for o in house.outsideOpenings {
+            let cx = Double(o.position.x), cz = Double(o.position.y)
+            for i in 0..<dashes {
+                // draw every dash at half the gap, so it looks dashed
+                let a0 = Double(i) / Double(dashes) * 2 * .pi
+                let a1 = a0 + 0.5 * 2 * .pi / Double(dashes)
+                let base = UInt32(verts.count)
+                for a in [a0, a1] {
+                    verts.append(SCNVector3(x: Float(cx + cos(a) * (radius - 0.04)), y: 0.03, z: Float(cz + sin(a) * (radius - 0.04))))
+                    verts.append(SCNVector3(x: Float(cx + cos(a) * (radius + 0.04)), y: 0.03, z: Float(cz + sin(a) * (radius + 0.04))))
+                }
+                idx += [base, base + 1, base + 2, base + 2, base + 1, base + 3]
+            }
+        }
+        guard !verts.isEmpty else { return SCNNode() }
+        let geo = SCNGeometry(sources: [SCNGeometrySource(vertices: verts)],
+                              elements: [SCNGeometryElement(indices: idx, primitiveType: .triangles)])
+        geo.materials = [glowMaterial(AirflowColors.ui(AirflowColors.amber, brightness: 0.4))]
+        return SCNNode(geometry: geo)
+    }
+
+    // MARK: generator
+
+    /// A small glowing ember box sitting on the ground, with an arrow showing where the
+    /// exhaust points. The arrow is inside a child node called "generatorTurn", so the view
+    /// can turn it while a finger is down without building anything again.
+    static func buildGenerator(_ g: GeneratorPlacement, quality: HouseSceneQuality) -> SCNNode {
+        let node = SCNNode()
+        node.name = NodeName.generator
+        node.position = SCNVector3(x: Float(g.position.x), y: 0, z: Float(g.position.y))
+
+        let turn = SCNNode()                 // everything inside points along +x = exhaust
+        turn.name = NodeName.generatorTurn
+        turn.eulerAngles.y = Float(yawAngle(dx: cos(g.exhaustAngle), dz: sin(g.exhaustAngle)))
+        node.addChildNode(turn)
+
+        let body = SCNBox(width: 0.6, height: 0.45, length: 0.45, chamferRadius: 0.04)
+        body.materials = [glowMaterial(AirflowColors.ui(AirflowColors.ember, brightness: 0.85))]
+        let bodyNode = SCNNode(geometry: body)
+        bodyNode.position = SCNVector3(x: 0, y: 0.23, z: 0)
+        turn.addChildNode(bodyNode)
+
+        // exhaust arrow
+        let a = arrow(length: 1.3, thickness: 0.11, color: AirflowColors.ui(AirflowColors.hotEmber, brightness: 1))
+        a.position = SCNVector3(x: 0.3, y: 0.3, z: 0)
+        turn.addChildNode(a)
+
+        // a ring flat on the ground, so you can see exactly which square it stands on
+        let ring = SCNTube(innerRadius: 0.62, outerRadius: 0.72, height: 0.01)
+        ring.radialSegmentCount = 36
+        ring.materials = [glowMaterial(AirflowColors.ui(AirflowColors.ember, brightness: 0.7))]
+        let ringNode = SCNNode(geometry: ring)
+        ringNode.position = SCNVector3(x: 0, y: 0.02, z: 0)
+        node.addChildNode(ringNode)
+
+        // a softly pulsing glow ball around it
+        let halo = SCNSphere(radius: 0.7)
+        halo.segmentCount = 16
+        halo.materials = [glowMaterial(AirflowColors.ui(AirflowColors.ember, brightness: 0.12))]
+        let haloNode = SCNNode(geometry: halo)
+        haloNode.position = SCNVector3(x: 0, y: 0.3, z: 0)
+        let pulse = SCNAction.sequence([SCNAction.scale(to: 1.2, duration: 0.8),
+                                        SCNAction.scale(to: 1.0, duration: 0.8)])
+        haloNode.runAction(SCNAction.repeatForever(pulse))
+        node.addChildNode(haloNode)
+
+        if quality != .hero {
+            let tag = label("GENERATOR", size: 9, color: AirflowColors.ui(AirflowColors.ember, brightness: 1))
+            tag.position = SCNVector3(x: 0, y: 1.25, z: 0)
+            node.addChildNode(tag)
+        }
+        return node
+    }
+
+    /// A dotted line from the generator to the nearest opening that leads outside, with the
+    /// distance in feet. The 20 ft (6.1 m) CPSC minimum is written next to it.
+    static func buildDistanceMarker(from generator: CGPoint, house: HouseModel) -> SCNNode {
+        let node = SCNNode()
+        node.name = NodeName.distance
+        let nearest = house.outsideOpenings.min {
+            hypot($0.position.x - generator.x, $0.position.y - generator.y)
+                < hypot($1.position.x - generator.x, $1.position.y - generator.y)
+        }
+        guard let o = nearest else { return node }
+        let metres = Double(hypot(o.position.x - generator.x, o.position.y - generator.y))
+        let feet = Int((metres / 0.3048).rounded())
+        let short = metres < SafetyRules.cpscFloorMeters
+        let rgb = short ? SIMD3<Double>(1.00, 0.32, 0.30) : AirflowColors.mint
+
+        // a dotted line, drawn as short segments
+        let a = SIMD3<Double>(Double(generator.x), 0.12, Double(generator.y))
+        let b = SIMD3<Double>(Double(o.position.x), 0.12, Double(o.position.y))
+        let steps = max(4, Int(metres / 0.35))
+        var pts: [SCNVector3] = []
+        for i in 0..<steps {
+            let t0 = Double(i) / Double(steps)
+            let t1 = t0 + 0.5 / Double(steps)
+            let p0 = a + (b - a) * t0, p1 = a + (b - a) * t1
+            pts.append(SCNVector3(x: Float(p0.x), y: Float(p0.y), z: Float(p0.z)))
+            pts.append(SCNVector3(x: Float(p1.x), y: Float(p1.y), z: Float(p1.z)))
+        }
+        node.addChildNode(SCNNode(geometry: lineGeometry(pts, color: AirflowColors.ui(rgb, brightness: 0.9))))
+
+        let text = "\(feet) FT TO NEAREST OPENING · 20 FT MINIMUM"
+        let tag = label(text, size: 9, color: AirflowColors.ui(rgb, brightness: 1))
+        let mid = (a + b) / 2
+        tag.position = SCNVector3(x: Float(mid.x), y: 0.75, z: Float(mid.z))
+        node.addChildNode(tag)
+        return node
+    }
+
+    // MARK: wind arrow
+
+    private static func windArrow(_ inputs: AirflowInputs, field: AirflowVelocityField) -> SCNNode {
+        let world = field.world
+        let reach = Double(min(world.width, world.height)) / 2 - 2
+        let base = SIMD3<Double>(Double(world.midX), 3.5, Double(world.midY)) - field.wind * reach
+        let node = SCNNode()
+        node.position = SCNVector3(x: Float(base.x), y: Float(base.y), z: Float(base.z))
+
+        let turn = SCNNode()
+        turn.eulerAngles.y = Float(yawAngle(dx: field.wind.x, dz: field.wind.z))
+        node.addChildNode(turn)
+        let a = arrow(length: 1.6, thickness: 0.16, color: AirflowColors.ui(AirflowColors.ice, brightness: 0.8))
+        turn.addChildNode(a)
+
+        let text = String(format: "WIND %.1f m/s FROM %@", inputs.weather.windSpeed, inputs.weather.windFromCompass)
+        let tag = label(text, size: 9, color: AirflowColors.ui(AirflowColors.ice, brightness: 1))
+        tag.position = SCNVector3(x: 0, y: 0.6, z: 0)
+        node.addChildNode(tag)
+        return node
+    }
+
+    // MARK: streamlines
+
+    /// Traces all the streamlines once, then draws them as glowing ribbons with flowing dashes,
+    /// plus some beads that ride along them. Four kinds of line:
+    ///   - orange: the generator's exhaust, fading to ice blue as it mixes
+    ///   - faint blue: outdoor air arriving from upwind
+    ///   - blue leaving a wall: indoor air pushed OUT of a downwind opening
+    ///   - violet inside the house: air moving from room to room through an archway or hallway
+    private static func streamlines(_ inputs: AirflowInputs, field: AirflowVelocityField,
+                                    options: HouseSceneOptions) -> SCNNode {
+        var rng = SeededRandom(seed: 7)
+        let step = 0.18
+        let quality = options.quality
+
+        // exhaust: starts at the muffler, each line with its own drift so the plume fans out
+        var exhaust: [[SIMD3<Double>]] = []
+        for _ in 0..<quality.exhaustLines {
+            let style = AirflowVelocityField.LineStyle(side: (rng.next() + rng.next() - 1) * 0.45,
+                                                       rise: rng.next() * 0.05,
+                                                       phase: rng.next() * 6.28,
+                                                       isExhaust: true)
+            let jitter = SIMD3<Double>((rng.next() - 0.5) * 0.25, (rng.next() - 0.5) * 0.2, (rng.next() - 0.5) * 0.25)
+            let path = field.trace(from: field.source + jitter, style: style, step: step, maxSteps: 170)
+            if path.count > 3 { exhaust.append(path) }
+        }
+
+        // outdoor air: starts along the upwind edge of the yard, at different heights
+        var air: [[SIMD3<Double>]] = []
+        let world = field.world
+        let centre = SIMD3<Double>(Double(world.midX), 0, Double(world.midY))
+        let halfSize = Double(max(world.width, world.height)) / 2
+        let upwind = centre - field.wind * (halfSize * 0.95)
+        var tries = 0
+        while air.count < quality.airLines && tries < quality.airLines * 3 {
+            tries += 1
+            let side = (rng.next() - 0.5) * 2 * halfSize
+            let height = 0.3 + 4.2 * pow(rng.next(), 1.5)       // more lines near the ground
+            let start = upwind + field.crossWind * side + SIMD3<Double>(0, height, 0)
+            guard start.x > Double(world.minX) - 2, start.x < Double(world.maxX) + 2,
+                  start.z > Double(world.minY) - 2, start.z < Double(world.maxY) + 2 else { continue }
+            let style = AirflowVelocityField.LineStyle(side: (rng.next() - 0.5) * 0.08,
+                                                       rise: 0,
+                                                       phase: rng.next() * 6.28,
+                                                       isExhaust: false)
+            let path = field.trace(from: start, style: style, step: step, maxSteps: 240)
+            if path.count > 3 { air.append(path) }
+        }
+
+        // indoor air leaving the downwind openings
+        var outflow: [[SIMD3<Double>]] = []
+        for vent in field.vents where vent.flow < -0.1 {
+            for _ in 0..<quality.outflowLinesPerOpening {
+                let spread = SIMD3<Double>((rng.next() - 0.5) * 0.3, (rng.next() - 0.5) * 0.3, (rng.next() - 0.5) * 0.3)
+                let style = AirflowVelocityField.LineStyle(side: (rng.next() - 0.5) * 0.3,
+                                                           rise: 0.02,
+                                                           phase: rng.next() * 6.28,
+                                                           isExhaust: false)
+                let start = vent.point + vent.normal * 0.2 + spread
+                let path = field.trace(from: start, style: style, step: step, maxSteps: 120)
+                if path.count > 3 { outflow.append(path) }
+            }
+        }
+
+        let node = SCNNode()
+        // exhaust: orange-white at the generator, fading to dim ice blue by ~14 m of travel
+        if !exhaust.isEmpty {
+            let exhaustTex = streakTexture(from: AirflowColors.hotEmber, to: AirflowColors.ice, fadeTo: 0.3, glow: 1.0)
+            node.addChildNode(SCNNode(geometry: ribbonGeometry(exhaust, width: 0.06, fadeLength: 14,
+                                                                dashSpacing: 2.4, rng: &rng,
+                                                                texture: exhaustTex, secondsPerDash: 1.1)))
+        }
+        // air: faint ice blue the whole way
+        if !air.isEmpty {
+            let airTex = streakTexture(from: AirflowColors.ice, to: AirflowColors.ice, fadeTo: 0.7, glow: 0.5)
+            node.addChildNode(SCNNode(geometry: ribbonGeometry(air, width: 0.035, fadeLength: 40,
+                                                                dashSpacing: 3.5, rng: &rng,
+                                                                texture: airTex, secondsPerDash: 2.0)))
+        }
+        // leaving the house: a touch brighter than the arriving air, so you can see it go
+        if !outflow.isEmpty {
+            let outTex = streakTexture(from: AirflowColors.white, to: AirflowColors.ice, fadeTo: 0.35, glow: 0.8)
+            node.addChildNode(SCNNode(geometry: ribbonGeometry(outflow, width: 0.045, fadeLength: 9,
+                                                                dashSpacing: 2.0, rng: &rng,
+                                                                texture: outTex, secondsPerDash: 1.3)))
+        }
+
+        // room to room, through the archways and hallways
+        for (bucket, paths) in interiorPaths(inputs, quality: quality) {
+            let heat = Double(bucket) / 3.0
+            let tex = streakTexture(from: CFDPalette.rgb(heat), to: AirflowColors.violet, fadeTo: 0.5, glow: 0.8)
+            node.addChildNode(SCNNode(geometry: ribbonGeometry(paths, width: 0.05, fadeLength: 8,
+                                                                dashSpacing: 1.8, rng: &rng,
+                                                                texture: tex, secondsPerDash: 1.6)))
+            if let first = paths.first {
+                let bead = SCNSphere(radius: 0.06)
+                bead.segmentCount = 8
+                bead.materials = [glowMaterial(AirflowColors.ui(AirflowColors.violet, brightness: 1))]
+                node.addChildNode(self.bead(on: first, geometry: bead, speed: max(0.8, field.speed), fadeTo: 0.2, rng: &rng))
+            }
+        }
+
+        // beads riding along some of the lines
+        let speed = max(1.2, field.speed * 2.2)
+        let exhaustBead = SCNSphere(radius: 0.07)
+        exhaustBead.segmentCount = 8
+        exhaustBead.materials = [glowMaterial(AirflowColors.ui(AirflowColors.hotEmber, brightness: 1))]
+        for path in exhaust.prefix(quality.exhaustBeads) {
+            node.addChildNode(bead(on: path, geometry: exhaustBead, speed: speed, fadeTo: 0.1, rng: &rng))
+        }
+        let airBead = SCNSphere(radius: 0.045)
+        airBead.segmentCount = 8
+        airBead.materials = [glowMaterial(AirflowColors.ui(AirflowColors.ice, brightness: 0.7))]
+        for path in air.prefix(quality.airBeads) {
+            node.addChildNode(bead(on: path, geometry: airBead, speed: speed, fadeTo: 0.3, rng: &rng))
+        }
+        return node
+    }
+
+    /// Smooth curves through every archway and hallway, from one room to the next.
+    /// The air goes the way the wind is already pushing it through the house.
+    /// Grouped 0...3 by how much CO the room it leaves has, so each group can have its colour.
+    private static func interiorPaths(_ inputs: AirflowInputs, quality: HouseSceneQuality) -> [Int: [[SIMD3<Double>]]] {
+        guard quality.interiorLinesPerGap > 0 else { return [:] }
+        let house = inputs.house
+        let b = house.planBlowVector(for: inputs.weather)              // turned by the plan's north
+        let windX = Double(b.dx), windZ = Double(b.dy)
+        var groups: [Int: [[SIMD3<Double>]]] = [:]
+
+        for o in house.openings where !o.leadsOutside {
+            let nx = Double(o.outwardNormal.dx), nz = Double(o.outwardNormal.dy)
+            let ox = Double(o.position.x), oz = Double(o.position.y)
+            // look 1.2 m out each side of the gap for the rooms it joins
+            var endA = CGPoint(x: ox + nx * 1.6, y: oz + nz * 1.6)
+            var endB = CGPoint(x: ox - nx * 1.6, y: oz - nz * 1.6)
+            var heatA = 0.0, heatB = 0.0
+            if let roomA = room(at: endA, in: house) {
+                endA = roomA.center
+                heatA = AirflowCOField.normalizedPPM(inputs.roomPPM[roomA.id] ?? 0)
+            }
+            if let roomB = room(at: endB, in: house) {
+                endB = roomB.center
+                heatB = AirflowCOField.normalizedPPM(inputs.roomPPM[roomB.id] ?? 0)
+            }
+            // which way does the air go? the way the wind is blowing through the house
+            var from = endA, to = endB, heat = heatA
+            if (Double(endB.x - endA.x) * windX + Double(endB.y - endA.y) * windZ) < 0 {
+                from = endB; to = endA; heat = heatB
+            }
+
+            let span = AirflowVelocityField.openingSpan(o)
+            let gapY = span.bottom + span.height * 0.55
+            let bucket = max(0, min(3, Int((heat * 3).rounded())))
+            for line in 0..<quality.interiorLinesPerGap {
+                // spread the lines across the width of the gap
+                let offset = (Double(line) - Double(quality.interiorLinesPerGap - 1) / 2) * (o.width * 0.3)
+                let sideX = -nz * offset, sideZ = nx * offset
+                let a = SIMD3<Double>(Double(from.x) + sideX, gapY, Double(from.y) + sideZ)
+                let m = SIMD3<Double>(ox + sideX, gapY, oz + sideZ)
+                let c = SIMD3<Double>(Double(to.x) + sideX, gapY, Double(to.y) + sideZ)
+                var path: [SIMD3<Double>] = []
+                let steps = 26
+                for i in 0...steps {
+                    let t = Double(i) / Double(steps)
+                    let u = 1 - t
+                    path.append(a * (u * u) + m * (2 * u * t) + c * (t * t))
+                }
+                groups[bucket, default: []].append(path)
+            }
+        }
+        return groups
+    }
+
+    /// Which room is at this spot on the plan?
+    private static func room(at p: CGPoint, in house: HouseModel) -> HouseModel.Room? {
+        house.rooms.first { $0.rect.insetBy(dx: -0.3, dy: -0.3).contains(p) }
+    }
+
+    /// The streak picture that slides along the lines.
+    /// Left -> right (u) = one dash: dim tail ... bright head, then a gap. It repeats.
+    /// Top -> bottom (v) = how far the air has travelled: start colour ... end colour.
+    /// The picture is mirrored top/bottom, and we only use its top half (v from 0 to 0.5).
+    /// That way it looks right whichever way up SceneKit reads textures.
+    private static func streakTexture(from a: SIMD3<Double>, to b: SIMD3<Double>, fadeTo: Double, glow: Double) -> UIImage {
+        let w = 128, h = 33
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: w, height: h), format: format)
+        return renderer.image { ctx in
+            for row in 0..<h {
+                let y = Double(row) / Double(h - 1)
+                let travel = 1 - abs(1 - 2 * y)          // 0 at top, 1 in the middle, 0 at bottom
+                let base = a + (b - a) * travel
+                let fade = 1 - (1 - fadeTo) * travel
+                for col in 0..<w {
+                    let f = Double(col) / Double(w)
+                    let dash = f < 0.45 ? 0 : pow((f - 0.45) / 0.55, 2.2)
+                    var colour = base
+                    if f > 0.9 { colour = base + (AirflowColors.white - base) * 0.5 }   // white-hot head
+                    let k = (0.16 + 0.84 * dash) * fade * glow
+                    AirflowColors.ui(colour, brightness: k).setFill()
+                    ctx.fill(CGRect(x: col, y: row, width: 1, height: 1))
+                }
+            }
+        }
+    }
+
+    /// All the streamlines of one kind as ONE geometry (one draw call). Each line is a thin
+    /// "plus"-shaped ribbon (two flat strips at right angles) so it shows from every camera angle.
+    /// u = distance along the line / dashSpacing (+ a random shift per line), so the dashes
+    /// don't all line up. The material's texture is slid along u forever: that's the flow.
+    private static func ribbonGeometry(_ paths: [[SIMD3<Double>]], width: Double, fadeLength: Double,
+                                       dashSpacing: Double, rng: inout SeededRandom,
+                                       texture: UIImage, secondsPerDash: Double) -> SCNGeometry {
+        var verts: [SCNVector3] = []
+        var uvs: [CGPoint] = []
+        var idx: [UInt32] = []
+        let up = SIMD3<Double>(0, 1, 0)
+
+        for path in paths {
+            let n = path.count
+            guard n > 1 else { continue }
+            let shift = rng.next() * 10
+            var travelled = 0.0
+            let first = UInt32(verts.count)
+            for i in 0..<n {
+                if i > 0 { travelled += simd_length(path[i] - path[i - 1]) }
+                // direction of the line here
+                let ahead = path[min(n - 1, i + 1)], behind = path[max(0, i - 1)]
+                var dir = ahead - behind
+                let dl = simd_length(dir)
+                dir = dl > 0.000001 ? dir / dl : SIMD3<Double>(1, 0, 0)
+                // two sideways directions at right angles to the line and to each other
+                var side1 = simd_cross(dir, up)
+                let s1 = simd_length(side1)
+                side1 = s1 > 0.000001 ? side1 / s1 : SIMD3<Double>(1, 0, 0)
+                let side2 = simd_normalize(simd_cross(dir, side1))
+                // thinner at both ends
+                let taper = min(1, Double(i) / 4 + 0.25, Double(n - 1 - i) / 4 + 0.25)
+                let half = width / 2 * taper
+                let p = path[i]
+                for q in [p - side1 * half, p + side1 * half, p - side2 * half, p + side2 * half] {
+                    verts.append(SCNVector3(x: Float(q.x), y: Float(q.y), z: Float(q.z)))
+                }
+                let u = travelled / dashSpacing + shift
+                let v = 0.01 + 0.48 * min(1, travelled / fadeLength)
+                let uv = CGPoint(x: u, y: v)
+                uvs += [uv, uv, uv, uv]
+            }
+            // join point i to point i+1 with two quads (one per strip)
+            for i in 0..<(n - 1) {
+                let a = first + UInt32(i * 4), b = a + 4
+                idx += [a, a + 1, b, b, a + 1, b + 1]                 // strip 1
+                idx += [a + 2, a + 3, b + 2, b + 2, a + 3, b + 3]     // strip 2
+            }
+        }
+
+        let geo = SCNGeometry(sources: [SCNGeometrySource(vertices: verts),
+                                        SCNGeometrySource(textureCoordinates: uvs)],
+                              elements: [SCNGeometryElement(indices: idx, primitiveType: .triangles)])
+        let m = glowMaterial(.white)
+        m.diffuse.contents = texture
+        m.diffuse.wrapS = .repeat
+        m.diffuse.wrapT = .clamp
+        // THE FLOW: slide the texture one whole dash along the lines, over and over.
+        // (The texture coordinate u gets +offset; going from 0 to -1 makes the dashes move
+        // forward along the line, from the generator / upwind side toward downwind.)
+        let slide = CABasicAnimation(keyPath: "contentsTransform")
+        slide.fromValue = NSValue(scnMatrix4: SCNMatrix4Identity)
+        slide.toValue = NSValue(scnMatrix4: SCNMatrix4MakeTranslation(-1, 0, 0))
+        slide.duration = secondsPerDash
+        slide.repeatCount = .infinity
+        m.diffuse.addAnimation(slide, forKey: "flow")
+        geo.materials = [m]
+        return geo
+    }
+
+    /// A little glowing ball that rides along one streamline, fades, then starts again.
+    private static func bead(on path: [SIMD3<Double>], geometry: SCNGeometry, speed: Double,
+                             fadeTo: Double, rng: inout SeededRandom) -> SCNNode {
+        let node = SCNNode(geometry: geometry)
+        let start = path[0]
+        node.position = SCNVector3(x: Float(start.x), y: Float(start.y), z: Float(start.z))
+        node.opacity = 0
+
+        // hop along every 3rd point
+        var moves: [SCNAction] = []
+        var total = 0.0
+        var last = start
+        var i = 3
+        while i < path.count {
+            let p = path[i]
+            let dt = max(0.01, simd_length(p - last) / speed)
+            moves.append(SCNAction.move(to: SCNVector3(x: Float(p.x), y: Float(p.y), z: Float(p.z)), duration: dt))
+            total += dt
+            last = p
+            i += 3
+        }
+        guard !moves.isEmpty else { return node }
+        let ride = SCNAction.group([SCNAction.sequence(moves),
+                                    SCNAction.fadeOpacity(to: CGFloat(fadeTo), duration: total)])
+        let loop = SCNAction.sequence([
+            SCNAction.move(to: SCNVector3(x: Float(start.x), y: Float(start.y), z: Float(start.z)), duration: 0),
+            SCNAction.fadeOpacity(to: 1, duration: 0.1),
+            ride,
+            SCNAction.fadeOpacity(to: 0, duration: 0.2),
+        ])
+        node.runAction(SCNAction.sequence([SCNAction.wait(duration: rng.next() * total),
+                                           SCNAction.repeatForever(loop)]))
+        return node
+    }
+
+    // MARK: small helpers
+
+    /// An arrow lying along the node's +x axis: a thin shaft and a cone tip.
+    static func arrow(length: Double, thickness: Double, color: UIColor) -> SCNNode {
+        let node = SCNNode()
+        let head = thickness * 2.2
+        let shaftLength = max(0.05, length - head)
+        let material = glowMaterial(color)
+
+        let shaft = SCNCylinder(radius: CGFloat(thickness * 0.35), height: CGFloat(shaftLength))
+        shaft.materials = [material]
+        let shaftNode = SCNNode(geometry: shaft)
+        shaftNode.eulerAngles.z = -.pi / 2                     // the cylinder's own y axis -> +x
+        shaftNode.position = SCNVector3(x: Float(shaftLength / 2), y: 0, z: 0)
+        node.addChildNode(shaftNode)
+
+        let tip = SCNCone(topRadius: 0, bottomRadius: CGFloat(thickness), height: CGFloat(head))
+        tip.materials = [material]
+        let tipNode = SCNNode(geometry: tip)
+        tipNode.eulerAngles.z = -.pi / 2
+        tipNode.position = SCNVector3(x: Float(shaftLength + head / 2), y: 0, z: 0)
+        node.addChildNode(tipNode)
+        return node
+    }
+
+    /// A glowing material: ignores lights, adds its colour on top of what's behind it
+    /// (so overlapping glows get brighter), and never hides things behind it.
+    static func glowMaterial(_ color: UIColor) -> SCNMaterial {
+        let m = SCNMaterial()
+        m.lightingModel = .constant
+        m.diffuse.contents = color
+        m.blendMode = .add
+        m.writesToDepthBuffer = false
+        m.isDoubleSided = true
+        return m
+    }
+
+    /// Straight line segments: points come in pairs (start, end).
+    static func lineGeometry(_ pairs: [SCNVector3], color: UIColor) -> SCNGeometry {
+        let idx = (0..<pairs.count).map { UInt32($0) }
+        let geo = SCNGeometry(sources: [SCNGeometrySource(vertices: pairs)],
+                              elements: [SCNGeometryElement(indices: idx, primitiveType: .line)])
+        geo.materials = [glowMaterial(color)]
+        return geo
+    }
+
+    /// Floating text that always turns to face the camera.
+    static func label(_ string: String, size: CGFloat, color: UIColor) -> SCNNode {
+        let text = SCNText(string: string, extrusionDepth: 0)
+        text.font = UIFont.monospacedSystemFont(ofSize: size, weight: .semibold)
+        text.flatness = 0.2
+        let m = SCNMaterial()
+        m.lightingModel = .constant
+        m.diffuse.contents = color
+        m.isDoubleSided = true
+        m.readsFromDepthBuffer = false       // always drawn on top, so it stays readable
+        m.writesToDepthBuffer = false
+        text.materials = [m]
+
+        let textNode = SCNNode(geometry: text)
+        let (low, high) = text.boundingBox
+        textNode.pivot = SCNMatrix4MakeTranslation((low.x + high.x) / 2, (low.y + high.y) / 2, 0)
+        textNode.scale = SCNVector3(x: 0.025, y: 0.025, z: 0.025)
+        textNode.renderingOrder = 100
+
+        let holder = SCNNode()
+        holder.addChildNode(textNode)
+        holder.constraints = [SCNBillboardConstraint()]
+        return holder
+    }
+
+    /// The turn around the up axis that points a node's +x along (dx, dz) on the ground.
+    /// (Turning by angle t sends +x to (cos t, -sin t) in (x, z), so t = atan2(-dz, dx).)
+    static func yawAngle(dx: Double, dz: Double) -> Double {
+        atan2(-dz, dx)
+    }
+}

@@ -1,0 +1,26 @@
+safety margins stored in the model: {'spot': {'1': 96.67, '0.15': 55.063}, 'room': {}}
+feature descriptions found in FEATURE_SPEC.md: 31/31
+scikit-learn version 1.10.0 is not supported. Minimum required version: 0.17. Maximum required version: 1.5.1. Disabling scikit-learn conversion API.
+XGBoost version 3.4.1 has not been tested with coremltools. You may run into unexpected errors. XGBoost 1.4.2 is the most recent version that has been tested.
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLCPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLGPUComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLNeuralEngineComputeDeviceProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLComputePlanProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+Failed to load _MLModelAssetProxy: No module named 'coremltools.libcoremlpython'
+wrote /tmp/r5/ship/GenSpotCO.mlmodel  (4373 KB, 377 trees, 31 inputs, base_score=0.08212273, objective=reg:squarederror)
+using real feature rows from /tmp/r5/data/rooms_r5_train.parquet for half of the random test rows
+
+PARITY (Core ML spec walked in Python vs xgboost Booster.predict), 10000 rows:
+  rows with any tree taking a different leaf: 0
+  max abs error  : 4.650e-06   (log units)
+  mean abs error : 6.056e-07
+    extreme   n=  200  max abs err 2.467e-06
+    nan       n= 1800  max abs err 3.739e-06
+    random    n= 3000  max abs err 4.407e-06
+    threshold n= 5000  max abs err 4.650e-06
+  worst relative error in (ppm+floor): 1.07e-05
+  (doubles NOT rounded to Float first: max err 5.625e-01; rounded: 4.624e-06)
+wrote /tmp/r5/ship/parity_rows.csv (3000 rows) for model/coreml_parity_check.py on a Mac

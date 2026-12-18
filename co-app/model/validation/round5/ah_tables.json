@@ -1,0 +1,68 @@
+{
+ "party_sides": {
+  "AH-A_(1)_23.prj": [
+   90.0,
+   270.0
+  ],
+  "AH-A_(2)_23.prj": [
+   90.0,
+   270.0
+  ],
+  "AH-B_(1)_23.prj": [
+   90.0,
+   270.0
+  ],
+  "AH-B_(2)_23.prj": [
+   90.0,
+   270.0
+  ],
+  "AH-C_(1)_23.prj": [
+   90.0,
+   270.0
+  ],
+  "AH-C_(2)_23.prj": [
+   0.0,
+   180.0
+  ]
+ },
+ "v5_train": {
+  "rows": 872636,
+  "cases": 40000,
+  "houses": [
+   "AH-A_(1)_23.prj",
+   "AH-A_(2)_23.prj",
+   "AH-C_(1)_23.prj",
+   "AH-C_(2)_23.prj"
+  ],
+  "sha256": "3330b5b1aa7b100f5b01b8d845c58c171a6049c2525fef17aa1b595fb3601f4f"
+ },
+ "v5_heldout_AHB": {
+  "rows": 415970,
+  "cases": 20000,
+  "houses": [
+   "AH-B_(1)_23.prj",
+   "AH-B_(2)_23.prj"
+  ],
+  "sha256": "5e558a61976527b6cc90205674959ca844b97e4ede1d00b035b41d917e518456"
+ },
+ "v4rules_train": {
+  "rows": 872636,
+  "cases": 40000,
+  "houses": [
+   "AH-A_(1)_23.prj",
+   "AH-A_(2)_23.prj",
+   "AH-C_(1)_23.prj",
+   "AH-C_(2)_23.prj"
+  ],
+  "sha256": "d3423bdfe936981870016ed386163ac77f42f2b8fd13b7945d1a010ae22f0501"
+ },
+ "v4rules_heldout_AHB": {
+  "rows": 415970,
+  "cases": 20000,
+  "houses": [
+   "AH-B_(1)_23.prj",
+   "AH-B_(2)_23.prj"
+  ],
+  "sha256": "37279831a98670edb5c54a5f34e8aa28621e8ce9537b46fbdd3be7ef6807e866"
+ }
+}

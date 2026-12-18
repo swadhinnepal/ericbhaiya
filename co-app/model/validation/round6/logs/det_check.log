@@ -1,0 +1,2 @@
+fit refit_check families=4 rows=1171083 feats=30 w_ah=1.0 13.2s
+{'pair': ['AH-A', 'DH-B'], 'train_families': ['AH-C', 'DH-A', 'DH-C', 'MH-A'], 'n_rows_checked': 854360, 'max_abs_diff_log10': 0.0, 'passed': True, 'xgboost': '3.4.1'}

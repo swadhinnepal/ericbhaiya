@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Place in AR</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:transparent}
+*{box-sizing:border-box}
+.ph{font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;color:rgba(255,255,255,.92);-webkit-font-smoothing:antialiased}
+.r{font-family:Outfit,"SF Pro Display",system-ui,sans-serif;font-weight:400!important;letter-spacing:.1px}
+.m{font-family:ui-monospace,"SF Mono","JetBrains Mono",monospace}
+.card{background:none;border:0;border-top:.5px solid rgba(255,255,255,.14);border-radius:0;padding:18px 2px 4px;box-shadow:none}
+.tag{font-family:ui-monospace,"SF Mono","JetBrains Mono",monospace;font-size:11px;font-weight:500;line-height:13px;letter-spacing:.6px;padding:4px 8px;border-radius:999px;border:.5px solid;white-space:nowrap}
+.gb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:0;background:none;font-family:Outfit,system-ui,sans-serif;text-decoration:none;width:100%;cursor:pointer}
+.qb{background:none;border:0;min-height:44px;font-family:inherit;cursor:pointer}
+.flw{stroke-dasharray:14 106;animation:flw 2.6s linear infinite}@keyframes flw{to{stroke-dashoffset:-120}}
+a{color:rgba(255,255,255,.85)}a:hover{color:#fff}
+</style>
+</helmet>
+<div class="ph" style="width:440px;height:956px;position:relative;overflow:hidden;background:#030305">
+<div aria-hidden="true" style="position:absolute;top:11px;left:157px;width:126px;height:37px;border-radius:19px;background:#000;z-index:5"></div><div aria-hidden="true" style="position:absolute;bottom:8px;left:150px;width:140px;height:5px;border-radius:3px;background:rgba(255,255,255,.7);z-index:5"></div>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:460px;background:radial-gradient(70% 60% at 50% 0%,rgba(255,255,255,.06),rgba(0,0,0,0) 70%);pointer-events:none"></div>
+<div data-picture-slot style="position:absolute;inset:0;background:linear-gradient(180deg,#1a1d26 0%,#20232b 42%,#2a2b2d 43%,#17181b 100%);color:rgba(255,255,255,.38);font-size:12px;display:flex;align-items:center;justify-content:center;padding-top:60px">Camera view</div>
+<svg width="440" height="956" viewBox="0 0 440 956" aria-hidden="true" style="position:absolute;inset:0"><defs><filter id="ar" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M-20 430 L150 330 L330 360 L460 300" fill="none" stroke="rgba(220,223,232,0.5)" stroke-width="1.5" stroke-dasharray="2 6"/><ellipse cx="190" cy="470" rx="260" ry="78" fill="none" stroke="#FFCC73" stroke-width="2.4" stroke-dasharray="14 10" filter="url(#ar)"/><ellipse cx="300" cy="440" rx="200" ry="56" fill="none" stroke="#FFCC73" stroke-width="2" stroke-dasharray="12 9" opacity=".75" filter="url(#ar)"/><text x="70" y="545" fill="#FFCC73" font-size="15" font-weight="700" font-family="ui-rounded,SF Pro Rounded,Nunito,sans-serif" filter="url(#ar)">Never closer than 20 ft</text><circle cx="150" cy="330" r="6" fill="#FFCC73" filter="url(#ar)"/><circle cx="330" cy="360" r="6" fill="#FFCC73" filter="url(#ar)"/><path d="M220 640 L150 330" stroke="#DCDFE8" stroke-width="1.4" stroke-dasharray="4 4" opacity=".8"/><g transform="translate(220 640)" filter="url(#ar)"><ellipse rx="34" ry="12" fill="rgba(255,148,92,0.25)" stroke="#FF945C" stroke-width="2"/><rect x="-12" y="-22" width="24" height="18" rx="3" fill="rgba(255,148,92,0.3)" stroke="#FF945C" stroke-width="2"/></g></svg>
+<div aria-hidden="true" style="position:absolute;left:203px;top:461px;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,204,115,0.9);box-shadow:0 0 16px rgba(255,204,115,0.8);display:flex;align-items:center;justify-content:center"><span style="width:5px;height:5px;border-radius:50%;background:#FFCC73"></span></div>
+<div style="position:absolute;left:20px;right:20px;top:66px;display:flex;justify-content:space-between;align-items:flex-start">
+<div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px"><span class="tag" style="color:#73F2B3;border-color:rgba(115,242,179,0.5)">GROUND FOUND</span><span class="tag" style="color:#FFCC73;border-color:rgba(255,204,115,0.5)">Never closer than 20 ft</span></div>
+<div style="text-align:right"><div class="r" style="font-size:30px;font-weight:700;color:#DCDFE8;text-shadow:0 0 10px rgba(220,223,232,0.7)">24 ft</div>
+<div class="m" style="font-size:11px;color:rgba(255,255,255,.62)">to nearest opening</div></div>
+</div>
+<div style="position:absolute;left:20px;right:20px;bottom:42px;display:flex;flex-direction:column;gap:10px">
+<div style="text-align:center"><p class="m" style="margin:0;font-size:11px;letter-spacing:1.5px;color:rgba(255,255,255,.7)">STAND WHERE IT WOULD GO · AIM AT THE GROUND</p></div>
+<button class="gb" type="button" style="color:#F4F4F8;font-size:22px;font-weight:400;letter-spacing:1px;text-shadow:0 0 14px rgba(255,255,255,.45)"><span>Place generator here</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F4F8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+<div style="display:flex;gap:10px">
+<button type="button" class="r" style="flex:1;min-height:46px;border-radius:999px;border:0;background:none;color:rgba(255,255,255,.62);font-size:15px;display:flex;gap:6px;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 4v5h5M4.6 13a7.5 7.5 0 1 0 2.2-6.1L4 9"/></svg>Re-align</button>
+<div style="flex:1"><a class="gb" href="Place.dc.html" style="color:rgba(255,255,255,.72);font-size:17px;font-weight:400;letter-spacing:1px;text-shadow:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Done</span></a></div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":440,"height":956}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

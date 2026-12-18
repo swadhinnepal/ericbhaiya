@@ -1,0 +1,13 @@
+100/1000  1 s
+200/1000  2 s
+300/1000  3 s
+400/1000  4 s
+500/1000  6 s
+600/1000  7 s
+700/1000  8 s
+800/1000  8 s
+900/1000  9 s
+1000/1000  10 s
+done: 1000 ok, 0 failed, 10.3 s wall, 0.020 s/run/worker
+max-room peak ppm: min 0.00  p10 0.0  median 0.9  p90 10.0  max 303
+features: 21418 rows -> /tmp/rooms_f1g_main_c1.parquet (2 s)

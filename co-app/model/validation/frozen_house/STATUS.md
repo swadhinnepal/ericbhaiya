@@ -1,0 +1,3 @@
+Thu Dec 17 19:33:12 UTC 2026 STATUS: started. Release zip found (suit_of_homes_2024.zip). Never-seen designs = AH-A_(1),AH-A_(2),AH-B_(1),AH-B_(2),AH-C_(1),AH-C_(2) (attached). Training DH/MH files byte-identical to release.
+Thu Dec 17 19:36:53 UTC 2026 STATUS: preregistration written; pipeline copy verified identical on 8 training cases (rel diff 0.0); 60k-case AH sweep running (seed 2329); score.py ready (/tmp/frozen/scripts/score.py).
+Thu Dec 17 19:41:17 UTC 2026 STATUS: DONE. Sweep 60k AH cases, scored, RESULTS.md written. Verdict: 0 >=70 ppm GREEN at 1 and 0.15 kg/h (pre-registered criterion met); 2 >=9 ppm GREEN (10, 22 ppm).

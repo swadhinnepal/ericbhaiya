@@ -1,0 +1,55 @@
+{
+ "all_pairs": {
+  "n_pairs": 3000,
+  "wind_rule_correct": {
+   "n": 3000,
+   "k": 2347,
+   "share": 0.7823333333333333,
+   "ci95_low": 0.767,
+   "ci95_high": 0.7966666666666666
+  },
+  "heme_estimate_correct": {
+   "n": 3000,
+   "k": 2609,
+   "share": 0.8696666666666667,
+   "ci95_low": 0.8573333333333333,
+   "ci95_high": 0.8816666666666667
+  }
+ },
+ "q1_pairs_one_high_risk": {
+  "n_pairs": 712,
+  "wind_rule_correct": {
+   "n": 712,
+   "k": 574,
+   "share": 0.8061797752808989,
+   "ci95_low": 0.776685393258427,
+   "ci95_high": 0.8356741573033708
+  },
+  "heme_high_risk_correct": {
+   "n": 712,
+   "k": 636,
+   "share": 0.8932584269662921,
+   "ci95_low": 0.8693820224719101,
+   "ci95_high": 0.9157303370786517
+  },
+  "wind_rule_agrees_with_heme_high_risk_spot": 0.8932584269662921
+ },
+ "q3_pairs_one_high_risk": {
+  "n_pairs": 1263,
+  "wind_rule_correct": {
+   "n": 1263,
+   "k": 1172,
+   "share": 0.9279493269992082,
+   "ci95_low": 0.9129057798891528,
+   "ci95_high": 0.9414093428345209
+  },
+  "heme_high_risk_correct": {
+   "n": 1263,
+   "k": 1198,
+   "share": 0.948535233570863,
+   "ci95_low": 0.9358669833729216,
+   "ci95_high": 0.9604117181314331
+  },
+  "wind_rule_agrees_with_heme_high_risk_spot": 0.9730799683293745
+ }
+}

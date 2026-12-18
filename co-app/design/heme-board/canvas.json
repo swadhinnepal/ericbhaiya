@@ -1,0 +1,236 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Check-openings.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Check the openings (sheet)",
+   "w": 440,
+   "x": 1560,
+   "y": 1356
+  },
+  "Home.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Home",
+   "w": 440,
+   "x": 520,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Launch animation (still)",
+   "w": 440,
+   "x": 0,
+   "y": 0
+  },
+  "Openings-checked.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Check the openings: all done",
+   "w": 440,
+   "x": 2080,
+   "y": 1356
+  },
+  "Place-AR.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Place in AR",
+   "w": 440,
+   "x": 520,
+   "y": 2936
+  },
+  "Place.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Place the generator",
+   "w": 440,
+   "x": 0,
+   "y": 2936
+  },
+  "Results-cant-tell.dc.html": {
+   "h": 1170,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Results: Can't tell",
+   "w": 440,
+   "x": 520,
+   "y": 4292
+  },
+  "Results-empty.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Results: no prediction yet",
+   "w": 440,
+   "x": 1560,
+   "y": 4292
+  },
+  "Results-higher.dc.html": {
+   "h": 1170,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Results: Higher risk",
+   "w": 440,
+   "x": 0,
+   "y": 4292
+  },
+  "Results-lower.dc.html": {
+   "h": 1170,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Results: Lower predicted CO",
+   "w": 440,
+   "x": 1040,
+   "y": 4292
+  },
+  "Rooms-and-openings.dc.html": {
+   "h": 1180,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Rooms & openings (sheet)",
+   "w": 440,
+   "x": 2600,
+   "y": 1356
+  },
+  "Safety.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Safety",
+   "w": 440,
+   "x": 0,
+   "y": 5862
+  },
+  "Scan-ready.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Scan: before scanning",
+   "w": 440,
+   "x": 0,
+   "y": 1356
+  },
+  "Scan-summary.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Scan: after a scan",
+   "w": 440,
+   "x": 1040,
+   "y": 1356
+  },
+  "Scanning.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Scan: scanning",
+   "w": 440,
+   "x": 520,
+   "y": 1356
+  },
+  "Set-north.dc.html": {
+   "h": 956,
+   "is_interactive": true,
+   "radius": 56,
+   "title": "Set north (sheet)",
+   "w": 440,
+   "x": 3120,
+   "y": 1356
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-16T02:30:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "start",
+  "scan",
+  "place",
+  "results",
+  "safety",
+  "about"
+ ],
+ "notes": {
+  "about": {
+   "fill": "blue",
+   "size": 24,
+   "text": "Heme app screens (Dec 16), minimal version. Every page follows Launch and Home: a title, one short line, the picture and one glowing action with an arrow. There are no boxes, the airflow is white and flowing, the exhaust stays orange, and the red, amber and green risk colours keep their meaning. Most screens fit on one iPhone screen (440 x 956 pt). Room names, ppm numbers and distances are sample values.",
+   "w": 440,
+   "x": -560,
+   "y": 0
+  },
+  "place": {
+   "kind": "title1",
+   "maxW": 1000,
+   "text": "Place the generator",
+   "w": 240,
+   "x": 0,
+   "y": 2686
+  },
+  "results": {
+   "kind": "title1",
+   "maxW": 2000,
+   "text": "Results",
+   "w": 240,
+   "x": 0,
+   "y": 4042
+  },
+  "safety": {
+   "kind": "title1",
+   "maxW": 1000,
+   "text": "Safety",
+   "w": 240,
+   "x": 0,
+   "y": 5612
+  },
+  "scan": {
+   "kind": "title1",
+   "maxW": 3560,
+   "text": "Scan your house",
+   "w": 240,
+   "x": 0,
+   "y": 1106
+  },
+  "start": {
+   "kind": "title1",
+   "maxW": 1000,
+   "text": "Start",
+   "w": 240,
+   "x": 0,
+   "y": -250
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Home.dc.html",
+  "Scan-ready.dc.html",
+  "Scanning.dc.html",
+  "Scan-summary.dc.html",
+  "Check-openings.dc.html",
+  "Openings-checked.dc.html",
+  "Rooms-and-openings.dc.html",
+  "Set-north.dc.html",
+  "Place.dc.html",
+  "Place-AR.dc.html",
+  "Results-higher.dc.html",
+  "Results-cant-tell.dc.html",
+  "Results-lower.dc.html",
+  "Results-empty.dc.html",
+  "Safety.dc.html"
+ ],
+ "pages": [],
+ "title": "Heme app screens"
+}

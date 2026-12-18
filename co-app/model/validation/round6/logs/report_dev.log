@@ -1,0 +1,40 @@
+D1s {
+"0.15": {
+"a_green70_merge0": 0,
+"a_green70_all": 0,
+"a_pass": true,
+"b_yellow70_share_5": 0.016129032258064516,
+"b_yellow70_share_3": 0.012096774193548387,
+"b_tol": 0.004032258064516129,
+"b_pass": true,
+"c_green9_5": 0,
+"c_green9_3": 0,
+"c_pass": true
+},
+"1.0": {
+"a_green70_merge0": 0,
+"a_green70_all": 0,
+"a_pass": true,
+"b_yellow70_share_5": 0.008919935518538421,
+"b_yellow70_share_3": 0.008490059108006449,
+"b_tol": 0.003,
+"b_pass": true,
+"c_green9_5": 5,
+"c_green9_3": 2,
+"c_pass": false
+},
+"3.0": {
+"a_green70_merge0": 0,
+"a_green70_all": 0,
+"a_pass": true,
+"b_yellow70_share_5": 0.011078152430534536,
+"b_yellow70_share_3": 0.011259761486772808,
+"b_tol": 0.003,
+"b_pass": true,
+"c_green9_5": 0,
+"c_green9_3": 1,
+"c_pass": true
+},
+"all_pass": false,
+"yellow70_sum_pooled": 461
+}

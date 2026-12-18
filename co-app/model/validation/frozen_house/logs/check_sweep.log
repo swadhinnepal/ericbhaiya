@@ -1,0 +1,38 @@
+/tmp/frozen_ah.parquet: 60000 cases, 60000 ok, 0 failed
+room values: 560000  NaN 0  negative 0  (min 6.9e-15)  >5000 ppm 0
+mean <= peak everywhere: True
+indoor peak > highest outdoor value at any opening: 0
+CAUTIOUS labels: NaN 0  negative 0  mean<=peak True  indoor peak > highest outdoor: 0
+room peak cautious/central: p10 0.37  median 1.00  p90 1.34  share cautious < central/2: 15.3 %
+max-room peak ppm CAUTIOUS: p10 0.0 p25 0.1 median 1.4 p75 15.8 p90 87.2 max 3057; > 35 ppm 18 %
+median max-room peak by indoor - outdoor (C): {Interval(0, 4, closed='right'): 1.3, Interval(4, 10, closed='right'): 2.5, Interval(10, 20, closed='right'): 3.2, Interval(20, 33, closed='right'): 3.8}
+median house ACH by indoor - outdoor (C): {Interval(0, 4, closed='right'): 0.45, Interval(4, 10, closed='right'): 0.66, Interval(10, 20, closed='right'): 0.89, Interval(20, 33, closed='right'): 1.11}
+house ACH by house (median):
+house_name
+AH-A_(1)_23.prj    0.92
+AH-A_(2)_23.prj    0.78
+AH-B_(1)_23.prj    0.69
+AH-B_(2)_23.prj    0.59
+AH-C_(1)_23.prj    0.63
+AH-C_(2)_23.prj    0.44
+max-room peak ppm (1 kg/h): min 0.00 p10 0.0 p25 0.1 median 2.2 p75 20.0 p90 110.7 max 3191
+share of cases with max-room peak > 35 ppm (1 kg/h): 20 %
+median max-room peak by distance: {Interval(0.9, 2.0, closed='right'): 10.4, Interval(2.0, 4.0, closed='right'): 8.5, Interval(4.0, 7.0, closed='right'): 3.5, Interval(7.0, 14.0, closed='right'): 0.5, Interval(14.0, 20.0, closed='right'): 0.0}
+  ... CAUTIOUS: {Interval(0.9, 2.0, closed='right'): 6.5, Interval(2.0, 4.0, closed='right'): 5.0, Interval(4.0, 7.0, closed='right'): 2.5, Interval(7.0, 14.0, closed='right'): 0.4, Interval(14.0, 20.0, closed='right'): 0.0}
+median max-room peak by wind: {Interval(0.0, 0.5, closed='right'): 10.1, Interval(0.5, 1.0, closed='right'): 6.8, Interval(1.0, 2.0, closed='right'): 3.4, Interval(2.0, 5.0, closed='right'): 0.8, Interval(5.0, 10.0, closed='right'): 0.1}
+  ... CAUTIOUS: {Interval(0.0, 0.5, closed='right'): 6.0, Interval(0.5, 1.0, closed='right'): 4.3, Interval(1.0, 2.0, closed='right'): 2.4, Interval(2.0, 5.0, closed='right'): 0.6, Interval(5.0, 10.0, closed='right'): 0.1}
+median by n_windows: {0: 2.2, 1: 2.3, 2: 2.1, 3: 2.2, 4: 1.8, 5: 2.4, 6: 2.0}
+median by exhaust: {'away': 2.1, 'random': 2.2, 'side': 2.2, 'toward': 2.2}
+run time per case: mean 0.011 s, max 0.113 s
+median max-room peak by base house: {'AH-A_(1)_23.prj': 2.9, 'AH-A_(2)_23.prj': 2.2, 'AH-B_(1)_23.prj': 1.5, 'AH-B_(2)_23.prj': 3.0, 'AH-C_(1)_23.prj': 2.4, 'AH-C_(2)_23.prj': 1.6}
+median max-room peak by wind slice: {'calm': 9.9, 'main': 1.5}
+median house ACH by wind slice: {'calm': 0.46, 'main': 0.72}
+median house ACH by plan-area stretch sx*sy: {Interval(0.29, 0.45, closed='right'): 1.03, Interval(0.45, 0.64, closed='right'): 0.82, Interval(0.64, 0.8, closed='right'): 0.7, Interval(0.8, 0.95, closed='right'): 0.61, Interval(0.95, 1.05, closed='right'): 0.54, Interval(1.05, 1.2, closed='right'): 0.54, Interval(1.2, 1.6, closed='right'): 0.48}
+cases per variant: mirror {False: 60000}  rot90 {0: 60000}
+median house ACH by base house: {'AH-A_(1)_23.prj': 0.92, 'AH-A_(2)_23.prj': 0.78, 'AH-B_(1)_23.prj': 0.69, 'AH-B_(2)_23.prj': 0.59, 'AH-C_(1)_23.prj': 0.63, 'AH-C_(2)_23.prj': 0.44}
+open windows/doors: {'window': 89072, 'door': 9844}
+cases by number of open windows/doors: {0: 18000, 1: 16800, 2: 9600, 3: 6000, 4: 5079, 5: 2526, 6: 1995}
+wind: exactly 0 m/s in 1800 cases; calm slice (<0.5 m/s) 9000; min 0.000 max 10.00
+  median house ACH at 0 m/s: 0.485 (min 0.001), median max-room peak 9.0 ppm
+stretch sx: min 0.550 max 1.250; plan-area factor sx*sy: min 0.303
+

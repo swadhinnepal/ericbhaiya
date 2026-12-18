@@ -1,0 +1,668 @@
+import SwiftUI
+
+/// Step 3: the answer. Heme v2 layout (board frames "Results-higher / -cant-tell / -lower"):
+/// the answer badge, the worst room's peak ppm as one big number, the headline in one line,
+/// the 3D airflow picture edge to edge, a one-line mono legend, the "Where to put it instead"
+/// map (the yard coloured red ... yellow ... green for the forecast hours; tap a spot to try it),
+/// then room by room, then the CO alarm line and a small link that opens Safety as a sheet.
+/// The flat top-down plan and the faint lower-CO zone dots are small chips on the picture.
+///
+/// This is the screen people will see in the demo video, so it is built to be read from across
+/// a room: one big answer at the top, the picture next, and the small print last.
+struct ResultsView: View {
+    @EnvironmentObject var state: AppState
+    @Environment(\.scenePhase) private var scenePhase
+    /// The faint zone dots on the picture. Off at first: the "Where to put it instead" map
+    /// below shows the same thing much more clearly. The ZONE chip still turns them on.
+    @State private var showZone = false
+    @State private var visual: Visual = .airflow3D
+    @State private var onScreen = true
+    /// False for the first moment on screen, while the 3D scene is being built. A skeleton
+    /// is shown until then, so the screen is never just a blank hole.
+    @State private var sceneReady = false
+    /// Rooms whose reason line is unfolded (tap a room to see why).
+    @State private var openRooms: Set<UUID> = []
+    /// The Safety page, opened as a sheet from the small link under the CO alarm line
+    /// (Safety is no longer a tab in the bottom bar).
+    @State private var showSafety = false
+    /// Where "Try the best spot" last put the generator (nil after a tap on the map). If that spot
+    /// then comes back as anything but Lower risk, the map section says so plainly (see
+    /// spotSection), so a suggestion is never quietly contradicted.
+    @State private var triedBestSpot: CGPoint?
+
+    /// Which picture to show: the 3D airflow (the default), or the flat top-down plan.
+    enum Visual: Hashable { case airflow3D, plan }
+
+    var body: some View {
+        Group {
+            if !state.isModelAvailable {
+                unavailableState
+            } else if let p = state.prediction, !ResultsView.isFirstAnswerPending(p, isPredicting: state.isPredicting) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Theme.Space.lg) {
+                        AlarmReminder()
+                            .padding(.horizontal, Theme.Space.xl)
+
+                        answer(p)
+                            .padding(.horizontal, Theme.Space.xl)
+
+                        // the picture, edge to edge
+                        picture
+
+                        VStack(alignment: .leading, spacing: Theme.Space.lg) {
+                            if visual == .airflow3D {
+                                // The 3D scene's dashed amber line (HouseSceneBuilder.outlineRing) is
+                                // 20 ft from the house outline, garage included: the same line as the
+                                // map's 20 FT line and the distance the answer uses.
+                                MonoCaption("ORANGE EXHAUST · WHITE AIR · AMBER LINE: 20 FT FROM THE HOUSE")
+                                    .accessibilityLabel(Text("Orange lines are the generator's exhaust. White lines are outdoor air. The dashed amber line is 20 feet from the house all the way around. Keep the generator outside it."))
+                            }
+
+                            spotSection(p)
+
+                            VStack(spacing: 0) {
+                                ForEach(p.rooms) { r in roomRow(r, overall: p.overall) }
+                            }
+                            // Says why a number is missing when the big answer above still shows one
+                            // (a Warning room under a High risk or Lower risk answer).
+                            if roomsHideAnyPPM(p) && bigNumberShown(p) {
+                                Text(SafetyRules.hiddenPPMNote)
+                                    .font(.gsCaption)
+                                    .foregroundStyle(Theme.dim)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+
+                            QuietLink(title: "How Heme stays cautious",
+                                      hint: "Opens the safety rules Heme follows") {
+                                showSafety = true
+                            }
+                            .padding(.leading, -Theme.Space.md)    // line the text up with the column
+                        }
+                        .padding(.horizontal, Theme.Space.xl)
+                    }
+                    .padding(.top, Theme.Space.xl)
+                    .padding(.bottom, Theme.Space.xl)
+                }
+            } else {
+                emptyState
+            }
+        }
+        .background(alignment: .top) {
+            TopGlow().ignoresSafeArea()
+        }
+        .onAppear {
+            onScreen = true
+            state.refreshPredictionIfStale()
+            // Give the scene a moment to build, then fade it in. Nothing cancels this timer,
+            // so the skeleton can never get stuck on screen.
+            if !sceneReady {
+                Task { @MainActor in
+                    try? await Task.sleep(nanoseconds: 350_000_000)
+                    withAnimation(.easeOut(duration: 0.3)) { sceneReady = true }
+                }
+            }
+        }
+        .onDisappear { onScreen = false }
+        .sheet(isPresented: $showSafety) {
+            SafetyView()
+                .environmentObject(state)
+                .presentationDragIndicator(.visible)
+                .presentationBackground(Theme.background)
+                .preferredColorScheme(.dark)
+        }
+    }
+
+    /// Only draw the 3D scene while this screen is really in front of the user.
+    private var isActive: Bool {
+        onScreen && scenePhase == .active
+    }
+
+    // MARK: nothing yet
+
+    /// True while the very first answer for these inputs is being worked out: the stand-in
+    /// (PredictionWorkflow.working) has no rooms yet, so there is nothing to show but "Working…".
+    nonisolated static func isFirstAnswerPending(_ p: Prediction?, isPredicting: Bool) -> Bool {
+        guard isPredicting else { return false }
+        return p?.rooms.isEmpty ?? true
+    }
+
+    /// Board frame "Results-empty": a pin, "No prediction yet", one caption, one action.
+    /// While the first answer is being worked out: "Working…" instead, with no action.
+    @ViewBuilder private var emptyState: some View {
+        if state.isPredicting {
+            workingState
+        } else {
+            noPredictionState
+        }
+    }
+
+    /// The first answer is on its way (off the main thread). No verdict yet: treat it as Warning.
+    private var workingState: some View {
+        VStack(spacing: Theme.Space.md) {
+            AlarmReminder()
+            Spacer(minLength: 0)
+            VStack(spacing: Theme.Space.sm + 2) {
+                ProgressView()
+                    .tint(Theme.ice)
+                    .accessibilityHidden(true)
+                Text("Working…")
+                    .font(.custom(HemeFonts.light, size: 28, relativeTo: .title))
+                    .foregroundStyle(Theme.text)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                MonoCaption("TREAT IT AS WARNING UNTIL THE ANSWER SHOWS")
+                    .multilineTextAlignment(.center)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Working out this spot. Until the answer shows, treat it as Warning."))
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.horizontal, Theme.Space.xl)
+    }
+
+    private var noPredictionState: some View {
+        VStack(spacing: Theme.Space.md) {
+            AlarmReminder()
+            Spacer(minLength: 0)
+            VStack(spacing: Theme.Space.sm + 2) {
+                Image(systemName: "mappin.and.ellipse")
+                    .font(.system(size: 36, weight: .light))
+                    .foregroundStyle(Theme.text)
+                    .shadow(color: Color.white.opacity(0.5), radius: 10)
+                    .accessibilityHidden(true)
+                Text("No prediction yet")
+                    .font(.custom(HemeFonts.light, size: 28, relativeTo: .title))
+                    .foregroundStyle(Theme.text)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                MonoCaption("PLACE THE GENERATOR FIRST")
+                    .multilineTextAlignment(.center)
+            }
+            Spacer().frame(height: Theme.Space.xl)
+            GlowButton(title: "Go to Place",
+                       hint: "Put the generator where you would really run it") {
+                state.step = .place
+            }
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.horizontal, Theme.Space.xl)
+    }
+
+    // MARK: model did not load
+
+    /// The Core ML model failed to load, so Heme gives no verdict, no map colours and no best spot.
+    private var unavailableState: some View {
+        VStack(spacing: Theme.Space.md) {
+            AlarmReminder()
+            Spacer(minLength: 0)
+            VStack(spacing: Theme.Space.sm + 2) {
+                Image(systemName: "exclamationmark.triangle")
+                    .font(.system(size: 36, weight: .light))
+                    .foregroundStyle(Theme.amber)
+                    .accessibilityHidden(true)
+                Text("Heme can't rate a spot")
+                    .font(.custom(HemeFonts.light, size: 28, relativeTo: .title))
+                    .foregroundStyle(Theme.text)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                Text(SafetyRules.modelUnavailable)
+                    .font(.gsCaption)
+                    .foregroundStyle(Theme.dim)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.horizontal, Theme.Space.xl)
+    }
+
+    // MARK: the big answer
+
+    /// "Assumes ~3 kg/h CO · size Not sure" (Not sure is the largest rate, Emission.coKgPerHour:
+    /// small 1, medium 1.5, large or Not sure 3, x0.15 if UL 2201), or with a name or catalog model
+    /// "Assumes ~1 kg/h CO · Honda EU2200i" (MonoCaption uppercases it). The number is always
+    /// state.assumedKgPerHour, never a fixed default.
+    private var assumesCaption: String {
+        let kg = Emission.kgText(state.assumedKgPerHour)
+        let what = state.generatorDisplayName ?? "size \(state.generatorSize.shortLabel)"
+        return "Assumes ~\(kg) kg/h CO · \(what)"
+    }
+
+    /// The same for VoiceOver, always with the type and size.
+    private var assumesSentence: String {
+        let kg = Emission.kgText(state.assumedKgPerHour)
+        let named = state.generatorDisplayName.map { "\($0), " } ?? ""
+        return "Assumes about \(kg) kilograms of CO per hour, for \(named)a \(state.generatorType.label) generator, size \(state.generatorSize.shortLabel)."
+    }
+
+    /// The badge, the worst room's peak as one big number, and the headline.
+    private func answer(_ p: Prediction) -> some View {
+        let worst = p.rooms.first
+        return VStack(alignment: .leading, spacing: Theme.Space.sm) {
+            HStack(alignment: .center, spacing: Theme.Space.sm) {
+                RiskBadge(level: p.overall)
+                    .shadow(color: Theme.color(for: p.overall).opacity(0.6), radius: 8)
+                if state.isPredicting {
+                    // The answer for the inputs on screen is still being worked out (the badge is
+                    // the stand-in's Warning until then).
+                    MonoCaption("WORKING…")
+                        .accessibilityLabel(Text("Working out the answer"))
+                }
+            }
+
+            if let worst = worst {
+                if bigNumberShown(p) {
+                    if worst.peakPPM >= 1 {
+                        HStack(alignment: .firstTextBaseline, spacing: Theme.Space.sm + 2) {
+                            Text("\(Int(SafetyRules.displayPPM(worst.peakPPM)))")
+                                .font(.gsHero)
+                                .foregroundStyle(Theme.color(for: worst.level))
+                                .shadow(color: Theme.color(for: worst.level).opacity(0.6), radius: 7)
+                                .lineLimit(1)
+                            MonoCaption("PREDICTED PEAK PPM · ESTIMATE · \(worst.name)")
+                            Spacer(minLength: 0)
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text("Highest room: \(worst.name). Predicted peak, an estimate, \(Int(SafetyRules.displayPPM(worst.peakPPM))) parts per million"))
+                    }
+                } else {
+                    // Warning: no number. A yellow spot can still be deadly while its estimate reads
+                    // "about 0" (SafetyRules.showsPPM), so the screen says why instead.
+                    Text(SafetyRules.hiddenPPMNote)
+                        .font(.gsCaption)
+                        .foregroundStyle(Theme.dim)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel(Text(SafetyRules.hiddenPPMSpoken))
+                }
+            }
+
+            if !p.rooms.isEmpty {
+                // The emission rate this answer assumes (generator type x size, Emission.coKgPerHour).
+                // With a name or catalog model ("Your generator"), it names that instead of the size.
+                MonoCaption(assumesCaption)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .accessibilityLabel(Text(assumesSentence))
+            }
+
+            Text(p.headline)
+                .font(.gsLead)
+                .foregroundStyle(Theme.text)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+
+    // MARK: the picture
+
+    private var picture: some View {
+        ZStack(alignment: .topTrailing) {
+            pictureBody
+            pictureChips
+                .padding(.horizontal, Theme.Space.md)
+        }
+        .frame(height: visual == .airflow3D ? 440 : 360)
+    }
+
+    @ViewBuilder private var pictureBody: some View {
+        ZStack {
+            if sceneReady {
+                Group {
+                    if visual == .airflow3D {
+                        Airflow3DView(showZone: showZone, isActive: isActive)
+                    } else {
+                        HousePlanView(showFlow: true, showZone: showZone, editable: true, tilt: 28)
+                            .padding(.horizontal, Theme.Space.sm)
+                    }
+                }
+                .transition(.opacity)
+            } else {
+                buildingPlaceholder
+                    .transition(.opacity)
+            }
+        }
+    }
+
+    /// PLAN / 3D, and the lower-CO zone shading, as small chips on top of the picture.
+    private var pictureChips: some View {
+        HStack(spacing: Theme.Space.xs) {
+            ResultsChip(title: "ZONE",
+                        isOn: showZone,
+                        label: "Shade the lower-CO zone",
+                        hint: "Shades the parts of the yard with the lowest predicted CO") {
+                showZone.toggle()
+            }
+            ResultsChip(title: visual == .airflow3D ? "PLAN" : "3D",
+                        isOn: false,
+                        label: visual == .airflow3D ? "Switch to the flat plan" : "Switch to the 3D airflow",
+                        hint: "") {
+                visual = (visual == .airflow3D) ? .plan : .airflow3D
+            }
+        }
+    }
+
+    /// The grey stand-in shown while the airflow scene is being built.
+    private var buildingPlaceholder: some View {
+        SkeletonBox(corner: 0)
+            .overlay(
+                VStack(spacing: Theme.Space.sm) {
+                    ProgressView().tint(Theme.ice)
+                    MonoCaption("WORKING OUT THE AIRFLOW…")
+                }
+            )
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Working out the airflow"))
+    }
+
+    // MARK: where to put it instead
+
+    /// "Where to put it instead": your yard (drag the map's edges to its real size; feet rulers on
+    /// the side and bottom) coloured for the forecast wind by the same three levels as the result, red
+    /// (High risk), yellow (Warning) and green (Lower risk), with a BEST SPOT pin. Under it: the
+    /// legend, one line about the best spot in this yard, and a link that moves the generator there.
+    /// The yard only changes what is drawn and where the best spot is looked for, never the
+    /// prediction. With no zone (no window or door marked as leading outside) there is nothing to
+    /// colour, so it says what to do instead.
+    private func spotSection(_ p: Prediction) -> some View {
+        let best = p.zone.isEmpty ? nil : SpotHeat.bestSpot(p.zone, house: state.house, yard: state.yard)
+        return VStack(alignment: .leading, spacing: Theme.Space.sm) {
+            Text("Where to put it instead")
+                .font(.gsLead)
+                .foregroundStyle(Theme.text)
+                .shadow(color: Color.white.opacity(0.2), radius: 7)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+
+            if p.zone.isEmpty {
+                MonoCaption(state.isPredicting ? "WORKING OUT THE MAP…"
+                                               : "NO MAP YET · MARK A WINDOW OR DOOR THAT LEADS OUTSIDE")
+            } else {
+                // With forecast weather: "WORST OF THE NEXT 8 H": every square is its worst over all
+                // the forecast hours, so a green square is Lower risk in every hour.
+                // While a new answer is worked out the map may be the stand-in's (all Warning).
+                MonoCaption(state.isPredicting ? "WORKING… · DRAG THE EDGES TO FIT YOUR YARD"
+                                               : "\(state.mapLabel) · DRAG THE EDGES TO FIT YOUR YARD")
+                SpotMapView(house: state.house, zone: p.zone, generator: state.generator, yard: state.yard,
+                            onTap: { spot in
+                                triedBestSpot = nil
+                                tryGenerator(at: spot)
+                            },
+                            onYardChange: { state.yard = $0.clamped() })
+                    .frame(height: 330)
+                    .padding(.top, Theme.Space.xs)
+                spotLegend
+                if let tried = triedBestSpot, tried == state.generator.position, p.overall != .lower,
+                   !state.isPredicting {
+                    // Never while the stand-in (Warning, "Working out this spot…") is on screen:
+                    // only a real answer can contradict the suggestion.
+                    // The map covers every forecast hour, so this only happens if something changed
+                    // after the suggestion (an hour went by, new weather, the generator type, the
+                    // house). Say so instead of quietly showing a different answer.
+                    Text("Heme suggested this spot, but with the latest inputs it is now rated \(p.overall.label). The map below is up to date.")
+                        .font(.gsCaption)
+                        .foregroundStyle(Theme.color(for: p.overall))
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let best {
+                    Text("Best lower-risk spot: about \(Int((best.distanceToOutline / 0.3048).rounded())) ft from the house. \(SafetyRules.lowerRiskNote)")
+                        .font(.gsCaption)
+                        .foregroundStyle(Theme.color(for: .lower))
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if best.point != state.generator.position {
+                        QuietLink(title: "Try the best spot", color: Theme.color(for: .lower),
+                                  hint: "Moves the generator to the best lower-risk spot in your yard and works the answer out again") {
+                            triedBestSpot = best.point
+                            tryGenerator(at: best.point)
+                        }
+                        .padding(.leading, -Theme.Space.md)    // line the text up with the column
+                    }
+                } else if state.usingDemoHouse {
+                    // The example house never gets Lower risk: say why, not "no lower-risk spot".
+                    Text(SafetyRules.demoHouseReason)
+                        .font(.gsCaption)
+                        .foregroundStyle(Theme.color(for: .cantTell))
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else if state.canShowLowerRisk {
+                    // Without the live forecast there is never green, so "no lower-risk spot" would
+                    // only repeat that; forecastOffer below says why instead.
+                    Text(noSpotLine)
+                        .font(.gsCaption)
+                        .foregroundStyle(Theme.color(for: .cantTell))
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if !state.canShowLowerRisk {
+                    forecastOffer
+                }
+            }
+        }
+        .padding(.top, Theme.Space.sm)
+    }
+
+    /// Lower risk (green) needs the live forecast (AppState.canShowLowerRisk). Without it the map
+    /// shows no green at all, so offer one quiet way to get it, with a one-line reason.
+    @ViewBuilder private var forecastOffer: some View {
+        MonoCaption("NO LOWER RISK WITHOUT THE LIVE FORECAST")
+            .accessibilityLabel(Text(SafetyRules.needsForecastReason))
+        if state.isLoadingWeather {
+            MonoCaption("GETTING THE FORECAST…")
+        } else {
+            QuietLink(title: SafetyRules.liveForecastButtonTitle,
+                      hint: "Asks the National Weather Service for the next 8 hours of wind and works the answer out again") {
+                state.refreshWeather()
+            }
+            .padding(.leading, -Theme.Space.md)    // line the text up with the column
+            if let message = state.weatherMessage {
+                Text(message)
+                    .font(.gsCaption)
+                    .foregroundStyle(Theme.dim)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    /// The line under the map when no green spot exists. Adds a short reason when the whole yard is
+    /// closer than 20 ft to the house outline.
+    private var noSpotLine: String {
+        let area = SpotHeat.yardRect(state.yard, house: state.house)
+        let corners = [CGPoint(x: area.minX, y: area.minY), CGPoint(x: area.maxX, y: area.minY),
+                       CGPoint(x: area.minX, y: area.maxY), CGPoint(x: area.maxX, y: area.maxY)]
+        let reaches = corners.contains { c in
+            let d = state.house.distanceToOutline(from: c)
+            return d.isFinite && d >= SafetyRules.cpscFloorMeters
+        }
+        return reaches ? SafetyRules.noLowerSpot
+                       : "Your yard doesn't reach CPSC's 20 ft minimum. " + SafetyRules.noLowerSpot
+    }
+
+    /// The colour key: the result's three levels as small glowing dots (red High risk, yellow
+    /// Warning, green Lower risk), and the one rule.
+    private var spotLegend: some View {
+        VStack(alignment: .leading, spacing: Theme.Space.sm) {
+            // One row, left to right; stacked instead only if large text makes the row too wide.
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .center, spacing: Theme.Space.md) { spotLegendItems }
+                VStack(alignment: .leading, spacing: Theme.Space.xs) { spotLegendItems }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Red: high risk. Yellow: warning. Green: lower risk. The same three levels as your result."))
+            MonoCaption("SAME LEVELS AS YOUR RESULT · NEVER GREEN INSIDE 20 FT")
+                .accessibilityLabel(Text("Green means lower predicted risk. Dangerous CO levels are still possible. Nothing within 20 feet is ever green."))
+            // Every colour depends on which windows and doors are open (they start closed):
+            // say so, with how many are marked open.
+            Text(SafetyRules.openingsAssumptionLine(openCount: openOutsideCount))
+                .font(.gsCaption)
+                .foregroundStyle(Theme.dim)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// Windows and doors that lead outside and are marked open (the ones the model treats as
+    /// open, RoomFeatures: isOpen && leadsOutside).
+    private var openOutsideCount: Int {
+        state.house.outsideOpenings.filter { $0.isOpen }.count
+    }
+
+    /// The three legend entries, red to green.
+    @ViewBuilder private var spotLegendItems: some View {
+        spotLegendItem("HIGH RISK", color: Theme.danger)
+        spotLegendItem("WARNING", color: SpotMapView.canTellYellow)
+        spotLegendItem("LOWER RISK", color: Theme.lowCO)
+    }
+
+    /// One legend entry: a small dot with a soft glow, and the level's word in its own colour.
+    private func spotLegendItem(_ word: String, color: Color) -> some View {
+        HStack(alignment: .center, spacing: Theme.Space.xs) {
+            Circle()
+                .fill(color)
+                .frame(width: 6, height: 6)
+                .shadow(color: color, radius: 4)
+            MonoCaption(word, color: color.opacity(0.85))
+                .lineLimit(1)
+                .fixedSize()
+        }
+    }
+
+    /// A tap on the map: move the generator there and work the answer out again. The exhaust is
+    /// pointed away from the house too, with the very same formula every square on the map was
+    /// worked out with (HouseModel.awayExhaustAngle), so the answer above matches the colour that
+    /// was tapped: same position, outline distance, exhaust, forecast hours, opening checks and
+    /// north handling. Not saved to History: History only keeps the answers asked for with
+    /// "Predict CO".
+    private func tryGenerator(at spot: CGPoint) {
+        var g = state.generator
+        g.position = spot
+        g.exhaustAngle = state.house.awayExhaustAngle(at: spot)
+        state.generator = g          // a new position also marks the generator as placed
+        Haptics.tap()
+        state.runPrediction()
+    }
+
+    // MARK: one room
+
+    /// Whether the big number at the top is shown: never when the worst room or the whole answer
+    /// is Warning (SafetyRules.showsRoomPPM).
+    private func bigNumberShown(_ p: Prediction) -> Bool {
+        guard let worst = p.rooms.first else { return false }
+        return SafetyRules.showsRoomPPM(room: worst.level, overall: p.overall)
+    }
+
+    /// True when at least one room row shows the level word instead of its ppm.
+    private func roomsHideAnyPPM(_ p: Prediction) -> Bool {
+        p.rooms.contains { !SafetyRules.showsRoomPPM(room: $0.level, overall: p.overall) }
+    }
+
+    /// A dot, the room's name and its ppm (or, on Warning, the word "Warning" instead: see
+    /// SafetyRules.showsPPM), with a hairline above. Tap to see the reason.
+    private func roomRow(_ r: RoomResult, overall: RiskLevel) -> some View {
+        let colour = Theme.color(for: r.level)
+        let showsNumber = SafetyRules.showsRoomPPM(room: r.level, overall: overall)
+        let isOpen = openRooms.contains(r.id)
+        return Button {
+            guard !r.reason.isEmpty else { return }
+            withAnimation(.easeInOut(duration: 0.2)) {
+                toggleRoom(r.id)
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                HStack(spacing: Theme.Space.md) {
+                    Circle()
+                        .fill(colour)
+                        .frame(width: 7, height: 7)
+                        .shadow(color: colour, radius: 4)
+                    Text(r.name)
+                        .font(.gsBody)
+                        .foregroundStyle(Theme.text)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: Theme.Space.sm)
+                    if r.isBedroom {
+                        Image(systemName: "bed.double")
+                            .font(.footnote)
+                            .foregroundStyle(Theme.faint)
+                    }
+                    Text(showsNumber ? "\(Int(SafetyRules.displayPPM(r.peakPPM))) ppm" : SafetyRules.hiddenPPMWord)
+                        .font(.gsMono)
+                        .foregroundStyle(colour)
+                }
+                if isOpen {
+                    Text(r.reason)
+                        .font(.gsCaption)
+                        .foregroundStyle(Theme.dim)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.leading, 7 + Theme.Space.md)
+                }
+            }
+            .padding(.vertical, Theme.Space.sm)
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            .overlay(alignment: .top) { Hairline() }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressableStyle())
+        // VoiceOver reads the whole room as one sentence instead of five scraps.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(roomSentence(r, showsNumber: showsNumber)))
+    }
+
+    /// Unfolds or folds a room's reason line.
+    private func toggleRoom(_ id: UUID) {
+        if openRooms.contains(id) {
+            openRooms.remove(id)
+        } else {
+            openRooms.insert(id)
+        }
+    }
+
+    /// The whole room result as one sentence, for VoiceOver.
+    private func roomSentence(_ r: RoomResult, showsNumber: Bool) -> String {
+        var parts = [r.name]
+        if r.isBedroom { parts.append("bedroom") }
+        parts.append(r.level.label)
+        if showsNumber {
+            parts.append("Predicted peak, an estimate, \(Int(SafetyRules.displayPPM(r.peakPPM))) parts per million")
+        } else {
+            parts.append("No number shown on Warning: the estimate could be far too low here")
+        }
+        if !r.reason.isEmpty { parts.append(r.reason) }
+        return parts.joined(separator: ". ")
+    }
+}
+
+/// A small chip on top of the Results picture (ZONE / PLAN / 3D). At least 44 pt tall to tap.
+private struct ResultsChip: View {
+    let title: String
+    let isOn: Bool
+    let label: String
+    let hint: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.gsTag)
+                .tracking(1)
+                .foregroundStyle(isOn ? Theme.text : Theme.caption)
+                .padding(.horizontal, Theme.Space.md)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(isOn ? Color.white.opacity(0.12) : Color.black.opacity(0.35)))
+                .overlay(Capsule().stroke(Color.white.opacity(isOn ? 0.35 : 0.14), lineWidth: 0.5))
+                .shadow(color: isOn ? Color.white.opacity(0.3) : Color.clear, radius: 5)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityLabel(Text(label))
+        .accessibilityHint(Text(hint))
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+}

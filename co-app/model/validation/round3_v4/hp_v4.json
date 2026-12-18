@@ -1,0 +1,98 @@
+{
+ "round1 (shipped)": {
+  "params": {
+   "max_depth": 8,
+   "learning_rate": 0.03,
+   "min_child_weight": 1,
+   "subsample": 1.0,
+   "colsample_bytree": 0.6,
+   "reg_lambda": 3.0
+  },
+  "n_trees": 377,
+  "mean_house_rmse_log10": 0.5812202139778117,
+  "per_house_rmse": {
+   "DH-A_(1)_23.prj": 0.5406411095898224,
+   "DH-A_(2)_23.prj": 0.5491976065047135,
+   "DH-B_(1)_23.prj": 0.5307690874419089,
+   "DH-B_(2)_23.prj": 0.5479179533191336,
+   "DH-C_(1)_23.prj": 0.6287901545389744,
+   "MH-A_(1)_23.prj": 0.6900053724723174
+  },
+  "median_factor_unmerged": 1.967553574724643,
+  "spearman_rooms_unmerged": 0.8544809327012219,
+  "spearman_spots_unmerged": 0.8980825832976786,
+  "seconds": 60
+ },
+ "lr 0.05": {
+  "params": {
+   "max_depth": 8,
+   "learning_rate": 0.05,
+   "min_child_weight": 1,
+   "subsample": 1.0,
+   "colsample_bytree": 0.6,
+   "reg_lambda": 3.0
+  },
+  "n_trees": 377,
+  "mean_house_rmse_log10": 0.5807192325938392,
+  "per_house_rmse": {
+   "DH-A_(1)_23.prj": 0.5359967849936779,
+   "DH-A_(2)_23.prj": 0.5473212452364131,
+   "DH-B_(1)_23.prj": 0.5279530301188987,
+   "DH-B_(2)_23.prj": 0.5492788960560829,
+   "DH-C_(1)_23.prj": 0.6281388832565146,
+   "MH-A_(1)_23.prj": 0.6956265559014484
+  },
+  "median_factor_unmerged": 1.9611380687253963,
+  "spearman_rooms_unmerged": 0.8549472862228971,
+  "spearman_spots_unmerged": 0.898370031209897,
+  "seconds": 48
+ },
+ "mcw 10, col 0.8, 500 trees": {
+  "params": {
+   "max_depth": 8,
+   "learning_rate": 0.03,
+   "min_child_weight": 10,
+   "subsample": 1.0,
+   "colsample_bytree": 0.8,
+   "reg_lambda": 3.0
+  },
+  "n_trees": 500,
+  "mean_house_rmse_log10": 0.5757012429371415,
+  "per_house_rmse": {
+   "DH-A_(1)_23.prj": 0.5331445493538547,
+   "DH-A_(2)_23.prj": 0.5422599149767118,
+   "DH-B_(1)_23.prj": 0.5236552477076694,
+   "DH-B_(2)_23.prj": 0.5433641938761923,
+   "DH-C_(1)_23.prj": 0.6220493423461164,
+   "MH-A_(1)_23.prj": 0.6897342093623043
+  },
+  "median_factor_unmerged": 1.923829952536692,
+  "spearman_rooms_unmerged": 0.8572704382988633,
+  "spearman_spots_unmerged": 0.90034956940639,
+  "seconds": 217
+ },
+ "depth 6, lr 0.05, lambda 10, 500 trees": {
+  "params": {
+   "max_depth": 6,
+   "learning_rate": 0.05,
+   "min_child_weight": 3,
+   "subsample": 1.0,
+   "colsample_bytree": 0.8,
+   "reg_lambda": 10.0
+  },
+  "n_trees": 500,
+  "mean_house_rmse_log10": 0.5829045606088059,
+  "per_house_rmse": {
+   "DH-A_(1)_23.prj": 0.5422167526322679,
+   "DH-A_(2)_23.prj": 0.5537655316687162,
+   "DH-B_(1)_23.prj": 0.5332017328881266,
+   "DH-B_(2)_23.prj": 0.5510051767689186,
+   "DH-C_(1)_23.prj": 0.6302650877130647,
+   "MH-A_(1)_23.prj": 0.6869730819817419
+  },
+  "median_factor_unmerged": 1.9758000928382888,
+  "spearman_rooms_unmerged": 0.8537404647301399,
+  "spearman_spots_unmerged": 0.8971100592131334,
+  "seconds": 63
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "room_central_front_back": {
+  "n": 123859,
+  "factor_median": 2.71,
+  "factor_p90": 24.7,
+  "rmse_log10": 0.852,
+  "spearman": 0.734,
+  "share_under_10x": 0.0673
+ },
+ "room_central_beyond_party_plane": {
+  "n": 436141,
+  "factor_median": 2.37,
+  "factor_p90": 26.3,
+  "rmse_log10": 0.837,
+  "spearman": 0.725,
+  "share_under_10x": 0.027
+ },
+ "spot_upper_front_back": {
+  "n": 13409,
+  "factor_median": 2.4,
+  "factor_p90": 11.8,
+  "rmse_log10": 0.647,
+  "spearman": 0.881,
+  "share_under_10x": 0.0679
+ },
+ "spot_upper_beyond_party_plane": {
+  "n": 46591,
+  "factor_median": 2.29,
+  "factor_p90": 19.6,
+  "rmse_log10": 0.765,
+  "spearman": 0.781,
+  "share_under_10x": 0.0305
+ },
+ "spot_upper_d_0-2": {
+  "n": 16921,
+  "factor_median": 3.86,
+  "factor_p90": 49.4,
+  "rmse_log10": 0.997,
+  "spearman": 0.664,
+  "share_under_10x": 0.0508
+ },
+ "spot_upper_d_2-6.1": {
+  "n": 20624,
+  "factor_median": 2.93,
+  "factor_p90": 19.0,
+  "rmse_log10": 0.772,
+  "spearman": 0.751,
+  "share_under_10x": 0.0493
+ },
+ "spot_upper_d_6.1-12": {
+  "n": 12820,
+  "factor_median": 1.9,
+  "factor_p90": 6.4,
+  "rmse_log10": 0.485,
+  "spearman": 0.848,
+  "share_under_10x": 0.0315
+ },
+ "spot_upper_d_12-21": {
+  "n": 9635,
+  "factor_median": 1.33,
+  "factor_p90": 2.9,
+  "rmse_log10": 0.28,
+  "spearman": 0.9,
+  "share_under_10x": 0.0052
+ },
+ "green_ge9_cases": [
+  {
+   "case_id": 3284,
+   "house_name": "AH-A_(1)_23.prj",
+   "distance_m": 7.9029749183,
+   "angle_deg": 329.2345741357,
+   "wind_speed": 3.3622640326,
+   "wind_dir": 143.0264152903,
+   "temp_c": 30.2131988522,
+   "indoor_c": 34.0821689517,
+   "leak_factor": 1.1090322636,
+   "exhaust": "toward",
+   "n_windows": 3,
+   "win_room": [
+    "living_room",
+    "bathroom_1",
+    "bedroom_1"
+   ],
+   "win_kind": [
+    "window",
+    "window",
+    "door"
+   ],
+   "worst_room": "bathroom_1",
+   "sx": 1.0,
+   "sy": 1.0,
+   "ceil_f": 1.0,
+   "max_room_peak_ppm": 10.0500280058,
+   "max_room_peak_ppm_cautious": 10.078925443,
+   "max_outdoor_ppm": 10.0848466269,
+   "nearest_opening_m": 7.9029749183,
+   "house_ach": 3.47191761
+  },
+  {
+   "case_id": 15263,
+   "house_name": "AH-C_(2)_23.prj",
+   "distance_m": 8.6065497361,
+   "angle_deg": 102.7591640852,
+   "wind_speed": 2.5631371576,
+   "wind_dir": 274.2531379021,
+   "temp_c": 32.3358477836,
+   "indoor_c": 33.0715576252,
+   "leak_factor": 1.3584149459,
+   "exhaust": "238.32",
+   "n_windows": 4,
+   "win_room": [
+    "living_room",
+    "bedroom_2",
+    "kitchen",
+    "bedroom_1"
+   ],
+   "win_kind": [
+    "window",
+    "window",
+    "window",
+    "window"
+   ],
+   "worst_room": "living_room",
+   "sx": 1.0,
+   "sy": 1.0,
+   "ceil_f": 1.0,
+   "max_room_peak_ppm": 22.1156314816,
+   "max_room_peak_ppm_cautious": 22.1596383726,
+   "max_outdoor_ppm": 22.42595497,
+   "nearest_opening_m": 8.6070468106,
+   "house_ach": 0.793600915
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+A fold sizes [230562 230562 230561 230561 230561]
+fit A_outer0 rows=922245 trees=377 10.7s
+outer 0 done 13s
+fit A_outer1 rows=922245 trees=377 10.6s
+outer 1 done 25s
+fit A_outer2 rows=922246 trees=377 61.2s
+outer 2 done 88s
+fit A_outer3 rows=922246 trees=377 10.9s
+outer 3 done 100s
+fit A_outer4 rows=922246 trees=377 11.0s
+outer 4 done 113s
+fit A_pair01 rows=691683 trees=377 8.7s
+pair 01 done 123s
+fit A_pair02 rows=691684 trees=377 8.9s
+pair 02 done 133s
+fit A_pair03 rows=691684 trees=377 9.1s
+pair 03 done 143s
+fit A_pair04 rows=691684 trees=377 8.8s
+pair 04 done 153s
+fit A_pair12 rows=691684 trees=377 9.5s
+pair 12 done 164s
+fit A_pair13 rows=691684 trees=377 10.3s
+pair 13 done 176s
+fit A_pair14 rows=691684 trees=377 8.6s
+pair 14 done 185s
+fit A_pair23 rows=691685 trees=377 8.6s
+pair 23 done 195s
+fit A_pair24 rows=691685 trees=377 8.7s
+pair 24 done 205s
+fit A_pair34 rows=691685 trees=377 8.8s
+pair 34 done 215s
+A fold 0 {'m9': 42.65433102015812, 'n_calib_spots': 2769, 'allowed_misses': 2, 'n_inner_spots': 50000}
+A fold 1 {'m9': 39.057459389114236, 'n_calib_spots': 2760, 'allowed_misses': 2, 'n_inner_spots': 50000}
+A fold 2 {'m9': 54.4066001538398, 'n_calib_spots': 2780, 'allowed_misses': 2, 'n_inner_spots': 50000}
+A fold 3 {'m9': 43.05168100865629, 'n_calib_spots': 2780, 'allowed_misses': 2, 'n_inner_spots': 50000}
+A fold 4 {'m9': 41.09629796919666, 'n_calib_spots': 2793, 'allowed_misses': 2, 'n_inner_spots': 50000}
+done 215.74558472633362

@@ -1,0 +1,17 @@
+base30det D1 1.0 ['DH-A', 'DH-B', 'DH-C', 'MH-A']
+fit base30det_pair_DH-A_DH-B families=2 rows=369453 feats=30 w_ah=1.0 5.0s
+fit base30det_pair_DH-A_DH-C families=2 rows=593496 feats=30 w_ah=1.0 7.4s
+fit base30det_pair_DH-A_MH-A families=2 rows=718869 feats=30 w_ah=1.0 8.5s
+fit base30det_pair_DH-B_DH-C families=2 rows=433938 feats=30 w_ah=1.0 5.7s
+fit base30det_pair_DH-B_MH-A families=2 rows=559311 feats=30 w_ah=1.0 6.9s
+fit base30det_pair_DH-C_MH-A families=2 rows=783354 feats=30 w_ah=1.0 10.4s
+pairs done 52s
+fit base30det_outer_DH-A families=3 rows=840909 feats=30 w_ah=1.0 10.0s
+DH-A {'1.0': {'m9': 74.38661536344955, 'n_calib_spots': 2085, 'allowed_misses': 2}, '0.15': {'m9': 75.94381011584184, 'n_calib_spots': 325, 'allowed_misses': 0}} {'f_room_area_m2': 9282, 'f_room_ext_wall_len_m': 9920, 'f_room_open_win_area_m2': 1, 'f_house_open_win_area_m2': 18, 'f_house_volume_m3': 505, 'f_plume_openwin_flux': 19} 64s
+fit base30det_outer_DH-B families=3 rows=681351 feats=30 w_ah=1.0 13.0s
+DH-B {'1.0': {'m9': 75.70051329895075, 'n_calib_spots': 1792, 'allowed_misses': 1}, '0.15': {'m9': 136.5290695123414, 'n_calib_spots': 231, 'allowed_misses': 0}} {'f_room_area_m2': 258, 'f_room_volume_m3': 130, 'f_house_n_rooms': 143350, 'f_house_ext_wall_len_m': 789, 'f_plume_room_mean_ppm': 2, 'f_plume_room_win_ppm': 4} 79s
+fit base30det_outer_DH-C families=3 rows=905394 feats=30 w_ah=1.0 10.4s
+DH-C {'1.0': {'m9': 70.55576363713404, 'n_calib_spots': 2410, 'allowed_misses': 2}, '0.15': {'m9': 120.63480472537854, 'n_calib_spots': 350, 'allowed_misses': 0}} {'f_room_floor_z_m': 90571, 'f_gen_dist_open_win_m': 34, 'f_house_ext_wall_len_m': 1362, 'f_plume_room_max_ppm': 17, 'f_plume_room_windward_ppm': 1, 'f_plume_house_max_ppm': 116, 'f_plume_house_windward_ppm': 7} 91s
+fit base30det_outer_MH-A families=3 rows=1030767 feats=30 w_ah=1.0 11.8s
+MH-A {'1.0': {'m9': 74.6932500462836, 'n_calib_spots': 2614, 'allowed_misses': 2}, '0.15': {'m9': 110.81067597521489, 'n_calib_spots': 402, 'allowed_misses': 0}} {'f_house_volume_m3': 10771, 'f_plume_house_mean_ppm': 26} 105s
+done 105.34813785552979

@@ -1,0 +1,16 @@
+{
+ "pair": [
+  "AH-A",
+  "DH-B"
+ ],
+ "train_families": [
+  "AH-C",
+  "DH-A",
+  "DH-C",
+  "MH-A"
+ ],
+ "n_rows_checked": 854360,
+ "max_abs_diff_log10": 0.0,
+ "passed": true,
+ "xgboost": "3.4.1"
+}

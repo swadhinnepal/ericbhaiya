@@ -1,0 +1,177 @@
+{
+ "folds": {
+  "DH-A_(1)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 56.51828516263846,
+     "n_calib_spots": 2551,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 91.32100413270813,
+     "n_calib_spots": 384,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.922624513402333,
+    "all|1.0": 18.922624513402333,
+    "m0|0.15": 10.693842872461476,
+    "all|0.15": 10.693842872461476
+   },
+   "n_rooms_blocking": {
+    "f_plume_openwin_flux": 19
+   },
+   "n_rooms_out_of_range": 19,
+   "n_test_rooms": 138960,
+   "n_train_rows": 1013847
+  },
+  "DH-A_(2)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 61.38974526999801,
+     "n_calib_spots": 2501,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 117.70875956200626,
+     "n_calib_spots": 377,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.922624513402333,
+    "all|1.0": 18.922624513402333,
+    "m0|0.15": 10.693842872461476,
+    "all|0.15": 10.693842872461476
+   },
+   "n_rooms_blocking": {
+    "f_room_area_m2": 6512,
+    "f_room_ext_wall_len_m": 6510,
+    "f_room_open_win_area_m2": 1,
+    "f_house_open_win_area_m2": 18,
+    "f_house_volume_m3": 505
+   },
+   "n_rooms_out_of_range": 7720,
+   "n_test_rooms": 172938,
+   "n_train_rows": 979869
+  },
+  "DH-B_(1)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 61.2466953283672,
+     "n_calib_spots": 2444,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 125.22427736625058,
+     "n_calib_spots": 343,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.922624513402333,
+    "all|1.0": 18.922624513402333,
+    "m0|0.15": 10.693842872461476,
+    "all|0.15": 10.693842872461476
+   },
+   "n_rooms_blocking": {
+    "f_room_area_m2": 258,
+    "f_room_volume_m3": 129,
+    "f_house_ext_wall_len_m": 789,
+    "f_plume_room_mean_ppm": 2
+   },
+   "n_rooms_out_of_range": 1068,
+   "n_test_rooms": 201587,
+   "n_train_rows": 951220
+  },
+  "DH-B_(2)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 69.25886402221616,
+     "n_calib_spots": 2315,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 139.46540305930188,
+     "n_calib_spots": 324,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.672903022203503,
+    "all|1.0": 18.672903022203503,
+    "m0|0.15": 10.693842872461476,
+    "all|0.15": 10.693842872461476
+   },
+   "n_rooms_blocking": {
+    "f_room_volume_m3": 1,
+    "f_house_n_rooms": 143350,
+    "f_plume_room_win_ppm": 4
+   },
+   "n_rooms_out_of_range": 143354,
+   "n_test_rooms": 269869,
+   "n_train_rows": 882938
+  },
+  "DH-C_(1)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 47.54518605181054,
+     "n_calib_spots": 2410,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 66.0224469847078,
+     "n_calib_spots": 350,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.922624513402333,
+    "all|1.0": 18.922624513402333,
+    "m0|0.15": 10.575706308201942,
+    "all|0.15": 10.575706308201942
+   },
+   "n_rooms_blocking": {
+    "f_room_floor_z_m": 90571,
+    "f_gen_dist_open_win_m": 34,
+    "f_house_ext_wall_len_m": 1362,
+    "f_plume_room_max_ppm": 17,
+    "f_plume_room_windward_ppm": 1,
+    "f_plume_house_max_ppm": 116,
+    "f_plume_house_windward_ppm": 7
+   },
+   "n_rooms_out_of_range": 91546,
+   "n_test_rooms": 247413,
+   "n_train_rows": 905394
+  },
+  "MH-A_(1)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 92.91990377345206,
+     "n_calib_spots": 2614,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 110.81067597521489,
+     "n_calib_spots": 402,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.922624513402333,
+    "all|1.0": 18.922624513402333,
+    "m0|0.15": 10.693842872461476,
+    "all|0.15": 10.693842872461476
+   },
+   "n_rooms_blocking": {
+    "f_house_volume_m3": 10771,
+    "f_plume_house_mean_ppm": 26
+   },
+   "n_rooms_out_of_range": 10771,
+   "n_test_rooms": 122040,
+   "n_train_rows": 1030767
+  }
+ },
+ "runtime_s": 615.9520909786224
+}

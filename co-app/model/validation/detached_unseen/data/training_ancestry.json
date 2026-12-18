@@ -1,0 +1,134 @@
+{
+ "DH-A_(1)_23.prj": [
+  {
+   "file": "DH-82",
+   "plan": "DH-B(1)",
+   "share_rooms_matched": 0.88
+  },
+  {
+   "file": "DH-79",
+   "plan": "DH-B(1)",
+   "share_rooms_matched": 0.88
+  },
+  {
+   "file": "DH-64",
+   "plan": "DH-B(1)",
+   "share_rooms_matched": 0.88
+  },
+  {
+   "file": "DH-53",
+   "plan": "DH-B(1)",
+   "share_rooms_matched": 0.88
+  }
+ ],
+ "DH-A_(2)_23.prj": [
+  {
+   "file": "DH-82",
+   "plan": "DH-B(1)",
+   "share_rooms_matched": 0.3
+  },
+  {
+   "file": "DH-79",
+   "plan": "DH-B(1)",
+   "share_rooms_matched": 0.3
+  },
+  {
+   "file": "DH-66",
+   "plan": "DH-B(2)",
+   "share_rooms_matched": 0.3
+  },
+  {
+   "file": "DH-64",
+   "plan": "DH-B(1)",
+   "share_rooms_matched": 0.3
+  }
+ ],
+ "DH-B_(1)_23.prj": [
+  {
+   "file": "DH-22",
+   "plan": "DH-F(1)",
+   "share_rooms_matched": 0.35
+  },
+  {
+   "file": "DH-62",
+   "plan": "DH-F(4)",
+   "share_rooms_matched": 0.31
+  },
+  {
+   "file": "DH-59",
+   "plan": "DH-F(4)",
+   "share_rooms_matched": 0.31
+  },
+  {
+   "file": "DH-12",
+   "plan": "DH-F(4)",
+   "share_rooms_matched": 0.31
+  }
+ ],
+ "DH-B_(2)_23.prj": [
+  {
+   "file": "DH-69",
+   "plan": "DH-F(3)",
+   "share_rooms_matched": 0.4
+  },
+  {
+   "file": "DH-52",
+   "plan": "DH-F(3)",
+   "share_rooms_matched": 0.4
+  },
+  {
+   "file": "DH-51",
+   "plan": "DH-F(3)",
+   "share_rooms_matched": 0.4
+  },
+  {
+   "file": "DH-74",
+   "plan": "DH-C(2)",
+   "share_rooms_matched": 0.33
+  }
+ ],
+ "DH-C_(1)_23.prj": [
+  {
+   "file": "DH-66",
+   "plan": "DH-B(2)",
+   "share_rooms_matched": 0.38
+  },
+  {
+   "file": "DH-77",
+   "plan": "DH-G(2)",
+   "share_rooms_matched": 0.31
+  },
+  {
+   "file": "DH-41",
+   "plan": "DH-E(1)",
+   "share_rooms_matched": 0.31
+  },
+  {
+   "file": "DH-75",
+   "plan": "DH-G(1)",
+   "share_rooms_matched": 0.29
+  }
+ ],
+ "MH-A_(1)_23.prj": [
+  {
+   "file": "DH-8",
+   "plan": "DH-A(2)",
+   "share_rooms_matched": 0.62
+  },
+  {
+   "file": "DH-5",
+   "plan": "DH-A(2)",
+   "share_rooms_matched": 0.62
+  },
+  {
+   "file": "DH-48",
+   "plan": "DH-A(2)",
+   "share_rooms_matched": 0.62
+  },
+  {
+   "file": "DH-31",
+   "plan": "DH-A(2)",
+   "share_rooms_matched": 0.62
+  }
+ ]
+}

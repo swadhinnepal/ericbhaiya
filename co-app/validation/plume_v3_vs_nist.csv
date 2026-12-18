@@ -1,0 +1,72 @@
+study,house,case,nist_mgm3,nist_note,fit_weight_central,used_in_cautious_fit,round1_mgm3,round1_ratio,central_mgm3,central_ratio,cautious_mgm3,cautious_ratio
+TN1637,MH-A_(1),"S1  0.9m upwind, exhaust toward",142,text,1.0,True,137.43,0.968,151.2,1.065,86.0,0.606
+TN1637,MH-A_(1),"S2  0.9m upwind, exhaust away",134,text,1.0,True,170.28,1.271,142.56,1.064,118.99,0.888
+TN1637,MH-A_(1),S5  4.6m upwind,21,text (also given as 27),1.0,True,25.65,1.221,21.52,1.025,34.27,1.632
+TN1637,MH-A_(1),"Fig7 0.9m upwind, 0.05 m2 window",129,Fig 7,0.5,True,138.1,1.071,152.68,1.184,89.26,0.692
+TN1637,MH-A_(1),"Fig7 4.6m upwind, 0.05 m2 window",19,Fig 7,0.5,True,25.33,1.333,21.63,1.138,35.41,1.864
+TN1637,MH-A_(1),Fig7 7.6m upwind,3,Fig 7,0.5,True,5.24,1.746,5.41,1.804,27.5,9.165
+TN1637,MH-A_(1),Fig7 0.9m downwind,0,"text: small, window all outflow",0.3,True,2.85,,0.0,,0.01,
+TN1637,MH-A_(1),Fig7 4.6m downwind,0,"text: small, window all outflow",0.3,True,0.45,,0.0,,0.0,
+TN1637,MH-A_(1),"Fig8 0.9m, 1 m/s",695,Fig 8,0.5,True,578.17,0.832,693.46,0.998,754.34,1.085
+TN1637,MH-A_(1),"Fig8 0.9m, 1 m/s, dT=-20C",715,text,1.0,True,555.77,0.777,593.28,0.83,637.48,0.892
+TN1637,MH-A_(1),"Fig8 0.9m, 1 m/s, dT=+10C",15,Fig 8,0.0,False,540.36,36.024,671.24,44.749,726.79,48.453
+TN1637,MH-A_(1),"Fig8 0.9m, 10 m/s",75,Fig 8,0.5,True,70.27,0.937,76.58,1.021,40.85,0.545
+TN1637,MH-A_(1),"Fig8 4.6m, 1 m/s",85,Fig 8,0.5,True,72.51,0.853,69.26,0.815,466.7,5.491
+TN1637,MH-A_(1),"Fig8 4.6m, 1 m/s, dT=-20C",89,text,1.0,True,72.57,0.815,97.52,1.096,375.32,4.217
+TN1637,MH-A_(1),"Fig8 4.6m, 10 m/s",20,Fig 8,0.5,True,14.37,0.718,11.86,0.593,14.0,0.7
+TN1637,MH-A_(1),"Fig8 7.6m, 1 m/s",12,Fig 8 (set-up ambiguous),0.25,True,14.93,1.244,14.98,1.249,128.7,10.725
+TN1637,MH-A_(1),"Fig8 7.6m, 10 m/s",3,Fig 8 (set-up ambiguous),0.25,True,2.97,0.99,3.09,1.03,10.52,3.507
+TN1637,MH-A_(1),"Fig8 0.9m, 1 m/s, wind 30deg off",3,Fig 8,0.0,False,427.0,142.333,446.39,148.796,461.62,153.874
+TN1637,MH-A_(1),"Fig8 0.9m, 10 m/s, wind 30deg off",3,Fig 8,0.0,False,49.75,16.582,48.24,16.079,26.49,8.83
+TN1637,MH-A_(1),"Fig8 4.6m, 1 m/s, wind 30deg off",3,Fig 8,0.0,False,66.95,22.317,47.81,15.936,303.63,101.209
+TN1666,DH-B_(2),"S1 exhaust T, 1.8 m, 1 m/s",1400,Fig 8 (off chart: lower bound),0,True,1292.14,0.923,1591.12,1.137,2431.25,1.737
+TN1666,DH-B_(2),"S2 exhaust T, 4.6 m, 1 m/s",468,Fig 8,0,True,188.1,0.402,321.0,0.686,324.01,0.692
+TN1666,DH-B_(2),"S3 exhaust T, 9.1 m, 1 m/s",13,Fig 8,0,True,15.61,1.201,27.95,2.15,26.16,2.012
+TN1666,DH-B_(2),"S4 exhaust T, 10.7 m, 1 m/s",3,Fig 8,0,True,9.84,3.279,16.76,5.587,17.11,5.704
+TN1666,DH-B_(2),"S5 exhaust T, 1.8 m, 5 m/s",1400,Fig 8 (off chart: lower bound),0,True,405.81,0.29,567.44,0.405,649.55,0.464
+TN1666,DH-B_(2),"S6 exhaust T, 4.6 m, 5 m/s",1310,Fig 8,0,True,70.61,0.054,137.54,0.105,279.17,0.213
+TN1666,DH-B_(2),"S7 exhaust T, 9.1 m, 5 m/s",141,Fig 8,0,True,5.5,0.039,12.79,0.091,95.25,0.676
+TN1666,DH-B_(2),"S8 exhaust T, 10.7 m, 5 m/s",117,Fig 8,0,True,3.36,0.029,7.72,0.066,66.96,0.572
+TN1666,DH-B_(2),"S9 exhaust T, 1.8 m, 10 m/s",305,Fig 8,0,True,216.06,0.708,310.4,1.018,316.89,1.039
+TN1666,DH-B_(2),"S10 exhaust T, 4.6 m, 10 m/s",32,Fig 8,0,True,39.85,1.245,79.33,2.479,143.89,4.497
+TN1666,DH-B_(2),"S11 exhaust T, 9.1 m, 10 m/s",46,Fig 8,0,True,3.13,0.068,7.57,0.164,57.69,1.254
+TN1666,DH-B_(2),"S12 exhaust T, 10.7 m, 10 m/s",62,Fig 8,0,True,1.91,0.031,4.58,0.074,43.3,0.698
+TN1666,DH-B_(2),"S25 exhaust A, 1.8 m, 1 m/s",110,Fig 8,0,True,503.06,4.573,1215.13,11.047,103.5,0.941
+TN1666,DH-B_(2),"S26 exhaust A, 4.6 m, 1 m/s",3,Fig 8,0,True,110.23,36.743,283.53,94.509,31.31,10.437
+TN1666,DH-B_(2),"S27 exhaust A, 9.1 m, 1 m/s",17,text,0,True,11.86,0.698,26.02,1.531,11.63,0.684
+TN1666,DH-B_(2),"S28 exhaust A, 10.7 m, 1 m/s",2,Fig 8,0,True,7.8,3.902,15.73,7.866,9.07,4.536
+TN1666,DH-B_(2),"S29 exhaust A, 1.8 m, 5 m/s",224,Fig 8,0,True,186.73,0.834,464.0,2.071,340.74,1.521
+TN1666,DH-B_(2),"S30 exhaust A, 4.6 m, 5 m/s",97,Fig 8,0,True,40.62,0.419,123.52,1.273,122.93,1.267
+TN1666,DH-B_(2),"S31 exhaust A, 9.1 m, 5 m/s",107,text,0,True,4.03,0.038,11.94,0.112,42.05,0.393
+TN1666,DH-B_(2),"S32 exhaust A, 10.7 m, 5 m/s",84,text,0,True,2.58,0.031,7.25,0.086,31.34,0.373
+TN1666,DH-B_(2),"S33 exhaust A, 1.8 m, 10 m/s",21,Fig 8,0,True,104.4,4.971,258.45,12.307,199.63,9.506
+TN1666,DH-B_(2),"S34 exhaust A, 4.6 m, 10 m/s",33,Fig 8,0,True,23.11,0.7,71.64,2.171,80.84,2.45
+TN1666,DH-B_(2),"S35 exhaust A, 9.1 m, 10 m/s",31,text,0,True,2.28,0.074,7.07,0.228,32.06,1.034
+TN1666,DH-B_(2),"S36 exhaust A, 10.7 m, 10 m/s",44,Fig 8,0,True,1.46,0.033,4.31,0.098,24.95,0.567
+TN1666,DH-C_(1),"S1 exhaust T, 1.8 m, 1 m/s",1400,Fig 8 (off chart: lower bound),0,False,1214.26,0.867,1489.31,1.064,2020.15,1.443
+TN1666,DH-C_(1),"S2 exhaust T, 4.6 m, 1 m/s",468,Fig 8,0,False,96.75,0.207,154.39,0.33,254.85,0.545
+TN1666,DH-C_(1),"S3 exhaust T, 9.1 m, 1 m/s",13,Fig 8,0,False,10.63,0.818,16.14,1.242,20.43,1.571
+TN1666,DH-C_(1),"S4 exhaust T, 10.7 m, 1 m/s",3,Fig 8,0,False,7.65,2.551,11.39,3.795,13.42,4.472
+TN1666,DH-C_(1),"S5 exhaust T, 1.8 m, 5 m/s",1400,Fig 8 (off chart: lower bound),0,False,384.91,0.275,536.05,0.383,544.63,0.389
+TN1666,DH-C_(1),"S6 exhaust T, 4.6 m, 5 m/s",1310,Fig 8,0,False,36.65,0.028,66.76,0.051,222.04,0.169
+TN1666,DH-C_(1),"S7 exhaust T, 9.1 m, 5 m/s",141,Fig 8,0,False,3.78,0.027,7.46,0.053,75.3,0.534
+TN1666,DH-C_(1),"S8 exhaust T, 10.7 m, 5 m/s",117,Fig 8,0,False,2.64,0.023,5.29,0.045,53.09,0.454
+TN1666,DH-C_(1),"S9 exhaust T, 1.8 m, 10 m/s",305,Fig 8,0,False,206.27,0.676,297.91,0.977,268.71,0.881
+TN1666,DH-C_(1),"S10 exhaust T, 4.6 m, 10 m/s",32,Fig 8,0,False,20.71,0.647,39.02,1.219,115.47,3.609
+TN1666,DH-C_(1),"S11 exhaust T, 9.1 m, 10 m/s",46,Fig 8,0,False,2.15,0.047,4.44,0.097,45.77,0.995
+TN1666,DH-C_(1),"S12 exhaust T, 10.7 m, 10 m/s",62,Fig 8,0,False,1.5,0.024,3.16,0.051,34.41,0.555
+TN1666,DH-C_(1),"S25 exhaust A, 1.8 m, 1 m/s",110,Fig 8,0,False,472.7,4.297,1137.34,10.339,85.71,0.779
+TN1666,DH-C_(1),"S26 exhaust A, 4.6 m, 1 m/s",3,Fig 8,0,False,56.69,18.897,136.37,45.455,24.62,8.208
+TN1666,DH-C_(1),"S27 exhaust A, 9.1 m, 1 m/s",17,text,0,False,8.08,0.475,15.03,0.884,9.1,0.535
+TN1666,DH-C_(1),"S28 exhaust A, 10.7 m, 1 m/s",2,Fig 8,0,False,6.07,3.036,10.69,5.343,7.12,3.558
+TN1666,DH-C_(1),"S29 exhaust A, 1.8 m, 5 m/s",224,Fig 8,0,False,177.08,0.791,438.3,1.957,285.79,1.276
+TN1666,DH-C_(1),"S30 exhaust A, 4.6 m, 5 m/s",97,Fig 8,0,False,21.08,0.217,59.95,0.618,97.75,1.008
+TN1666,DH-C_(1),"S31 exhaust A, 9.1 m, 5 m/s",107,text,0,False,2.77,0.026,6.96,0.065,33.22,0.31
+TN1666,DH-C_(1),"S32 exhaust A, 10.7 m, 5 m/s",84,text,0,False,2.02,0.024,4.97,0.059,24.83,0.296
+TN1666,DH-C_(1),"S33 exhaust A, 1.8 m, 10 m/s",21,Fig 8,0,False,99.23,4.725,248.02,11.811,168.14,8.007
+TN1666,DH-C_(1),"S34 exhaust A, 4.6 m, 10 m/s",33,Fig 8,0,False,12.0,0.364,35.21,1.067,64.42,1.952
+TN1666,DH-C_(1),"S35 exhaust A, 9.1 m, 10 m/s",31,text,0,False,1.57,0.051,4.15,0.134,25.36,0.818
+TN1666,DH-C_(1),"S36 exhaust A, 10.7 m, 10 m/s",44,Fig 8,0,False,1.14,0.026,2.97,0.068,19.79,0.45
+TN1637 Fig6 (outdoor),MH-A_(1),"outdoor CO at back wall, generator 0.9 m downwind, 5 m/s",160.0,Fig 6 shading (+-40 %),lw_cav only,False,,,65.8,0.411,65.06,0.407
+TN1637 Fig6 (outdoor),MH-A_(1),"outdoor CO at back wall, generator 4.6 m downwind, 5 m/s",100.0,Fig 6 shading (+-40 %),lw_cav only,False,,,60.84,0.608,61.43,0.614
+TN1637 Fig6 (outdoor),MH-A_(1),"outdoor CO at back wall, generator 7.6 m downwind, 5 m/s",5.0,Fig 6 shading (+-40 %),lw_cav only,False,,,21.17,4.235,21.39,4.278

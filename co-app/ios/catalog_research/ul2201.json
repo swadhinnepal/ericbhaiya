@@ -1,0 +1,25 @@
+{
+  "checked": "2026-12-17",
+  "models": [
+    {
+      "brand": "Ryobi",
+      "model": "RY907022FI",
+      "aliases": ["7000 Watt Electronic Fuel Injection Generator"],
+      "ul2201Source": "https://www.ul.com/news/ul-certifies-first-low-carbon-monoxide-portable-generator-ansiul-2201",
+      "sourceName": "UL news release, 'UL Certifies First Low Carbon Monoxide Portable Generator to ANSI/UL 2201' (March 2018)",
+      "sourceQuote": "(model RY907022FI) have achieved UL certification to ANSI/UL 2201",
+      "confidence": "listed",
+      "notes": "Evidence is the certifier's (UL's) own 2018 announcement naming the model, not a live UL Product iQ record (Product iQ needs a login and was not checked), so current listing status in 2026 is unverified. Maker page agrees: https://support.ryobitools.com/products/details/7000-watt-electronic-fuel-injection-generator-with-co-sensing-technology says 'UL Certified to ANSI/UL2201 (Low Emissions with CO Shutoff Technology)'. Made by Techtronic Industries (TTI). That support page also shows 'RY907000FI' in manuals/related products; not confirmed to be the same certified unit, so not listed as an alias. 7000 W EFI open-frame unit."
+    },
+    {
+      "brand": "Ryobi",
+      "model": "RYi4022X",
+      "aliases": ["4000-Watt Inverter Generator with CO DETECT"],
+      "ul2201Source": "https://www.ryobitools.com/products/46396024183",
+      "sourceName": "Ryobi product page, 4000-Watt Inverter Generator with CO DETECT",
+      "sourceQuote": "UL certified to ANSI/UL2201 as a low CO portable generator",
+      "confidence": "maker-claim",
+      "notes": "Only the maker says so; no UL or CPSC document naming this model was found. Page also says 'Certified to ANSI/UL2201 & CO Detect Shutdown Sensor'. Consumer Reports wrote that UL 2201 had been adopted by TTI (Ryobi's maker) and Echo, which is consistent but names no model. Home Depot lists it as RYi4022X."
+    }
+  ]
+}

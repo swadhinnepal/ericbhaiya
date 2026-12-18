@@ -1,0 +1,39 @@
+{
+ "params": {
+  "jet_len": 2.3483552217169716,
+  "u_min": 0.3,
+  "u_frac": 0.6,
+  "sig0": 0.5,
+  "sigth_a": 0.03,
+  "sigth_b": 0.4,
+  "sigz_a": 0.030017392112084238,
+  "h_eff": 0.6,
+  "k_pool": 0.01,
+  "k_pool_u": 2.999999999999464,
+  "wall_gain": 10.450554297857046,
+  "ww_frac": 0.9405908009258352,
+  "ang_pow": 2.0,
+  "shield": 0.15,
+  "cavity": 0.25,
+  "lw_cav": 45.0,
+  "lw_pow": 8.0,
+  "ww_pow": 1.5112627777922887,
+  "adv": 1.0,
+  "ww_gate": 1.0,
+  "buoy_f13": 0.2831645447065656,
+  "jet_cap_away": 0
+ },
+ "fit_keys": [
+  "wall_gain",
+  "ww_frac",
+  "k_pool_u",
+  "sigz_a",
+  "sigth_a",
+  "buoy_f13",
+  "jet_len",
+  "ww_pow"
+ ],
+ "evaluations": 751,
+ "rms_log_tn1637": 1.1594566878309651,
+ "rms_log_tn1666": 0.9024925377469467
+}

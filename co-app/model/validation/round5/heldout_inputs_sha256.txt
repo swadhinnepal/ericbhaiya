@@ -1,0 +1,6 @@
+418eefb70caa06cc94577d02fee064d9041046b6d45a835da05029e3f9a6a654  /tmp/r5/ship/genspot_xgb.json
+e11e7259eb13fd0272739b9566e9652b6a804cb223d87aceb6c53ee37ef987e6  /tmp/r5/ship/feature_order.json
+f8a785e568c961e6e3930dff2e3ca32f4cb09a184abf2f369a4fbe05cd0dc654  /tmp/r5/ship/GenSpotCO.mlmodel
+5e558a61976527b6cc90205674959ca844b97e4ede1d00b035b41d917e518456  /tmp/r5/data/rooms_ah_v5_heldout_AHB.parquet
+37279831a98670edb5c54a5f34e8aa28621e8ce9537b46fbdd3be7ef6807e866  /tmp/r5/data/rooms_ah_v4rules_heldout_AHB.parquet
+frozen at Fri Dec 18 04:20:49 UTC 2026

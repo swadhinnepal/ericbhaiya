@@ -1,0 +1,4 @@
+tuned on 5 houses for 0 misses at 70: distance only          OK>=70 1  OK>=9 301  low passed 9829 (35.7%)
+tuned on 5 houses for 0 misses at 70: distance + downwind    OK>=70 2  OK>=9 169  low passed 4218 (15.3%)
+tuned on 5 houses for 0 misses at 9: distance only          OK>=70 0  OK>=9 1  low passed 924 (3.4%)
+tuned on 5 houses for 0 misses at 9: distance + downwind    OK>=70 0  OK>=9 4  low passed 2357 (8.6%)

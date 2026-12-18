@@ -1,0 +1,234 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@page { size: Letter; margin: 0.75in 0.8in 0.8in 0.8in;
+  @bottom-center { content: counter(page); } }
+* { box-sizing: border-box; }
+body { font-family: Inter, "DejaVu Sans", sans-serif; font-size: 12pt; line-height: 1.38; color: #111; margin: 0; }
+h1 { font-size: 22pt; margin: 0 0 6pt; font-weight: 600; }
+h2 { font-size: 16pt; margin: 14pt 0 5pt; font-weight: 600; border-bottom: 1.5px solid #111; padding-bottom: 2pt; }
+h3 { font-size: 13pt; margin: 10pt 0 3pt; font-weight: 600; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+li { margin: 0 0 2pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 12pt; line-height: 1.25; }
+th, td { border: 1px solid #999; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: #eee; font-weight: 600; }
+td.n, th.n { text-align: right; }
+.ph { background: #fff4c2; border: 1px dashed #b38f00; padding: 1pt 3pt; }
+.phbox { background: #fff8d6; border: 2px dashed #b38f00; padding: 8pt; margin: 6pt 0; color: #5a4700; }
+.figbox { border: 2px dashed #888; background: #f4f4f4; color: #444; display:flex; align-items:center; justify-content:center; text-align:center; padding: 8pt; }
+.cap { font-size: 12pt; color: #333; margin: 3pt 0 8pt; }
+.page { page-break-before: always; }
+.title { height: 9.3in; display: flex; flex-direction: column; justify-content: center; }
+.logo { background: #000; padding: 18pt; width: 2.6in; margin-bottom: 22pt; }
+.logo img { width: 100%; display: block; }
+.mocknote { border: 2px solid #c33; color: #a11; padding: 6pt 8pt; margin-bottom: 14pt; }
+.row { display: flex; gap: 12pt; align-items: flex-start; }
+.green { color: #0a7a3a; font-weight: 600; } .red { color: #b3261e; font-weight: 600; }
+.refs li { margin-bottom: 1pt; }
+.refs { font-size: 12pt; line-height: 1.25; }
+.pb{flex:1;border:1.5px solid #111;border-radius:6pt;background:#f1f1f1;padding:5pt 3pt}
+.ar{font-size:16pt}
+tr{break-inside:avoid} h2,h3{break-after:avoid} li{break-inside:avoid}
+ol.refs{padding-left:28pt}
+</style></head><body><!-- PAGE 1: SUMMARY -->
+<div>
+<h2>Summary</h2>
+<p>Portable generators kill nearly 100 Americans a year with carbon monoxide (CO), mostly during storm outages [1]. The only placement advice is one number: keep it at least 20 feet from the house [2]. A CO alarm helps, but it only reacts after CO is already inside. I built Heme, an iPhone app that predicts, before the generator is started, whether a chosen spot will send more or less CO into each room of that family's own house.</p>
+<p><b>Who it helps.</b> Families in my community who run a generator when the power goes out. <span class="ph">[eric: where you live, the last big outage, how many neighbors use generators]</span> The same problem hits storm-prone towns nationwide: 28 deaths in CPSC's 2012–2022 count involved a generator outdoors but near an opening [3].</p>
+<p><b>How scientific inquiry (SI) helps.</b> NIST's CONTAM program can predict how CO moves through a house, but experts run it and it needs details a family cannot measure [4]. I ran CONTAM 50,000 times on six NIST house models [5] and trained an XGBoost model to copy the results from 30 numbers a phone can measure. Apple's RoomPlan turns a LiDAR scan into rooms, doors and windows; ARKit places the generator; live weather supplies wind. The model runs on the phone in milliseconds.</p>
+<p><b>How it is used.</b> Scan the house, place the generator in AR, and Heme answers <span class="red">High risk</span>, <b style="color:#9a6b00">Warning</b> or <span class="green">Lower risk</span>. It never says “safe”.</p>
+<p><b>Result.</b> On houses the model never saw, Heme put 0 of 9,305 spots that reached 70 ppm in green and 97% in red. The 20 ft rule called 362 of them OK. Held to the same strict 9 ppm line, simple distance and wind rules found about 2–5 times fewer truly low spots than Heme. This is a development test on the 6 NIST houses (some settings were tuned on them); testing a never-used NIST house is next.</p>
+<p><b>What is creative about it.</b> Guidance gives one distance for every house, and NIST's CONTAM studies are for experts. Heme puts a CONTAM-trained model on a phone so one family can check their own house and yard before the engine starts.</p>
+<p><b>What I learned about responsible SI.</b> A good score can lie if the test leaks; my truth is a simulation, not a measurement; and a safety tool should warn rather than guess. <span class="ph">[eric: one sentence in your words]</span></p>
+</div>
+
+<!-- PAGE 2: OBJECTIVE -->
+<div class="page">
+<h2>The Objective</h2>
+<p>My goal is to help a family pick a generator spot that sends less CO into their home, before the engine starts, without claiming any spot is safe.</p>
+<div class="phbox"><b>My community (eric writes this):</b> your town or neighborhood, the outages you remember, how long the power was out, who used generators. If you can, ask 10–20 neighbors: Do you own a generator? Where do you put it? Do you have a working CO alarm? Report the counts. Real local numbers count most here.</div>
+<div class="phbox"><b>Motivation (eric writes this):</b> 2–3 sentences on why you care, for example an outage you lived through or someone you know.</div>
+<h3>The scale of the problem</h3>
+<ul>
+<li>Generators caused 789 CO deaths in 616 incidents from 2012 to 2022, and 42% of all non-fire consumer-product CO deaths from 2011 to 2021 [3, 9].</li>
+<li>About 21.5 million portable generators were in use in 2021 [10].</li>
+<li>Storms or outages caused 139 of the 789 deaths [3]. Average outage time per customer reached a 10-year high in 2024 [8].</li>
+<li>78% of victims were male; Black Americans were 23% of deaths but about 12% of the population [3].</li>
+</ul>
+<h3>Why today's tools leave a gap</h3>
+<ul>
+<li>Careful people still die: 102 deaths involved some attempt at ventilation, and 28 involved a generator outdoors near openings [3].</li>
+<li>Only about half of U.S. homes have a working CO alarm [6]. A UL 2034 alarm may wait 60–240 minutes at 70 ppm before sounding [7].</li>
+<li>NIST found 15 feet from open windows was not enough for the houses studied, and that no single distance fits every case [11, 12].</li>
+</ul>
+<div class="figbox" style="height:2.0in">FIGURE 1 (to make): CPSC generator CO deaths by year, 2012–2022, bar chart from reference [3]</div>
+<p class="cap">Figure 1. Generator CO deaths per year (CPSC). Caption at 12 pt.</p>
+</div>
+
+<!-- PAGES 3-5: SOLUTION -->
+<div class="flow">
+<h2>The Solution</h2>
+<p>Heme is a surrogate model: an AI trained on tens of thousands of physics simulations, so a phone can give in milliseconds an answer that normally needs an expert running CONTAM.</p>
+<h3>What else has been tried</h3>
+<table>
+<tr><th style="width:24%">Approach</th><th>What it does</th><th>What it can't do</th></tr>
+<tr><td>CPSC 20 ft rule [2]</td><td>One distance for every house</td><td>Account for wind, house shape or open windows</td></tr>
+<tr><td>CO alarms [7]</td><td>Sound once CO is inside</td><td>Help before the generator starts</td></tr>
+<tr><td>CO-shutoff generators [22]</td><td>Stop the engine at high CO near the unit</td><td>Help millions of older units</td></tr>
+<tr><td>Generator apps [23]</td><td>Track fuel, load, runtime</td><td>Predict CO for a spot</td></tr>
+<tr><td>NIST CONTAM studies [11–13]</td><td>Per-house CO predictions</td><td>Run on a phone or be used by a family [4]</td></tr>
+</table>
+<p>Others have trained machine learning on building simulations: XGBoost on CONTAM for PM2.5 [14], and neural networks for room CO across London housing [16, 17]. NIST ran ~140,000 CONTAM runs for CPSC's rule [13]. We found no tool that brings this to a family's own house on a phone.</p>
+<h3>How Heme works</h3>
+<div style="display:flex;align-items:center;gap:4pt;margin:4pt 0 2pt;font-size:12pt;text-align:center;line-height:1.25">
+<div class="pb"><b>1. Physics data</b><br>6 NIST houses<br>50,000 CONTAM runs</div><div class="ar">&rarr;</div>
+<div class="pb"><b>2. Train AI</b><br>XGBoost, 30 inputs<br>1.15 M room rows</div><div class="ar">&rarr;</div>
+<div class="pb"><b>3. On the phone</b><br>LiDAR scan, AR spot<br>live wind, Core ML</div><div class="ar">&rarr;</div>
+<div class="pb"><b>4. Answer</b><br><span class="red">High risk</span><br><b style="color:#9a6b00">Warning</b> &middot; <span class="green">Lower risk</span></div></div>
+<p class="cap">Figure 2. Heme's pipeline. Steps 1–2 run once on a computer; steps 3–4 run on the iPhone.</p>
+<ol>
+<li><b>Physics data.</b> Six NIST house models from CONTAM Case Study 20 [5]. An outdoor plume formula, tuned to NIST's generator studies [11, 12], estimates CO at every window, door and leak; CONTAM spreads it room by room over 8 hours.</li>
+<li><b>Variety.</b> Runs vary distance, direction, wind (including calm), temperature, leakiness, open windows and house size (0.55–1.25×). Rooms are also merged the way a scan might see them.</li>
+<li><b>The AI.</b> XGBoost [26] predicts each room's 8-hour peak CO from 30 numbers the phone can compute. Boosted trees are a strong choice for tabular data [15].</li>
+<li><b>On the phone.</b> RoomPlan [18] reads the scan, ARKit places the generator, the National Weather Service gives wind [27], Core ML runs the model [19]. Phone vs Python: 0 different tree leaves on 10,000 test rows.</li>
+<li><b>The answer.</b> <span class="red">High risk</span>: worst room predicted at 9 ppm or more (EPA 8-hour limit), or under 0.9 m from the house. <span class="green">Lower risk</span>: only 20 ft or more away, under 9 ppm even after a ×68 safety margin, and inside what the model learned. <b style="color:#9a6b00">Warning</b>: everything else.</li>
+</ol>
+<div class="row" style="margin-top:6pt">
+  <div class="figbox" style="width:1.75in;height:3.0in">iPhone screenshot: AR placement<br><br>(real screen, not a mockup)</div>
+  <div class="figbox" style="width:1.75in;height:3.0in">iPhone screenshot: Results with a red High risk room</div>
+  <div style="width:2.9in"><img src="where-to-put-it-demo-house-3-levels.png" style="width:100%;border:1px solid #999"></div>
+</div>
+<p class="cap">Figure 3. Heme on the phone. Left and middle: placeholders for real screenshots. Right: the “where to put it instead” map for the demo house; it is never green inside 20 ft.</p>
+
+<h3>Does it work?</h3>
+<p>I hid one whole house at a time, trained on the other five, and tested on the hidden house. The truth is CONTAM with the cautious plume, not a real measurement. This is a development test: some settings were picked on these same 6 houses, so a final test on a never-used NIST house is still needed. Normal 1 kg/h generator, 50,000 test spots, judged by the worst room:</p>
+<table>
+<tr><th>CONTAM: worst room</th><th class="n">High risk</th><th class="n">Warning</th><th class="n">Lower risk</th></tr>
+<tr><td>70 ppm or more (9,305 spots)</td><td class="n">97.2%</td><td class="n">2.8%</td><td class="n"><b>0</b></td></tr>
+<tr><td>9 to 70 ppm (13,200 spots)</td><td class="n">52.6%</td><td class="n">47.4%</td><td class="n">1 spot</td></tr>
+<tr><td>below 9 ppm (27,495 spots)</td><td class="n">3.2%</td><td class="n">79.5%</td><td class="n">17.3%</td></tr>
+</table>
+<h3>Heme against simple rules, on the same spots</h3>
+<table>
+<tr><th style="width:44%">Rule (“OK” = family may use the spot)</th><th class="n">70+ ppm called OK</th><th class="n">9+ ppm called OK</th><th class="n">Truly low spots called OK</th></tr>
+<tr><td><b>Heme (green only)</b></td><td class="n"><b>0</b></td><td class="n">1</td><td class="n">4,761 (17%)</td></tr>
+<tr><td>CPSC 20 ft rule</td><td class="n"><b>362</b></td><td class="n">2,973</td><td class="n">16,183 (59%)</td></tr>
+<tr><td>20 ft, only with wind blowing from the house toward the generator</td><td class="n">166</td><td class="n">975</td><td class="n">5,873 (21%)</td></tr>
+<tr><td>Distance set on the other 5 houses so no 9 ppm spot is OK (~62 ft)</td><td class="n">0</td><td class="n">1</td><td class="n">924 (3%)</td></tr>
+<tr><td>That distance plus the wind rule</td><td class="n">0</td><td class="n">4</td><td class="n">2,357 (9%)</td></tr>
+</table>
+<ul>
+<li>Held to the same strict 9 ppm line, Heme found about 2–5× as many truly low spots as simple rules (5× vs distance alone, 2× vs distance plus wind).</li>
+<li><b>Where Heme does not win:</b> a ~35 ft rule, set only to avoid 70 ppm, calls 36% of low spots OK (Heme 17%), but it also passes 301 spots of 9–70 ppm.</li>
+<li>Calm air: 567 spots reached 70 ppm with no wind. The 20 ft rule called 44 OK; Heme called none green.</li>
+<li>The price is caution: 57% of all spots get a yellow Warning. Typical room error is about 1.95×; spot ranking matches CONTAM well (Spearman 0.90).</li>
+</ul>
+<h3>Why SI is the right tool</h3>
+<p>A phone cannot run CONTAM: it needs every leak path in a house. A distance rule is simple but blind to wind and layout. The surrogate keeps most of CONTAM's knowledge while needing only what a scan and a weather feed supply. <span class="ph">[eric: what is most creative about it]</span></p>
+</div>
+
+<!-- SAFETY -->
+<div class="flow">
+<h2>Safety</h2>
+<p>Heme is built to avoid false reassurance: it never says “safe”, never gives green closer than CPSC's 20 feet, and always tells the family to run a CO alarm.</p>
+<ul>
+<li><b>It complements a CO alarm.</b> Heme works before the generator starts; the alarm works after CO is inside. Every result repeats: never run a generator indoors, in a garage or on a porch.</li>
+<li><b>Limits come from published standards:</b> red at 9 ppm (EPA 8-hour standard [20]); 70 ppm is where UL 2034 alarms must sound within 1–4 hours [7]. Each room's 8-hour peak is used, stricter than an average.</li>
+<li><b>When unsure, it warns.</b> Outside the training range, wind over 10 m/s or unknown north gives a yellow Warning or uses the worst wind direction.</li>
+<li><b>Margins sized honestly:</b> only on houses not being tested.</li>
+<li><b>No generator was ever run</b> for this project. All CO numbers are simulated.</li>
+</ul>
+<p><b>Emotional safety.</b> Calm wording with a next step instead of fear <span class="ph">[quote the app's real wording]</span>. Airflow lines are labeled as illustrations.</p>
+<p><b>Data security.</b> No account, no server. The scan stays on the phone <span class="ph">[confirm in code]</span>. Location is used only for local weather. Follows Apple guideline 5.1.1 and FTC advice: collect as little as possible [21, 25].</p>
+<p><b>Known limits.</b> Attached garages are the biggest blind spot: the worst under-predictions were generators within 3.5 m of a house next to an attached garage. The truth data has not been checked against real CO measurements.</p>
+
+</div>
+
+<!-- LEARNING -->
+<div class="flow">
+<h2>Learning Achievements</h2>
+<p>I was a one-person team, and much of the code was written by AI agents I directed, so the most important thing I learned was how to check AI work instead of trusting it.</p>
+<div class="phbox"><b>Roles (eric writes this):</b> exactly which decisions were yours (problem, indoor-temperature rule, “anything on the wall is High risk”, the 9 ppm red line, builds on your iPhone, the Heme name and design). What the AI did is listed in the References. <b>Team Leader:</b> how they helped.</div>
+<h3>How I checked the AI's outputs</h3>
+<ul>
+<li>NIST's published simulation results, for the plume formula.</li>
+<li>CONTAM's mass balance: CO in equals CO out within 0.001%.</li>
+<li>Houses the model never saw, for every accuracy number.</li>
+<li>The same test for every simple rule, including the 20 ft rule.</li>
+<li>A tree-by-tree comparison of the phone model against Python.</li>
+</ul>
+<h3>Challenges and fixes</h3>
+<ol>
+<li><b>Physics bugs.</b> A review found the plume built up CO on the wrong side of the house and pushed CO upwind, indoor air was fixed at 20 °C, and one house was ~30× too leaky. I fixed them and re-ran all 50,000 simulations.</li>
+<li><b>My plume disagreed with NIST.</b> 10–22× low against the second study. I added a cautious plume and size every warning on the higher of the two.</li>
+<li><b>The app ran a placeholder.</b> A review graded the first version C: no trained model, plan not tied to north, tested rule ≠ app rule. Now fixed <span class="ph">[confirm model 3.0 is on the iPhone]</span>.</li>
+</ol>
+<p><b>How accurate is it?</b> Typical room error is about 1.95×, so Heme gives three cautious answers, not a ppm promise. Against distance and wind rules held to the same 9 ppm line, it finds 2–5× as many truly low spots.</p>
+<p><b>Why NIST's studies stand in for a real generator test.</b> A real test means making a gas that can kill in minutes next to a house. Even NIST ran its outdoor generator studies as simulations [11, 12] and did live tests in an instrumented test house [29]. A student cannot do that safely, and placing a generator close to a house on purpose is what Heme warns against. NIST's studies are the same evidence CPSC uses for its rules [13]. A harmless CO₂ tracer test checks Heme in a real house (Next Steps).</p>
+<p><b>Evidence the method is sound.</b> CONTAM was within about 20% of measurements in NIST's garage tests [29]. My plume matched NIST TN 1637 within about 1.2–1.3× (in-sample, since I tuned it there). Against TN 1666 it read 10–22× low far from the house, so every warning is sized on a second, cautious plume fitted to TN 1666.</p>
+<h3>User test (8–10 people)</h3>
+<p>Each person scans, places a generator and reads the result while I take notes. No names or scans kept; parent permission under 18.</p>
+<table><tr><th>Measure</th><th style="width:30%">Result (of [N])</th></tr><tr><td>Finished without help</td><td><span class="ph">[ ]</span></td></tr><tr><td>Median time to a result</td><td><span class="ph">[ ] min</span></td></tr><tr><td>Answered “Does green mean safe?” correctly (no)</td><td><span class="ph">[ ]</span></td></tr><tr><td>Knew to still use a CO alarm</td><td><span class="ph">[ ]</span></td></tr><tr><td>Average ease (1–5)</td><td><span class="ph">[ ]</span></td></tr><tr><td>Most common confusion → what I changed</td><td><span class="ph">[ ]</span></td></tr></table>
+<div class="phbox"><b>Research I did (eric):</b> what you actually read.<br><b>What I learned (eric):</b> 3–4 sentences in your own words.</div>
+
+<h2>Next Steps</h2>
+<p>The biggest open question is whether Heme's ranking holds in a real house, so a real measurement comes first.</p>
+<ol>
+<li><b>A frozen final exam:</b> lock the model and rule, then test once on NIST houses never used.</li>
+<li><b>Garage inputs:</b> two features for CO outside an attached garage.</li>
+<li><b>A measured check without a generator:</b> a harmless CO₂ tracer at two spots, with low-cost sensors, to see which spot raises indoor levels more.</li>
+</ol>
+<p><b>CO₂ tracer test (planned).</b> Dry ice in an open cooler outdoors (adult handles it), 2–3 CO₂ meters in the rooms Heme rates worst and best plus one outside. Three spots per session (red near the house, 20 ft, green), 30–45 min each, back to baseline between spots, on 2–3 days with different wind. Pass: indoor rise follows Heme's order. Stop above 2,000 ppm indoors. Checks ranking only, not ppm.</p>
+<p><b>If Heme advances to regionals:</b> CO₂ tracer results from more houses in my community, more neighbor tests, garage inputs and a Spanish version. <span class="ph">[eric: anything else]</span></p>
+<p><b>For a deployable app:</b> testing on many real scans, sensor tests with a fire department or university, and Spanish-language and accessibility versions [3]. <b>Proof it works:</b> spots Heme rates High risk should measure more indoor CO than spots it rates Lower risk, across several real houses.</p>
+</div>
+
+<!-- REFERENCES -->
+<div class="flow">
+<h2>References and Acknowledgements</h2>
+<ol class="refs">
+<li>CPSC. Winter storms aren't over: CO risks during power outages. Jan 30, 2026.</li>
+<li>CPSC. Generators and engine-driven tools safety guide.</li>
+<li>CPSC. Generators and OEDT CO poisoning fatalities report. Feb 2024.</li>
+<li>NIST. CONTAM user guide, TN 1887r1.</li>
+<li>NIST. CONTAM Case Study 20 house models (TN 2329). 2025.</li>
+<li>CPSC. Smoke and CO alarm survey report. 2024.</li>
+<li>UL 2034 alarm thresholds (BRK Electronics summary).</li>
+<li>U.S. EIA. Today in Energy: outage duration. Dec 2025.</li>
+<li>CPSC. Non-fire CO deaths from consumer products, 2021 estimates. Feb 2025.</li>
+<li>CPSC. Safety standard for portable generators, 88 FR 24346. 2023.</li>
+<li>Wang &amp; Emmerich. NIST TN 1637. 2009.</li>
+<li>Wang, Emmerich &amp; Powell. NIST TN 1666. 2010.</li>
+<li>NIST. TN 2202r1. 2022.</li>
+<li>Abdalla &amp; Peng. Interpretable ML for PM2.5 exposure. 2026. <span class="ph">[verify]</span></li>
+<li>Grinsztajn et al. Tree-based models on tabular data. NeurIPS 2022.</li>
+<li>Taylor et al. Sci. Total Environ. 2019.</li>
+<li>Westermann &amp; Evins. Energy and Buildings 198, 2019.</li>
+<li>Apple. RoomPlan.</li>
+<li>Apple. Core ML.</li>
+<li>U.S. EPA. NAAQS table.</li>
+<li>Apple. App Review Guidelines 5.1.1.</li>
+<li>OH&amp;S. PGMA G300-2023. 2024.</li>
+<li>App Store: GenCheck; Generac Mobile Link.</li>
+<li>reginfo.gov. RIN 3041-AC36.</li>
+<li>FTC. Mobile health app best practices.</li>
+<li>Chen &amp; Guestrin. XGBoost. KDD 2016.</li>
+<li>National Weather Service API.</li>
+<li>NIST. TN 2200. 2022.</li>
+<li>NIST. TN 1781. 2013.</li>
+</ol>
+<p class="cap" style="margin-top:-2pt"><i>In the final PDF each reference carries its full link (see the draft doc).</i></p>
+<h3>Software and AI tools used</h3>
+<table>
+<tr><th style="width:27%">Tool</th><th>What it did</th><th style="width:30%">How it was checked</th></tr>
+<tr><td>Claude Opus 5.5 (Anthropic)</td><td>Wrote simulation, training, validation and app code; physics and model reviews; research; drafted this PDF and the video script for me to rewrite</td><td>NIST results, mass balance, unseen houses, parity tests, Xcode builds</td></tr>
+<tr><td>Claude computer use / Claude Code on my Mac</td><td>Opened Xcode, set signing, ran builds</td><td>I watched and chose the target</td></tr>
+<tr><td>Higgsfield AI</td><td>Transition clip in the video only</td><td>No made-up app screens</td></tr>
+<tr><td>XGBoost; Apple RoomPlan, ARKit, Core ML; NIST CONTAM 3.4</td><td>Model; scan, AR, on-phone model; simulations</td><td>Unseen-house tests; scan checked by eye; mass balance</td></tr>
+<tr><td><span class="ph">[icon / logo tool, if any]</span></td><td></td><td></td></tr>
+</table>
+<div class="phbox"><b>Acknowledgements (eric):</b> Team Leader, family, anyone who helped.</div>
+</div>
+</body></html>

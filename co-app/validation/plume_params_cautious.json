@@ -1,0 +1,107 @@
+{
+ "name": "cautious",
+ "params": {
+  "jet_len": 3.2691,
+  "u_min": 0.3,
+  "u_frac": 0.6,
+  "sig0": 0.5,
+  "sigth_a": 0.03,
+  "sigth_b": 0.4,
+  "sigz_a": 0.03,
+  "h_eff": 0.6,
+  "buoy_f13": 0.2912,
+  "k_pool": 0.0104,
+  "k_pool_u": 2.9999,
+  "wall_gain": 39.9989,
+  "ww_frac": 0.1578,
+  "ang_pow": 2.0,
+  "shield": 0.15,
+  "cavity": 0.25,
+  "lw_cav": 45.0,
+  "lw_pow": 8.0,
+  "ww_pow": 1.0962
+ },
+ "differs_from_central": {
+  "jet_len": 3.2691,
+  "sigth_a": 0.03,
+  "sigz_a": 0.03,
+  "buoy_f13": 0.2912,
+  "k_pool_u": 2.9999,
+  "wall_gain": 39.9989,
+  "ww_frac": 0.1578,
+  "ww_pow": 1.0962
+ },
+ "mode": "fit-cautious",
+ "target_study": "NIST TN 1666 (DH-B_(2)); TN 1637 (MH-A_(1)) as a floor",
+ "loss": 1.0114643521414641,
+ "loss_definition": "rms-log loss on TN 1666 (DH-B_(2), symmetric) + TN 1637 loss in which over-prediction costs 0.10 of under-prediction",
+ "evaluations": 798,
+ "fit_keys": {
+  "wall_gain": [
+   0.0,
+   40.0
+  ],
+  "ww_frac": [
+   0.1,
+   3.0
+  ],
+  "k_pool_u": [
+   0.05,
+   3.0
+  ],
+  "sigz_a": [
+   0.03,
+   0.5
+  ],
+  "sigth_a": [
+   0.03,
+   0.4
+  ],
+  "buoy_f13": [
+   0.0,
+   0.6
+  ],
+  "jet_len": [
+   0.3,
+   4.0
+  ],
+  "ww_pow": [
+   1.0,
+   8.0
+  ]
+ },
+ "constants_at_bounds": [
+  "wall_gain at upper bound 40",
+  "k_pool_u at upper bound 3",
+  "sigz_a at lower bound 0.03",
+  "sigth_a at lower bound 0.03"
+ ],
+ "seconds": 320.3,
+ "created": "2026-12-15 10:42:11",
+ "rms_log_tn1637_fitted": 0.9123852876073864,
+ "rms_log_tn1666_DH-B_(2)": 0.9350511817037712,
+ "rms_log_tn1666_DH-C_(1)": 0.94716700151498,
+ "tn1637_worst_under_factor": 1.8158208781654386,
+ "params_unrounded_from_fit": {
+  "jet_len": 3.269122856859092,
+  "u_min": 0.3,
+  "u_frac": 0.6,
+  "sig0": 0.5,
+  "sigth_a": 0.030000000000000176,
+  "sigth_b": 0.4,
+  "sigz_a": 0.030000041308141323,
+  "h_eff": 0.6,
+  "buoy_f13": 0.2912052772798779,
+  "k_pool": 0.0104,
+  "k_pool_u": 2.999856761412156,
+  "wall_gain": 39.998855095842536,
+  "ww_frac": 0.15780184726830082,
+  "ang_pow": 2.0,
+  "shield": 0.15,
+  "cavity": 0.25,
+  "lw_cav": 45.0,
+  "lw_pow": 8.0,
+  "ww_pow": 1.096199215899998
+ },
+ "note": "'params' = the constants in pipeline/plume.py (CAUTIOUS = DEFAULTS + CAUTIOUS_OVERRIDES), i.e. the fit rounded to 4 decimals; these are what the v3 sweep used."
+}

@@ -1,0 +1,613 @@
+{
+ "runtime_s_main": 615.9520909786224,
+ "subsets": {
+  "merge_id 0": {
+   "1.0": {
+    "confusion": {
+     "<9": {
+      "RED": 879,
+      "YELLOW": 21879,
+      "GREEN": 4737
+     },
+     "9-70": {
+      "RED": 6948,
+      "YELLOW": 6251,
+      "GREEN": 1
+     },
+     ">=70": {
+      "RED": 9040,
+      "YELLOW": 265,
+      "GREEN": 0
+     }
+    },
+    "confusion_without_range_policy": {
+     "<9": {
+      "RED": 879,
+      "YELLOW": 19558,
+      "GREEN": 7058
+     },
+     "9-70": {
+      "RED": 6948,
+      "YELLOW": 6249,
+      "GREEN": 3
+     },
+     ">=70": {
+      "RED": 9040,
+      "YELLOW": 265,
+      "GREEN": 0
+     }
+    },
+    "rules": {
+     "20 ft rule (distance_m >= 6.1)": {
+      "ge70_ok": 361,
+      "ge9_ok": 2967,
+      "lt9_ok": 16179,
+      "n_ge70": 9305,
+      "n_ge9": 22505,
+      "n_lt9": 27495
+     },
+     "distance-only rule tuned per fold (0 misses at 9 ppm on training houses)": {
+      "ge70_ok": 0,
+      "ge9_ok": 1,
+      "lt9_ok": 924,
+      "n_ge70": 9305,
+      "n_ge9": 22505,
+      "n_lt9": 27495
+     },
+     "model GREEN": {
+      "ge70_ok": 0,
+      "ge9_ok": 1,
+      "lt9_ok": 4737,
+      "n_ge70": 9305,
+      "n_ge9": 22505,
+      "n_lt9": 27495
+     }
+    }
+   },
+   "0.15": {
+    "confusion": {
+     "<9": {
+      "RED": 959,
+      "YELLOW": 32242,
+      "GREEN": 6448
+     },
+     "9-70": {
+      "RED": 6042,
+      "YELLOW": 3813,
+      "GREEN": 0
+     },
+     ">=70": {
+      "RED": 455,
+      "YELLOW": 41,
+      "GREEN": 0
+     }
+    },
+    "confusion_without_range_policy": {
+     "<9": {
+      "RED": 959,
+      "YELLOW": 28873,
+      "GREEN": 9817
+     },
+     "9-70": {
+      "RED": 6042,
+      "YELLOW": 3812,
+      "GREEN": 1
+     },
+     ">=70": {
+      "RED": 455,
+      "YELLOW": 41,
+      "GREEN": 0
+     }
+    },
+    "rules": {
+     "20 ft rule (distance_m >= 6.1)": {
+      "ge70_ok": 0,
+      "ge9_ok": 436,
+      "lt9_ok": 18710,
+      "n_ge70": 496,
+      "n_ge9": 10351,
+      "n_lt9": 39649
+     },
+     "distance-only rule tuned per fold (0 misses at 9 ppm on training houses)": {
+      "ge70_ok": 0,
+      "ge9_ok": 1,
+      "lt9_ok": 10129,
+      "n_ge70": 496,
+      "n_ge9": 10351,
+      "n_lt9": 39649
+     },
+     "model GREEN": {
+      "ge70_ok": 0,
+      "ge9_ok": 0,
+      "lt9_ok": 6448,
+      "n_ge70": 496,
+      "n_ge9": 10351,
+      "n_lt9": 39649
+     }
+    }
+   }
+  },
+  "all merge_ids": {
+   "1.0": {
+    "confusion": {
+     "<9": {
+      "RED": 3744,
+      "YELLOW": 81029,
+      "GREEN": 19575
+     },
+     "9-70": {
+      "RED": 27796,
+      "YELLOW": 22632,
+      "GREEN": 8
+     },
+     ">=70": {
+      "RED": 34431,
+      "YELLOW": 989,
+      "GREEN": 0
+     }
+    },
+    "confusion_without_range_policy": {
+     "<9": {
+      "RED": 3744,
+      "YELLOW": 73830,
+      "GREEN": 26774
+     },
+     "9-70": {
+      "RED": 27796,
+      "YELLOW": 22623,
+      "GREEN": 17
+     },
+     ">=70": {
+      "RED": 34431,
+      "YELLOW": 989,
+      "GREEN": 0
+     }
+    },
+    "rules": {
+     "20 ft rule (distance_m >= 6.1)": {
+      "ge70_ok": 1380,
+      "ge9_ok": 11393,
+      "lt9_ok": 61424,
+      "n_ge70": 35420,
+      "n_ge9": 85856,
+      "n_lt9": 104348
+     },
+     "distance-only rule tuned per fold (0 misses at 9 ppm on training houses)": {
+      "ge70_ok": 0,
+      "ge9_ok": 4,
+      "lt9_ok": 3515,
+      "n_ge70": 35420,
+      "n_ge9": 85856,
+      "n_lt9": 104348
+     },
+     "model GREEN": {
+      "ge70_ok": 0,
+      "ge9_ok": 8,
+      "lt9_ok": 19575,
+      "n_ge70": 35420,
+      "n_ge9": 85856,
+      "n_lt9": 104348
+     }
+    }
+   },
+   "0.15": {
+    "confusion": {
+     "<9": {
+      "RED": 4353,
+      "YELLOW": 119842,
+      "GREEN": 26588
+     },
+     "9-70": {
+      "RED": 23771,
+      "YELLOW": 13780,
+      "GREEN": 0
+     },
+     ">=70": {
+      "RED": 1701,
+      "YELLOW": 169,
+      "GREEN": 0
+     }
+    },
+    "confusion_without_range_policy": {
+     "<9": {
+      "RED": 4353,
+      "YELLOW": 109547,
+      "GREEN": 36883
+     },
+     "9-70": {
+      "RED": 23771,
+      "YELLOW": 13776,
+      "GREEN": 4
+     },
+     ">=70": {
+      "RED": 1701,
+      "YELLOW": 169,
+      "GREEN": 0
+     }
+    },
+    "rules": {
+     "20 ft rule (distance_m >= 6.1)": {
+      "ge70_ok": 0,
+      "ge9_ok": 1673,
+      "lt9_ok": 71144,
+      "n_ge70": 1870,
+      "n_ge9": 39421,
+      "n_lt9": 150783
+     },
+     "distance-only rule tuned per fold (0 misses at 9 ppm on training houses)": {
+      "ge70_ok": 0,
+      "ge9_ok": 4,
+      "lt9_ok": 38506,
+      "n_ge70": 1870,
+      "n_ge9": 39421,
+      "n_lt9": 150783
+     },
+     "model GREEN": {
+      "ge70_ok": 0,
+      "ge9_ok": 0,
+      "lt9_ok": 26588,
+      "n_ge70": 1870,
+      "n_ge9": 39421,
+      "n_lt9": 150783
+     }
+    }
+   }
+  }
+ },
+ "per_house": {
+  "DH-A_(1)_23.prj": {
+   "1.0": {
+    "m9": 56.51828516263846,
+    "n_calib": 2551,
+    "Dcut_m0": 18.922624513402333,
+    "Dcut_all": 18.922624513402333,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 1,
+    "green_m0": 1302,
+    "n_m0": 8333,
+    "ge70_green_all": 0,
+    "ge9_green_all": 4,
+    "green_all": 4869,
+    "n_all": 30846
+   },
+   "0.15": {
+    "m9": 91.32100413270813,
+    "n_calib": 384,
+    "Dcut_m0": 10.693842872461476,
+    "Dcut_all": 10.693842872461476,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 0,
+    "green_m0": 1741,
+    "n_m0": 8333,
+    "ge70_green_all": 0,
+    "ge9_green_all": 0,
+    "green_all": 6394,
+    "n_all": 30846
+   }
+  },
+  "DH-A_(2)_23.prj": {
+   "1.0": {
+    "m9": 61.38974526999801,
+    "n_calib": 2501,
+    "Dcut_m0": 18.922624513402333,
+    "Dcut_all": 18.922624513402333,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 0,
+    "green_m0": 1214,
+    "n_m0": 8334,
+    "ge70_green_all": 0,
+    "ge9_green_all": 2,
+    "green_all": 3592,
+    "n_all": 31438
+   },
+   "0.15": {
+    "m9": 117.70875956200626,
+    "n_calib": 377,
+    "Dcut_m0": 10.693842872461476,
+    "Dcut_all": 10.693842872461476,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 0,
+    "green_m0": 1639,
+    "n_m0": 8334,
+    "ge70_green_all": 0,
+    "ge9_green_all": 0,
+    "green_all": 4794,
+    "n_all": 31438
+   }
+  },
+  "DH-B_(1)_23.prj": {
+   "1.0": {
+    "m9": 61.2466953283672,
+    "n_calib": 2444,
+    "Dcut_m0": 18.922624513402333,
+    "Dcut_all": 18.922624513402333,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 0,
+    "green_m0": 1149,
+    "n_m0": 8333,
+    "ge70_green_all": 0,
+    "ge9_green_all": 0,
+    "green_all": 4385,
+    "n_all": 32323
+   },
+   "0.15": {
+    "m9": 125.22427736625058,
+    "n_calib": 343,
+    "Dcut_m0": 10.693842872461476,
+    "Dcut_all": 10.693842872461476,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 0,
+    "green_m0": 1556,
+    "n_m0": 8333,
+    "ge70_green_all": 0,
+    "ge9_green_all": 0,
+    "green_all": 5898,
+    "n_all": 32323
+   }
+  },
+  "DH-B_(2)_23.prj": {
+   "1.0": {
+    "m9": 69.25886402221616,
+    "n_calib": 2315,
+    "Dcut_m0": 18.672903022203503,
+    "Dcut_all": 18.672903022203503,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 0,
+    "green_m0": 0,
+    "n_m0": 8334,
+    "ge70_green_all": 0,
+    "ge9_green_all": 2,
+    "green_all": 2871,
+    "n_all": 32654
+   },
+   "0.15": {
+    "m9": 139.46540305930188,
+    "n_calib": 324,
+    "Dcut_m0": 10.693842872461476,
+    "Dcut_all": 10.693842872461476,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 0,
+    "green_m0": 0,
+    "n_m0": 8334,
+    "ge70_green_all": 0,
+    "ge9_green_all": 0,
+    "green_all": 4052,
+    "n_all": 32654
+   }
+  },
+  "DH-C_(1)_23.prj": {
+   "1.0": {
+    "m9": 47.54518605181054,
+    "n_calib": 2410,
+    "Dcut_m0": 18.922624513402333,
+    "Dcut_all": 18.922624513402333,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 0,
+    "green_m0": 0,
+    "n_m0": 8332,
+    "ge70_green_all": 0,
+    "ge9_green_all": 0,
+    "green_all": 0,
+    "n_all": 32445
+   },
+   "0.15": {
+    "m9": 66.0224469847078,
+    "n_calib": 350,
+    "Dcut_m0": 10.575706308201942,
+    "Dcut_all": 10.575706308201942,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 0,
+    "green_m0": 0,
+    "n_m0": 8332,
+    "ge70_green_all": 0,
+    "ge9_green_all": 0,
+    "green_all": 0,
+    "n_all": 32445
+   }
+  },
+  "MH-A_(1)_23.prj": {
+   "1.0": {
+    "m9": 92.91990377345206,
+    "n_calib": 2614,
+    "Dcut_m0": 18.922624513402333,
+    "Dcut_all": 18.922624513402333,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 0,
+    "green_m0": 1073,
+    "n_m0": 8334,
+    "ge70_green_all": 0,
+    "ge9_green_all": 0,
+    "green_all": 3866,
+    "n_all": 30498
+   },
+   "0.15": {
+    "m9": 110.81067597521489,
+    "n_calib": 402,
+    "Dcut_m0": 10.693842872461476,
+    "Dcut_all": 10.693842872461476,
+    "ge70_green_m0": 0,
+    "ge9_green_m0": 0,
+    "green_m0": 1512,
+    "n_m0": 8334,
+    "ge70_green_all": 0,
+    "ge9_green_all": 0,
+    "green_all": 5450,
+    "n_all": 30498
+   }
+  }
+ },
+ "fold_info": {
+  "DH-A_(1)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 56.51828516263846,
+     "n_calib_spots": 2551,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 91.32100413270813,
+     "n_calib_spots": 384,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.922624513402333,
+    "all|1.0": 18.922624513402333,
+    "m0|0.15": 10.693842872461476,
+    "all|0.15": 10.693842872461476
+   },
+   "n_rooms_blocking": {
+    "f_plume_openwin_flux": 19
+   },
+   "n_rooms_out_of_range": 19,
+   "n_test_rooms": 138960,
+   "n_train_rows": 1013847
+  },
+  "DH-A_(2)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 61.38974526999801,
+     "n_calib_spots": 2501,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 117.70875956200626,
+     "n_calib_spots": 377,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.922624513402333,
+    "all|1.0": 18.922624513402333,
+    "m0|0.15": 10.693842872461476,
+    "all|0.15": 10.693842872461476
+   },
+   "n_rooms_blocking": {
+    "f_room_area_m2": 6512,
+    "f_room_ext_wall_len_m": 6510,
+    "f_room_open_win_area_m2": 1,
+    "f_house_open_win_area_m2": 18,
+    "f_house_volume_m3": 505
+   },
+   "n_rooms_out_of_range": 7720,
+   "n_test_rooms": 172938,
+   "n_train_rows": 979869
+  },
+  "DH-B_(1)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 61.2466953283672,
+     "n_calib_spots": 2444,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 125.22427736625058,
+     "n_calib_spots": 343,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.922624513402333,
+    "all|1.0": 18.922624513402333,
+    "m0|0.15": 10.693842872461476,
+    "all|0.15": 10.693842872461476
+   },
+   "n_rooms_blocking": {
+    "f_room_area_m2": 258,
+    "f_room_volume_m3": 129,
+    "f_house_ext_wall_len_m": 789,
+    "f_plume_room_mean_ppm": 2
+   },
+   "n_rooms_out_of_range": 1068,
+   "n_test_rooms": 201587,
+   "n_train_rows": 951220
+  },
+  "DH-B_(2)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 69.25886402221616,
+     "n_calib_spots": 2315,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 139.46540305930188,
+     "n_calib_spots": 324,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.672903022203503,
+    "all|1.0": 18.672903022203503,
+    "m0|0.15": 10.693842872461476,
+    "all|0.15": 10.693842872461476
+   },
+   "n_rooms_blocking": {
+    "f_room_volume_m3": 1,
+    "f_house_n_rooms": 143350,
+    "f_plume_room_win_ppm": 4
+   },
+   "n_rooms_out_of_range": 143354,
+   "n_test_rooms": 269869,
+   "n_train_rows": 882938
+  },
+  "DH-C_(1)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 47.54518605181054,
+     "n_calib_spots": 2410,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 66.0224469847078,
+     "n_calib_spots": 350,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.922624513402333,
+    "all|1.0": 18.922624513402333,
+    "m0|0.15": 10.575706308201942,
+    "all|0.15": 10.575706308201942
+   },
+   "n_rooms_blocking": {
+    "f_room_floor_z_m": 90571,
+    "f_gen_dist_open_win_m": 34,
+    "f_house_ext_wall_len_m": 1362,
+    "f_plume_room_max_ppm": 17,
+    "f_plume_room_windward_ppm": 1,
+    "f_plume_house_max_ppm": 116,
+    "f_plume_house_windward_ppm": 7
+   },
+   "n_rooms_out_of_range": 91546,
+   "n_test_rooms": 247413,
+   "n_train_rows": 905394
+  },
+  "MH-A_(1)_23.prj": {
+   "m9": {
+    "1.0": {
+     "m9": 92.91990377345206,
+     "n_calib_spots": 2614,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 110.81067597521489,
+     "n_calib_spots": 402,
+     "allowed_misses": 0
+    }
+   },
+   "Dcut": {
+    "m0|1.0": 18.922624513402333,
+    "all|1.0": 18.922624513402333,
+    "m0|0.15": 10.693842872461476,
+    "all|0.15": 10.693842872461476
+   },
+   "n_rooms_blocking": {
+    "f_house_volume_m3": 10771,
+    "f_plume_house_mean_ppm": 26
+   },
+   "n_rooms_out_of_range": 10771,
+   "n_test_rooms": 122040,
+   "n_train_rows": 1030767
+  }
+ }
+}

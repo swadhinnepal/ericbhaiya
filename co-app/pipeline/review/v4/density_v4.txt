@@ -1,0 +1,14 @@
+room lists: 190204
+house volume < 155 m3 (below v3 min)                       7850 room lists (4.1 %)
+house volume < 100 m3                                       983 room lists (0.5 %)
+house ext wall < 32 m (below v3 min)                      12080 room lists (6.4 %)
+house ext wall < 25 m                                      1990 room lists (1.0 %)
+n_rooms <= 6 (below v3 min 7)                            104619 room lists (55.0 %)
+demo-like: 4-6 rooms, 250-450 m3, 40-60 m ext wall         7320 room lists (3.8 %)
+single room & volume < 155                                 3075 room lists (1.6 %)
+wind exactly 0                                             5696 room lists (3.0 %)
+wind < 0.1 (below v3 min)                                 10267 room lists (5.4 %)
+4-6 open windows/doors                                    30467 room lists (16.0 %)
+house-volume deciles (room lists): [  67.  111.  164.  209.  469.  895. 2206.]
+ext-wall deciles: [ 16.9  24.9  30.6  35.1  59.5 107.7 186.1]
+room floor z values (rows) p: [-2.93 -2.44  0.    2.77  2.93]  share upstairs in 2.6-2.8 m: 0.063

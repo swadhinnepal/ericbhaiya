@@ -1,0 +1,14 @@
+Program:  NZERTF-B1N_0.prj
+  Version:  3.4.1.7 release 64bit
+  Compiler: GCC 110400
+Project (_file_name):  NZERTF-B1N_0.prj
+cwd: /home/user/f2g_work/t32
+prj arg = NZERTF-B1N_0.prj
+_pdrive , _pdir , _prjname NZERTF-B1N_0, _pext .prj
+
+Running ContamX 3.4.1.7 on NZERTF-B1N_0.prj
+  Calls to SetupSimulation = 1
+
+Reading project file: NZERTF-B1N_0.prj
+ERROR  (file prj-read-x, line 135)
+ NZERTF-B1N_0.prj Version string is too short: 3.2

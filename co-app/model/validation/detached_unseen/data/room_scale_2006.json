@@ -1,0 +1,4540 @@
+{
+ "DH-1.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 9,
+  "m_per_cell_median": 0.356,
+  "m_per_cell_min": 0.2501,
+  "m_per_cell_max": 0.3855,
+  "max_over_min": 1.54,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "garage",
+    0.3855
+   ],
+   [
+    "living",
+    0.2501
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3606
+   ]
+  ]
+ },
+ "DH-10.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 17,
+  "m_per_cell_median": 0.313,
+  "m_per_cell_min": 0.2807,
+  "m_per_cell_max": 0.4502,
+  "max_over_min": 1.6,
+  "rooms": [
+   [
+    "bedroom3",
+    0.3134
+   ],
+   [
+    "bathroom2",
+    0.2807
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.3048
+   ],
+   [
+    "den",
+    0.2807
+   ],
+   [
+    "bedroom4",
+    0.3134
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.3502
+   ],
+   [
+    "dining",
+    0.324
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "halfbath1",
+    0.355
+   ],
+   [
+    "living",
+    0.2875
+   ],
+   [
+    "bedroom1",
+    0.2975
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.3048
+   ],
+   [
+    "bathroom1",
+    0.2807
+   ],
+   [
+    "bedroom2",
+    0.3134
+   ]
+  ]
+ },
+ "DH-11.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.264,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 1.85,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2489
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-12.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 17,
+  "m_per_cell_median": 0.373,
+  "m_per_cell_min": 0.3197,
+  "m_per_cell_max": 0.5008,
+  "max_over_min": 1.57,
+  "rooms": [
+   [
+    "bedroom4",
+    0.3502
+   ],
+   [
+    "familyroom",
+    0.4171
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "bathroom2",
+    0.3197
+   ],
+   [
+    "den",
+    0.48
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.3733
+   ],
+   [
+    "dining",
+    0.5008
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.3707
+   ],
+   [
+    "halfbath1",
+    0.4311
+   ],
+   [
+    "bedroom1",
+    0.3733
+   ],
+   [
+    "bedroom2",
+    0.5008
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.352
+   ],
+   [
+    "bathroom1",
+    0.4977
+   ],
+   [
+    "bedroom3",
+    0.3388
+   ]
+  ]
+ },
+ "DH-13.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 9,
+  "m_per_cell_median": 0.356,
+  "m_per_cell_min": 0.2501,
+  "m_per_cell_max": 0.3855,
+  "max_over_min": 1.54,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "garage",
+    0.3855
+   ],
+   [
+    "living",
+    0.2501
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3606
+   ]
+  ]
+ },
+ "DH-14.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 15,
+  "m_per_cell_median": 0.32,
+  "m_per_cell_min": 0.2807,
+  "m_per_cell_max": 0.4502,
+  "max_over_min": 1.6,
+  "rooms": [
+   [
+    "bedroom3",
+    0.3063
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.4311
+   ],
+   [
+    "den",
+    0.2975
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.3502
+   ],
+   [
+    "dining",
+    0.324
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "halfbath1",
+    0.355
+   ],
+   [
+    "living",
+    0.2875
+   ],
+   [
+    "bedroom1",
+    0.2975
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.3048
+   ],
+   [
+    "bathroom1",
+    0.2807
+   ],
+   [
+    "bedroom2",
+    0.3134
+   ]
+  ]
+ },
+ "DH-15.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 18,
+  "m_per_cell_median": 0.373,
+  "m_per_cell_min": 0.3197,
+  "m_per_cell_max": 0.5863,
+  "max_over_min": 1.83,
+  "rooms": [
+   [
+    "bedroom4",
+    0.3502
+   ],
+   [
+    "familyroom",
+    0.4171
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "bathroom3",
+    0.3197
+   ],
+   [
+    "den",
+    0.48
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.3733
+   ],
+   [
+    "dining",
+    0.5008
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.3707
+   ],
+   [
+    "halfbath1",
+    0.4311
+   ],
+   [
+    "bedroom1",
+    0.3733
+   ],
+   [
+    "bedroom2",
+    0.5008
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.352
+   ],
+   [
+    "bathroom1",
+    0.4977
+   ],
+   [
+    "bathroom2",
+    0.5863
+   ],
+   [
+    "bedroom3",
+    0.3321
+   ]
+  ]
+ },
+ "DH-16.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 7,
+  "m_per_cell_median": 0.249,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3048,
+  "max_over_min": 1.56,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2489
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-17.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 16,
+  "m_per_cell_median": 0.317,
+  "m_per_cell_min": 0.2807,
+  "m_per_cell_max": 0.4502,
+  "max_over_min": 1.6,
+  "rooms": [
+   [
+    "bedroom3",
+    0.3063
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.4311
+   ],
+   [
+    "bathroom2",
+    0.2807
+   ],
+   [
+    "den",
+    0.3134
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.3502
+   ],
+   [
+    "dining",
+    0.324
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "halfbath1",
+    0.355
+   ],
+   [
+    "living",
+    0.2875
+   ],
+   [
+    "bedroom1",
+    0.2975
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.3048
+   ],
+   [
+    "bathroom1",
+    0.2807
+   ],
+   [
+    "bedroom2",
+    0.3134
+   ]
+  ]
+ },
+ "DH-18.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 12,
+  "m_per_cell_median": 0.231,
+  "m_per_cell_min": 0.2093,
+  "m_per_cell_max": 0.3197,
+  "max_over_min": 1.53,
+  "rooms": [
+   [
+    "bedroom3",
+    0.2389
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "bedroom2",
+    0.2281
+   ],
+   [
+    "kitchen",
+    0.2093
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.2333
+   ],
+   [
+    "den",
+    0.2709
+   ],
+   [
+    "bathroom1",
+    0.2231
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "bedroom1",
+    0.2155
+   ]
+  ]
+ },
+ "DH-19.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 11,
+  "m_per_cell_median": 0.215,
+  "m_per_cell_min": 0.1665,
+  "m_per_cell_max": 0.2957,
+  "max_over_min": 1.78,
+  "rooms": [
+   [
+    "Bedroom2",
+    0.224
+   ],
+   [
+    "bedroom3",
+    0.2109
+   ],
+   [
+    "hallway1",
+    0.167
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "bedroom1",
+    0.197
+   ],
+   [
+    "bathrooom1",
+    0.1665
+   ],
+   [
+    "dining",
+    0.224
+   ],
+   [
+    "kitchen",
+    0.2178
+   ],
+   [
+    "garage",
+    0.2957
+   ],
+   [
+    "stair",
+    0.2527
+   ],
+   [
+    "living",
+    0.17
+   ]
+  ]
+ },
+ "DH-2.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 11,
+  "m_per_cell_median": 0.215,
+  "m_per_cell_min": 0.1665,
+  "m_per_cell_max": 0.2957,
+  "max_over_min": 1.78,
+  "rooms": [
+   [
+    "Bedroom2",
+    0.224
+   ],
+   [
+    "bedroom3",
+    0.2109
+   ],
+   [
+    "hallway1",
+    0.167
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "bedroom1",
+    0.197
+   ],
+   [
+    "bathrooom1",
+    0.1665
+   ],
+   [
+    "dining",
+    0.224
+   ],
+   [
+    "kitchen",
+    0.2178
+   ],
+   [
+    "garage",
+    0.2957
+   ],
+   [
+    "stair",
+    0.2527
+   ],
+   [
+    "living",
+    0.17
+   ]
+  ]
+ },
+ "DH-20.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 15,
+  "m_per_cell_median": 0.32,
+  "m_per_cell_min": 0.2807,
+  "m_per_cell_max": 0.4502,
+  "max_over_min": 1.6,
+  "rooms": [
+   [
+    "bedroom3",
+    0.3277
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.4311
+   ],
+   [
+    "den",
+    0.2807
+   ],
+   [
+    "bedroom4",
+    0.3134
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.3502
+   ],
+   [
+    "dining",
+    0.324
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.2875
+   ],
+   [
+    "bedroom1",
+    0.2975
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.3048
+   ],
+   [
+    "bathroom1",
+    0.2807
+   ],
+   [
+    "bedroom2",
+    0.3134
+   ]
+  ]
+ },
+ "DH-21.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 7,
+  "m_per_cell_median": 0.249,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3048,
+  "max_over_min": 1.56,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2489
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-22.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 18,
+  "m_per_cell_median": 0.369,
+  "m_per_cell_min": 0.2349,
+  "m_per_cell_max": 0.4502,
+  "max_over_min": 1.92,
+  "rooms": [
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.352
+   ],
+   [
+    "hall",
+    0.2536
+   ],
+   [
+    "halfbath1",
+    0.3129
+   ],
+   [
+    "family",
+    0.415
+   ],
+   [
+    "dining",
+    0.4311
+   ],
+   [
+    "stair",
+    0.3691
+   ],
+   [
+    "living",
+    0.391
+   ],
+   [
+    "den",
+    0.3148
+   ],
+   [
+    "bedroom4",
+    0.3424
+   ],
+   [
+    "bedroom3",
+    0.3048
+   ],
+   [
+    "bathroom3",
+    0.3885
+   ],
+   [
+    "bathroom1",
+    0.3935
+   ],
+   [
+    "bathroom2",
+    0.4364
+   ],
+   [
+    "stair",
+    0.3691
+   ],
+   [
+    "bedroom1",
+    0.415
+   ],
+   [
+    "bedroom2",
+    0.3424
+   ],
+   [
+    "hall",
+    0.2349
+   ]
+  ]
+ },
+ "DH-23.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 13,
+  "m_per_cell_median": 0.233,
+  "m_per_cell_min": 0.2093,
+  "m_per_cell_max": 0.4127,
+  "max_over_min": 1.97,
+  "rooms": [
+   [
+    "bedroom3",
+    0.2389
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "bedroom2",
+    0.2281
+   ],
+   [
+    "garage",
+    0.4127
+   ],
+   [
+    "kitchen",
+    0.2093
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.2333
+   ],
+   [
+    "den",
+    0.2709
+   ],
+   [
+    "bathroom1",
+    0.2231
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "bedroom1",
+    0.2155
+   ]
+  ]
+ },
+ "DH-24.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 15,
+  "m_per_cell_median": 0.275,
+  "m_per_cell_min": 0.1995,
+  "m_per_cell_max": 0.4065,
+  "max_over_min": 2.04,
+  "rooms": [
+   [
+    "garage",
+    0.3951
+   ],
+   [
+    "bedroom1",
+    0.264
+   ],
+   [
+    "halfbath1",
+    0.2576
+   ],
+   [
+    "bathroom1",
+    0.3733
+   ],
+   [
+    "stair",
+    0.1995
+   ],
+   [
+    "kitchen",
+    0.3048
+   ],
+   [
+    "living",
+    0.2291
+   ],
+   [
+    "dining",
+    0.4065
+   ],
+   [
+    "bedroom2",
+    0.2496
+   ],
+   [
+    "bathroom2",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2304
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "bedroom4",
+    0.2883
+   ],
+   [
+    "bedroom3",
+    0.2753
+   ],
+   [
+    "den",
+    0.3432
+   ]
+  ]
+ },
+ "DH-25.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 11,
+  "m_per_cell_median": 0.215,
+  "m_per_cell_min": 0.1665,
+  "m_per_cell_max": 0.2957,
+  "max_over_min": 1.78,
+  "rooms": [
+   [
+    "Bedroom2",
+    0.224
+   ],
+   [
+    "bedroom3",
+    0.2109
+   ],
+   [
+    "hallway1",
+    0.167
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "bedroom1",
+    0.197
+   ],
+   [
+    "bathrooom1",
+    0.1665
+   ],
+   [
+    "dining",
+    0.224
+   ],
+   [
+    "kitchen",
+    0.2178
+   ],
+   [
+    "garage",
+    0.2957
+   ],
+   [
+    "stair",
+    0.2527
+   ],
+   [
+    "living",
+    0.17
+   ]
+  ]
+ },
+ "DH-26.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 5,
+  "m_per_cell_median": 0.193,
+  "m_per_cell_min": 0.1822,
+  "m_per_cell_max": 0.2584,
+  "max_over_min": 1.42,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.1822
+   ],
+   [
+    "kitchen",
+    0.2584
+   ],
+   [
+    "living",
+    0.1865
+   ],
+   [
+    "bedroom2",
+    0.1932
+   ]
+  ]
+ },
+ "DH-27.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 10,
+  "m_per_cell_median": 0.213,
+  "m_per_cell_min": 0.1665,
+  "m_per_cell_max": 0.2527,
+  "max_over_min": 1.52,
+  "rooms": [
+   [
+    "Bedroom2",
+    0.224
+   ],
+   [
+    "bedroom3",
+    0.2109
+   ],
+   [
+    "hallway1",
+    0.167
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "bedroom1",
+    0.197
+   ],
+   [
+    "bathrooom1",
+    0.1665
+   ],
+   [
+    "dining",
+    0.224
+   ],
+   [
+    "kitchen",
+    0.2178
+   ],
+   [
+    "stair",
+    0.2527
+   ],
+   [
+    "living",
+    0.17
+   ]
+  ]
+ },
+ "DH-28.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 17,
+  "m_per_cell_median": 0.369,
+  "m_per_cell_min": 0.2349,
+  "m_per_cell_max": 0.4502,
+  "max_over_min": 1.92,
+  "rooms": [
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.352
+   ],
+   [
+    "hall",
+    0.2536
+   ],
+   [
+    "halfbath1",
+    0.3129
+   ],
+   [
+    "family",
+    0.415
+   ],
+   [
+    "stair",
+    0.3691
+   ],
+   [
+    "living",
+    0.391
+   ],
+   [
+    "dining",
+    0.3763
+   ],
+   [
+    "bedroom4",
+    0.3424
+   ],
+   [
+    "bedroom3",
+    0.3048
+   ],
+   [
+    "bathroom3",
+    0.3885
+   ],
+   [
+    "bathroom1",
+    0.3935
+   ],
+   [
+    "bathroom2",
+    0.4364
+   ],
+   [
+    "stair",
+    0.3691
+   ],
+   [
+    "bedroom1",
+    0.415
+   ],
+   [
+    "bedroom2",
+    0.3424
+   ],
+   [
+    "hall",
+    0.2349
+   ]
+  ]
+ },
+ "DH-29.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 6,
+  "m_per_cell_median": 0.221,
+  "m_per_cell_min": 0.2083,
+  "m_per_cell_max": 0.3048,
+  "max_over_min": 1.46,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2103
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2975
+   ],
+   [
+    "living",
+    0.2171
+   ],
+   [
+    "bedroom2",
+    0.2259
+   ]
+  ]
+ },
+ "DH-3.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 5,
+  "m_per_cell_median": 0.193,
+  "m_per_cell_min": 0.1822,
+  "m_per_cell_max": 0.2584,
+  "max_over_min": 1.42,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.1822
+   ],
+   [
+    "kitchen",
+    0.2584
+   ],
+   [
+    "living",
+    0.1865
+   ],
+   [
+    "bedroom2",
+    0.1932
+   ]
+  ]
+ },
+ "DH-30.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 9,
+  "m_per_cell_median": 0.356,
+  "m_per_cell_min": 0.2501,
+  "m_per_cell_max": 0.3855,
+  "max_over_min": 1.54,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "garage",
+    0.3855
+   ],
+   [
+    "living",
+    0.2501
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3606
+   ]
+  ]
+ },
+ "DH-31.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 9,
+  "m_per_cell_median": 0.258,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 1.85,
+  "rooms": [
+   [
+    "bedroom2",
+    0.2083
+   ],
+   [
+    "bedroom3",
+    0.2352
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2782
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom1",
+    0.2021
+   ],
+   [
+    "bath1",
+    0.2576
+   ],
+   [
+    "bath2",
+    0.2576
+   ]
+  ]
+ },
+ "DH-32.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.266,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 1.85,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "bathroom2",
+    0.3213
+   ],
+   [
+    "kitchen",
+    0.254
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-33.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 12,
+  "m_per_cell_median": 0.393,
+  "m_per_cell_min": 0.2291,
+  "m_per_cell_max": 0.4977,
+  "max_over_min": 2.17,
+  "rooms": [
+   [
+    "bedroom1",
+    0.3266
+   ],
+   [
+    "dining",
+    0.3855
+   ],
+   [
+    "kitchen",
+    0.4452
+   ],
+   [
+    "family",
+    0.3997
+   ],
+   [
+    "bathroom1",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2291
+   ],
+   [
+    "garage",
+    0.4977
+   ],
+   [
+    "bathroom2",
+    0.2726
+   ],
+   [
+    "bedroom3",
+    0.4406
+   ],
+   [
+    "bedroom4",
+    0.4406
+   ],
+   [
+    "living",
+    0.4323
+   ],
+   [
+    "bedroom2",
+    0.3492
+   ]
+  ]
+ },
+ "DH-34.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 7,
+  "m_per_cell_median": 0.249,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3048,
+  "max_over_min": 1.56,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2489
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-35.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 9,
+  "m_per_cell_median": 0.356,
+  "m_per_cell_min": 0.2501,
+  "m_per_cell_max": 0.3855,
+  "max_over_min": 1.54,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "garage",
+    0.3855
+   ],
+   [
+    "living",
+    0.2501
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3606
+   ]
+  ]
+ },
+ "DH-36.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 15,
+  "m_per_cell_median": 0.275,
+  "m_per_cell_min": 0.1995,
+  "m_per_cell_max": 0.3796,
+  "max_over_min": 1.9,
+  "rooms": [
+   [
+    "garage",
+    0.3796
+   ],
+   [
+    "bedroom1",
+    0.264
+   ],
+   [
+    "halfbath1",
+    0.2576
+   ],
+   [
+    "bathroom1",
+    0.3733
+   ],
+   [
+    "stair",
+    0.1995
+   ],
+   [
+    "kitchen",
+    0.3048
+   ],
+   [
+    "living",
+    0.2213
+   ],
+   [
+    "dining",
+    0.352
+   ],
+   [
+    "bedroom2",
+    0.2496
+   ],
+   [
+    "bathroom2",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2304
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "bedroom4",
+    0.2883
+   ],
+   [
+    "bedroom3",
+    0.2753
+   ],
+   [
+    "den",
+    0.3432
+   ]
+  ]
+ },
+ "DH-37.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 13,
+  "m_per_cell_median": 0.273,
+  "m_per_cell_min": 0.2186,
+  "m_per_cell_max": 0.3569,
+  "max_over_min": 1.63,
+  "rooms": [
+   [
+    "bedroom2",
+    0.2983
+   ],
+   [
+    "bedroom3",
+    0.264
+   ],
+   [
+    "bedroom1",
+    0.281
+   ],
+   [
+    "hall",
+    0.2726
+   ],
+   [
+    "stair",
+    0.2186
+   ],
+   [
+    "bath1",
+    0.2794
+   ],
+   [
+    "bath2",
+    0.2339
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2664
+   ],
+   [
+    "garage",
+    0.3569
+   ],
+   [
+    "living",
+    0.2568
+   ],
+   [
+    "stair",
+    0.2186
+   ],
+   [
+    "halfbath1",
+    0.2726
+   ]
+  ]
+ },
+ "DH-38.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 7,
+  "m_per_cell_median": 0.249,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3048,
+  "max_over_min": 1.56,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2489
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-39.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.354,
+  "m_per_cell_min": 0.2501,
+  "m_per_cell_max": 0.3681,
+  "max_over_min": 1.47,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "living",
+    0.2501
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3606
+   ]
+  ]
+ },
+ "DH-4.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.264,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 1.85,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2489
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-40.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 15,
+  "m_per_cell_median": 0.275,
+  "m_per_cell_min": 0.1995,
+  "m_per_cell_max": 0.3733,
+  "max_over_min": 1.87,
+  "rooms": [
+   [
+    "garage",
+    0.3658
+   ],
+   [
+    "bedroom1",
+    0.264
+   ],
+   [
+    "halfbath1",
+    0.2576
+   ],
+   [
+    "bathroom1",
+    0.3733
+   ],
+   [
+    "stair",
+    0.1995
+   ],
+   [
+    "kitchen",
+    0.3048
+   ],
+   [
+    "living",
+    0.2143
+   ],
+   [
+    "dining",
+    0.3149
+   ],
+   [
+    "bedroom2",
+    0.2496
+   ],
+   [
+    "bathroom2",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2304
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "bedroom4",
+    0.2883
+   ],
+   [
+    "bedroom3",
+    0.2753
+   ],
+   [
+    "den",
+    0.3432
+   ]
+  ]
+ },
+ "DH-41.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 13,
+  "m_per_cell_median": 0.306,
+  "m_per_cell_min": 0.2489,
+  "m_per_cell_max": 0.3502,
+  "max_over_min": 1.41,
+  "rooms": [
+   [
+    "bedroom3",
+    0.3063
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.2489
+   ],
+   [
+    "den",
+    0.2975
+   ],
+   [
+    "kitchen",
+    0.3502
+   ],
+   [
+    "dining",
+    0.324
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.2875
+   ],
+   [
+    "bedroom1",
+    0.2975
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.3048
+   ],
+   [
+    "bathroom1",
+    0.2807
+   ],
+   [
+    "bedroom2",
+    0.3134
+   ]
+  ]
+ },
+ "DH-42.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 6,
+  "m_per_cell_median": 0.212,
+  "m_per_cell_min": 0.2021,
+  "m_per_cell_max": 0.2576,
+  "max_over_min": 1.27,
+  "rooms": [
+   [
+    "bedroom2",
+    0.2083
+   ],
+   [
+    "bedroom3",
+    0.2352
+   ],
+   [
+    "kitchen",
+    0.2125
+   ],
+   [
+    "living",
+    0.2119
+   ],
+   [
+    "bedroom1",
+    0.2021
+   ],
+   [
+    "bath1",
+    0.2576
+   ]
+  ]
+ },
+ "DH-43.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 16,
+  "m_per_cell_median": 0.313,
+  "m_per_cell_min": 0.2807,
+  "m_per_cell_max": 0.4502,
+  "max_over_min": 1.6,
+  "rooms": [
+   [
+    "bedroom3",
+    0.3134
+   ],
+   [
+    "bathroom2",
+    0.2807
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.3048
+   ],
+   [
+    "den",
+    0.2807
+   ],
+   [
+    "bedroom4",
+    0.3134
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.3502
+   ],
+   [
+    "dining",
+    0.324
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.2875
+   ],
+   [
+    "bedroom1",
+    0.2975
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.3048
+   ],
+   [
+    "bathroom1",
+    0.2807
+   ],
+   [
+    "bedroom2",
+    0.3134
+   ]
+  ]
+ },
+ "DH-44.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 10,
+  "m_per_cell_median": 0.217,
+  "m_per_cell_min": 0.17,
+  "m_per_cell_max": 0.2957,
+  "max_over_min": 1.74,
+  "rooms": [
+   [
+    "Bedroom2",
+    0.205
+   ],
+   [
+    "bathroom1",
+    0.2186
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "hallway",
+    0.1867
+   ],
+   [
+    "bedroom1",
+    0.1809
+   ],
+   [
+    "dining",
+    0.224
+   ],
+   [
+    "kitchen",
+    0.2178
+   ],
+   [
+    "garage",
+    0.2957
+   ],
+   [
+    "stair",
+    0.2527
+   ],
+   [
+    "living",
+    0.17
+   ]
+  ]
+ },
+ "DH-45.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 16,
+  "m_per_cell_median": 0.282,
+  "m_per_cell_min": 0.1995,
+  "m_per_cell_max": 0.3733,
+  "max_over_min": 1.87,
+  "rooms": [
+   [
+    "UFbasement",
+    0.3008
+   ],
+   [
+    "garage",
+    0.3658
+   ],
+   [
+    "bedroom1",
+    0.264
+   ],
+   [
+    "halfbath1",
+    0.2576
+   ],
+   [
+    "bathroom1",
+    0.3733
+   ],
+   [
+    "stair",
+    0.1995
+   ],
+   [
+    "kitchen",
+    0.3048
+   ],
+   [
+    "living",
+    0.2143
+   ],
+   [
+    "dining",
+    0.3149
+   ],
+   [
+    "bedroom2",
+    0.2496
+   ],
+   [
+    "bathroom2",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2304
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "bedroom4",
+    0.2883
+   ],
+   [
+    "bedroom3",
+    0.2753
+   ],
+   [
+    "den",
+    0.3432
+   ]
+  ]
+ },
+ "DH-46.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 6,
+  "m_per_cell_median": 0.201,
+  "m_per_cell_min": 0.1822,
+  "m_per_cell_max": 0.3353,
+  "max_over_min": 1.84,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.1822
+   ],
+   [
+    "kitchen",
+    0.2584
+   ],
+   [
+    "garage",
+    0.3353
+   ],
+   [
+    "living",
+    0.1865
+   ],
+   [
+    "bedroom2",
+    0.1932
+   ]
+  ]
+ },
+ "DH-47.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.264,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 1.85,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2489
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-48.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.246,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3048,
+  "max_over_min": 1.56,
+  "rooms": [
+   [
+    "bedroom2",
+    0.2083
+   ],
+   [
+    "bedroom3",
+    0.2352
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2782
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom1",
+    0.2021
+   ],
+   [
+    "bath1",
+    0.2576
+   ],
+   [
+    "bath2",
+    0.2576
+   ]
+  ]
+ },
+ "DH-49.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 10,
+  "m_per_cell_median": 0.213,
+  "m_per_cell_min": 0.1665,
+  "m_per_cell_max": 0.2527,
+  "max_over_min": 1.52,
+  "rooms": [
+   [
+    "Bedroom2",
+    0.224
+   ],
+   [
+    "bedroom3",
+    0.2109
+   ],
+   [
+    "hallway1",
+    0.167
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "bedroom1",
+    0.197
+   ],
+   [
+    "bathrooom1",
+    0.1665
+   ],
+   [
+    "dining",
+    0.224
+   ],
+   [
+    "kitchen",
+    0.2178
+   ],
+   [
+    "stair",
+    0.2527
+   ],
+   [
+    "living",
+    0.17
+   ]
+  ]
+ },
+ "DH-5.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 9,
+  "m_per_cell_median": 0.258,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 1.85,
+  "rooms": [
+   [
+    "bedroom2",
+    0.2083
+   ],
+   [
+    "bedroom3",
+    0.2352
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2782
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom1",
+    0.2021
+   ],
+   [
+    "bath1",
+    0.2576
+   ],
+   [
+    "bath2",
+    0.2576
+   ]
+  ]
+ },
+ "DH-50.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 12,
+  "m_per_cell_median": 0.231,
+  "m_per_cell_min": 0.2093,
+  "m_per_cell_max": 0.3197,
+  "max_over_min": 1.53,
+  "rooms": [
+   [
+    "bedroom3",
+    0.2389
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "bedroom2",
+    0.2281
+   ],
+   [
+    "kitchen",
+    0.2093
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.2333
+   ],
+   [
+    "den",
+    0.2709
+   ],
+   [
+    "bathroom1",
+    0.2231
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "bedroom1",
+    0.2155
+   ]
+  ]
+ },
+ "DH-51.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 16,
+  "m_per_cell_median": 0.369,
+  "m_per_cell_min": 0.2349,
+  "m_per_cell_max": 0.4502,
+  "max_over_min": 1.92,
+  "rooms": [
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.352
+   ],
+   [
+    "hall",
+    0.2536
+   ],
+   [
+    "halfbath1",
+    0.3129
+   ],
+   [
+    "family",
+    0.415
+   ],
+   [
+    "stair",
+    0.3691
+   ],
+   [
+    "living",
+    0.391
+   ],
+   [
+    "dining",
+    0.3763
+   ],
+   [
+    "bedroom4",
+    0.3424
+   ],
+   [
+    "bedroom3",
+    0.335
+   ],
+   [
+    "bathroom1",
+    0.3935
+   ],
+   [
+    "bathroom2",
+    0.4364
+   ],
+   [
+    "stair",
+    0.3691
+   ],
+   [
+    "bedroom1",
+    0.415
+   ],
+   [
+    "bedroom2",
+    0.3424
+   ],
+   [
+    "hall",
+    0.2349
+   ]
+  ]
+ },
+ "DH-52.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 17,
+  "m_per_cell_median": 0.369,
+  "m_per_cell_min": 0.2349,
+  "m_per_cell_max": 0.4502,
+  "max_over_min": 1.92,
+  "rooms": [
+   [
+    "UFbasement",
+    0.3599
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.352
+   ],
+   [
+    "hall",
+    0.2536
+   ],
+   [
+    "halfbath1",
+    0.3129
+   ],
+   [
+    "family",
+    0.415
+   ],
+   [
+    "stair",
+    0.3691
+   ],
+   [
+    "living",
+    0.391
+   ],
+   [
+    "dining",
+    0.3763
+   ],
+   [
+    "bedroom4",
+    0.3424
+   ],
+   [
+    "bedroom3",
+    0.335
+   ],
+   [
+    "bathroom1",
+    0.3935
+   ],
+   [
+    "bathroom2",
+    0.4364
+   ],
+   [
+    "stair",
+    0.3691
+   ],
+   [
+    "bedroom1",
+    0.415
+   ],
+   [
+    "bedroom2",
+    0.3424
+   ],
+   [
+    "hall",
+    0.2349
+   ]
+  ]
+ },
+ "DH-53.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.354,
+  "m_per_cell_min": 0.2501,
+  "m_per_cell_max": 0.3681,
+  "max_over_min": 1.47,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "living",
+    0.2501
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3606
+   ]
+  ]
+ },
+ "DH-54.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 6,
+  "m_per_cell_median": 0.221,
+  "m_per_cell_min": 0.2083,
+  "m_per_cell_max": 0.3048,
+  "max_over_min": 1.46,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2103
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2975
+   ],
+   [
+    "living",
+    0.2171
+   ],
+   [
+    "bedroom2",
+    0.2259
+   ]
+  ]
+ },
+ "DH-55.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.266,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 1.85,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "bathroom2",
+    0.3213
+   ],
+   [
+    "kitchen",
+    0.254
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-56.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 12,
+  "m_per_cell_median": 0.231,
+  "m_per_cell_min": 0.2093,
+  "m_per_cell_max": 0.3197,
+  "max_over_min": 1.53,
+  "rooms": [
+   [
+    "bedroom3",
+    0.2389
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "bedroom2",
+    0.2281
+   ],
+   [
+    "kitchen",
+    0.2093
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.2333
+   ],
+   [
+    "den",
+    0.2709
+   ],
+   [
+    "bathroom1",
+    0.2231
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "bedroom1",
+    0.2155
+   ]
+  ]
+ },
+ "DH-57.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 10,
+  "m_per_cell_median": 0.347,
+  "m_per_cell_min": 0.2277,
+  "m_per_cell_max": 0.3855,
+  "max_over_min": 1.69,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "garage",
+    0.3855
+   ],
+   [
+    "living",
+    0.2277
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3339
+   ],
+   [
+    "Den",
+    0.3408
+   ]
+  ]
+ },
+ "DH-58.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 16,
+  "m_per_cell_median": 0.317,
+  "m_per_cell_min": 0.2807,
+  "m_per_cell_max": 0.4502,
+  "max_over_min": 1.6,
+  "rooms": [
+   [
+    "bedroom3",
+    0.3063
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.4311
+   ],
+   [
+    "bathroom2",
+    0.2807
+   ],
+   [
+    "den",
+    0.3134
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.3502
+   ],
+   [
+    "dining",
+    0.324
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "halfbath1",
+    0.355
+   ],
+   [
+    "living",
+    0.2875
+   ],
+   [
+    "bedroom1",
+    0.2975
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.3048
+   ],
+   [
+    "bathroom1",
+    0.2807
+   ],
+   [
+    "bedroom2",
+    0.3134
+   ]
+  ]
+ },
+ "DH-59.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 17,
+  "m_per_cell_median": 0.373,
+  "m_per_cell_min": 0.3197,
+  "m_per_cell_max": 0.5008,
+  "max_over_min": 1.57,
+  "rooms": [
+   [
+    "bedroom4",
+    0.3502
+   ],
+   [
+    "familyroom",
+    0.4171
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "bathroom2",
+    0.3197
+   ],
+   [
+    "den",
+    0.48
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.3733
+   ],
+   [
+    "dining",
+    0.5008
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.3707
+   ],
+   [
+    "halfbath1",
+    0.4311
+   ],
+   [
+    "bedroom1",
+    0.3733
+   ],
+   [
+    "bedroom2",
+    0.5008
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.352
+   ],
+   [
+    "bathroom1",
+    0.4977
+   ],
+   [
+    "bedroom3",
+    0.3388
+   ]
+  ]
+ },
+ "DH-6.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 13,
+  "m_per_cell_median": 0.233,
+  "m_per_cell_min": 0.2093,
+  "m_per_cell_max": 0.4127,
+  "max_over_min": 1.97,
+  "rooms": [
+   [
+    "bedroom3",
+    0.2389
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "bedroom2",
+    0.2281
+   ],
+   [
+    "garage",
+    0.4127
+   ],
+   [
+    "kitchen",
+    0.2093
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.2333
+   ],
+   [
+    "den",
+    0.2709
+   ],
+   [
+    "bathroom1",
+    0.2231
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "bedroom1",
+    0.2155
+   ]
+  ]
+ },
+ "DH-60.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 9,
+  "m_per_cell_median": 0.249,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 1.85,
+  "rooms": [
+   [
+    "basement",
+    0.213
+   ],
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2489
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-61.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 6,
+  "m_per_cell_median": 0.201,
+  "m_per_cell_min": 0.1822,
+  "m_per_cell_max": 0.2584,
+  "max_over_min": 1.42,
+  "rooms": [
+   [
+    "basement",
+    0.213
+   ],
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.1822
+   ],
+   [
+    "kitchen",
+    0.2584
+   ],
+   [
+    "living",
+    0.1865
+   ],
+   [
+    "bedroom2",
+    0.1932
+   ]
+  ]
+ },
+ "DH-62.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 17,
+  "m_per_cell_median": 0.373,
+  "m_per_cell_min": 0.3197,
+  "m_per_cell_max": 0.5008,
+  "max_over_min": 1.57,
+  "rooms": [
+   [
+    "bedroom4",
+    0.3502
+   ],
+   [
+    "familyroom",
+    0.4171
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "bathroom2",
+    0.3197
+   ],
+   [
+    "den",
+    0.48
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.3733
+   ],
+   [
+    "dining",
+    0.5008
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.3707
+   ],
+   [
+    "halfbath1",
+    0.4311
+   ],
+   [
+    "bedroom1",
+    0.3733
+   ],
+   [
+    "bedroom2",
+    0.5008
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "hall",
+    0.352
+   ],
+   [
+    "bathroom1",
+    0.4977
+   ],
+   [
+    "bedroom3",
+    0.3388
+   ]
+  ]
+ },
+ "DH-63.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 13,
+  "m_per_cell_median": 0.223,
+  "m_per_cell_min": 0.1754,
+  "m_per_cell_max": 0.4328,
+  "max_over_min": 2.47,
+  "rooms": [
+   [
+    "UFbsmt",
+    0.2304
+   ],
+   [
+    "garage",
+    0.4328
+   ],
+   [
+    "kitchen",
+    0.2385
+   ],
+   [
+    "living",
+    0.1754
+   ],
+   [
+    "halfbath1",
+    0.2576
+   ],
+   [
+    "stair",
+    0.1995
+   ],
+   [
+    "dining",
+    0.2385
+   ],
+   [
+    "bedroom1",
+    0.2231
+   ],
+   [
+    "bath1",
+    0.255
+   ],
+   [
+    "hall",
+    0.1995
+   ],
+   [
+    "stair",
+    0.1995
+   ],
+   [
+    "bedroom2",
+    0.2141
+   ],
+   [
+    "bedroom3",
+    0.2032
+   ]
+  ]
+ },
+ "DH-64.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 9,
+  "m_per_cell_median": 0.356,
+  "m_per_cell_min": 0.2501,
+  "m_per_cell_max": 0.3855,
+  "max_over_min": 1.54,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "garage",
+    0.3855
+   ],
+   [
+    "living",
+    0.2501
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3606
+   ]
+  ]
+ },
+ "DH-65.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 7,
+  "m_per_cell_median": 0.226,
+  "m_per_cell_min": 0.2083,
+  "m_per_cell_max": 0.3048,
+  "max_over_min": 1.46,
+  "rooms": [
+   [
+    "basement",
+    0.2372
+   ],
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2103
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2975
+   ],
+   [
+    "living",
+    0.2171
+   ],
+   [
+    "bedroom2",
+    0.2259
+   ]
+  ]
+ },
+ "DH-66.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.345,
+  "m_per_cell_min": 0.2501,
+  "m_per_cell_max": 0.3855,
+  "max_over_min": 1.54,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3802
+   ],
+   [
+    "dining",
+    0.3292
+   ],
+   [
+    "kitchen",
+    0.3692
+   ],
+   [
+    "garage",
+    0.3855
+   ],
+   [
+    "living",
+    0.2501
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3606
+   ]
+  ]
+ },
+ "DH-67.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.264,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 1.85,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2489
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-68.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 12,
+  "m_per_cell_median": 0.231,
+  "m_per_cell_min": 0.2093,
+  "m_per_cell_max": 0.3197,
+  "max_over_min": 1.53,
+  "rooms": [
+   [
+    "bedroom3",
+    0.2389
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "bedroom2",
+    0.2281
+   ],
+   [
+    "kitchen",
+    0.2093
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.2333
+   ],
+   [
+    "den",
+    0.2709
+   ],
+   [
+    "bathroom1",
+    0.2231
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "bedroom1",
+    0.2155
+   ]
+  ]
+ },
+ "DH-69.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 17,
+  "m_per_cell_median": 0.369,
+  "m_per_cell_min": 0.2349,
+  "m_per_cell_max": 0.4502,
+  "max_over_min": 1.92,
+  "rooms": [
+   [
+    "UFbasement",
+    0.3599
+   ],
+   [
+    "garage",
+    0.4502
+   ],
+   [
+    "kitchen",
+    0.352
+   ],
+   [
+    "hall",
+    0.2536
+   ],
+   [
+    "halfbath1",
+    0.3129
+   ],
+   [
+    "family",
+    0.415
+   ],
+   [
+    "stair",
+    0.3691
+   ],
+   [
+    "living",
+    0.391
+   ],
+   [
+    "dining",
+    0.3763
+   ],
+   [
+    "bedroom4",
+    0.3424
+   ],
+   [
+    "bedroom3",
+    0.335
+   ],
+   [
+    "bathroom1",
+    0.3935
+   ],
+   [
+    "bathroom2",
+    0.4364
+   ],
+   [
+    "stair",
+    0.3691
+   ],
+   [
+    "bedroom1",
+    0.415
+   ],
+   [
+    "bedroom2",
+    0.3424
+   ],
+   [
+    "hall",
+    0.2349
+   ]
+  ]
+ },
+ "DH-7.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 13,
+  "m_per_cell_median": 0.266,
+  "m_per_cell_min": 0.2186,
+  "m_per_cell_max": 0.3691,
+  "max_over_min": 1.69,
+  "rooms": [
+   [
+    "bedroom2",
+    0.3165
+   ],
+   [
+    "bedroom3",
+    0.264
+   ],
+   [
+    "hall",
+    0.2537
+   ],
+   [
+    "stair",
+    0.2186
+   ],
+   [
+    "bedroom1",
+    0.3445
+   ],
+   [
+    "Den",
+    0.3369
+   ],
+   [
+    "bath2",
+    0.259
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2664
+   ],
+   [
+    "garage",
+    0.3569
+   ],
+   [
+    "living",
+    0.2445
+   ],
+   [
+    "stair",
+    0.2186
+   ],
+   [
+    "bath1",
+    0.3691
+   ]
+  ]
+ },
+ "DH-70.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 5,
+  "m_per_cell_median": 0.193,
+  "m_per_cell_min": 0.1822,
+  "m_per_cell_max": 0.2584,
+  "max_over_min": 1.42,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.1822
+   ],
+   [
+    "kitchen",
+    0.2584
+   ],
+   [
+    "living",
+    0.1865
+   ],
+   [
+    "bedroom2",
+    0.1932
+   ]
+  ]
+ },
+ "DH-71.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 13,
+  "m_per_cell_median": 0.208,
+  "m_per_cell_min": 0.1754,
+  "m_per_cell_max": 0.4328,
+  "max_over_min": 2.47,
+  "rooms": [
+   [
+    "garage",
+    0.4328
+   ],
+   [
+    "kitchen",
+    0.2385
+   ],
+   [
+    "living",
+    0.1754
+   ],
+   [
+    "halfbath1",
+    0.2576
+   ],
+   [
+    "stair",
+    0.1995
+   ],
+   [
+    "dining",
+    0.2385
+   ],
+   [
+    "bedroom1",
+    0.2084
+   ],
+   [
+    "bath1",
+    0.2576
+   ],
+   [
+    "hall",
+    0.1995
+   ],
+   [
+    "stair",
+    0.1995
+   ],
+   [
+    "bedroom2",
+    0.2077
+   ],
+   [
+    "bedroom3",
+    0.2032
+   ],
+   [
+    "bath2",
+    0.2361
+   ]
+  ]
+ },
+ "DH-72.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 11,
+  "m_per_cell_median": 0.341,
+  "m_per_cell_min": 0.2385,
+  "m_per_cell_max": 0.3855,
+  "max_over_min": 1.62,
+  "rooms": [
+   [
+    "basement",
+    0.3079
+   ],
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "garage",
+    0.3855
+   ],
+   [
+    "living",
+    0.2385
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3339
+   ],
+   [
+    "Den",
+    0.3408
+   ]
+  ]
+ },
+ "DH-73.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 14,
+  "m_per_cell_median": 0.219,
+  "m_per_cell_min": 0.1754,
+  "m_per_cell_max": 0.4328,
+  "max_over_min": 2.47,
+  "rooms": [
+   [
+    "UFbasement",
+    0.2304
+   ],
+   [
+    "garage",
+    0.4328
+   ],
+   [
+    "kitchen",
+    0.2385
+   ],
+   [
+    "living",
+    0.1754
+   ],
+   [
+    "halfbath1",
+    0.2576
+   ],
+   [
+    "stair",
+    0.1995
+   ],
+   [
+    "dining",
+    0.2385
+   ],
+   [
+    "bedroom1",
+    0.2084
+   ],
+   [
+    "bath1",
+    0.2576
+   ],
+   [
+    "hall",
+    0.1995
+   ],
+   [
+    "stair",
+    0.1995
+   ],
+   [
+    "bedroom2",
+    0.2077
+   ],
+   [
+    "bedroom3",
+    0.2032
+   ],
+   [
+    "den",
+    0.2361
+   ]
+  ]
+ },
+ "DH-74.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 14,
+  "m_per_cell_median": 0.387,
+  "m_per_cell_min": 0.2291,
+  "m_per_cell_max": 0.4977,
+  "max_over_min": 2.17,
+  "rooms": [
+   [
+    "UFbasement",
+    0.3804
+   ],
+   [
+    "bedroom1",
+    0.3266
+   ],
+   [
+    "dining",
+    0.3855
+   ],
+   [
+    "kitchen",
+    0.4452
+   ],
+   [
+    "family",
+    0.3997
+   ],
+   [
+    "bathroom1",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2291
+   ],
+   [
+    "garage",
+    0.4977
+   ],
+   [
+    "bathroom2",
+    0.2726
+   ],
+   [
+    "bedroom3",
+    0.4406
+   ],
+   [
+    "den",
+    0.4759
+   ],
+   [
+    "living",
+    0.4323
+   ],
+   [
+    "bedroom2",
+    0.3492
+   ],
+   [
+    "halfbath1",
+    0.3885
+   ]
+  ]
+ },
+ "DH-75.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 15,
+  "m_per_cell_median": 0.433,
+  "m_per_cell_min": 0.2469,
+  "m_per_cell_max": 0.6368,
+  "max_over_min": 2.58,
+  "rooms": [
+   [
+    "halfbath1",
+    0.4329
+   ],
+   [
+    "bathroom2",
+    0.4633
+   ],
+   [
+    "stairdown",
+    0.4939
+   ],
+   [
+    "hall",
+    0.4311
+   ],
+   [
+    "bedroom4",
+    0.4136
+   ],
+   [
+    "garage",
+    0.6368
+   ],
+   [
+    "kitchen",
+    0.5232
+   ],
+   [
+    "dining",
+    0.5112
+   ],
+   [
+    "living",
+    0.5173
+   ],
+   [
+    "stairup",
+    0.2469
+   ],
+   [
+    "bedroom1",
+    0.4161
+   ],
+   [
+    "bathroom1",
+    0.4191
+   ],
+   [
+    "hall2",
+    0.4311
+   ],
+   [
+    "bedroom3",
+    0.4598
+   ],
+   [
+    "bedroom2",
+    0.4183
+   ]
+  ]
+ },
+ "DH-76.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 11,
+  "m_per_cell_median": 0.258,
+  "m_per_cell_min": 0.1742,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 2.08,
+  "rooms": [
+   [
+    "basement",
+    0.2372
+   ],
+   [
+    "bedroom2",
+    0.1901
+   ],
+   [
+    "bedroom3",
+    0.2352
+   ],
+   [
+    "dining",
+    0.2918
+   ],
+   [
+    "kitchen",
+    0.2951
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1742
+   ],
+   [
+    "bedroom1",
+    0.189
+   ],
+   [
+    "bath1",
+    0.2576
+   ],
+   [
+    "bath2",
+    0.2576
+   ],
+   [
+    "halfbath_1",
+    0.2782
+   ]
+  ]
+ },
+ "DH-77.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 15,
+  "m_per_cell_median": 0.46,
+  "m_per_cell_min": 0.2469,
+  "m_per_cell_max": 0.6368,
+  "max_over_min": 2.58,
+  "rooms": [
+   [
+    "UFbasement",
+    0.3796
+   ],
+   [
+    "halfbath1",
+    0.5302
+   ],
+   [
+    "stairdown",
+    0.4939
+   ],
+   [
+    "family",
+    0.4036
+   ],
+   [
+    "garage",
+    0.6368
+   ],
+   [
+    "kitchen",
+    0.5232
+   ],
+   [
+    "dining",
+    0.5112
+   ],
+   [
+    "living",
+    0.5173
+   ],
+   [
+    "stairup",
+    0.2469
+   ],
+   [
+    "bathroom2",
+    0.5537
+   ],
+   [
+    "bedroom1",
+    0.4196
+   ],
+   [
+    "hall2",
+    0.4311
+   ],
+   [
+    "bathroom1",
+    0.4417
+   ],
+   [
+    "bedroom3",
+    0.4598
+   ],
+   [
+    "bedroom2",
+    0.4183
+   ]
+  ]
+ },
+ "DH-78.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.264,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 1.85,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2083
+   ],
+   [
+    "bath1",
+    0.2782
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2489
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom2",
+    0.2197
+   ],
+   [
+    "bedroom3",
+    0.2822
+   ]
+  ]
+ },
+ "DH-79.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 8,
+  "m_per_cell_median": 0.354,
+  "m_per_cell_min": 0.2501,
+  "m_per_cell_max": 0.3681,
+  "max_over_min": 1.47,
+  "rooms": [
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "living",
+    0.2501
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3606
+   ]
+  ]
+ },
+ "DH-8.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 9,
+  "m_per_cell_median": 0.258,
+  "m_per_cell_min": 0.1955,
+  "m_per_cell_max": 0.3622,
+  "max_over_min": 1.85,
+  "rooms": [
+   [
+    "bedroom2",
+    0.2083
+   ],
+   [
+    "bedroom3",
+    0.2352
+   ],
+   [
+    "dining",
+    0.3048
+   ],
+   [
+    "kitchen",
+    0.2782
+   ],
+   [
+    "garage",
+    0.3622
+   ],
+   [
+    "living",
+    0.1955
+   ],
+   [
+    "bedroom1",
+    0.2021
+   ],
+   [
+    "bath1",
+    0.2576
+   ],
+   [
+    "bath2",
+    0.2576
+   ]
+  ]
+ },
+ "DH-80.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 10,
+  "m_per_cell_median": 0.337,
+  "m_per_cell_min": 0.2385,
+  "m_per_cell_max": 0.3681,
+  "max_over_min": 1.54,
+  "rooms": [
+   [
+    "basement",
+    0.3079
+   ],
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "living",
+    0.2385
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3339
+   ],
+   [
+    "Den",
+    0.3408
+   ]
+  ]
+ },
+ "DH-81.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 13,
+  "m_per_cell_median": 0.262,
+  "m_per_cell_min": 0.1995,
+  "m_per_cell_max": 0.4065,
+  "max_over_min": 2.04,
+  "rooms": [
+   [
+    "UFbasement",
+    0.3008
+   ],
+   [
+    "bedroom1",
+    0.2822
+   ],
+   [
+    "halfbath1",
+    0.2576
+   ],
+   [
+    "stair",
+    0.1995
+   ],
+   [
+    "kitchen",
+    0.3048
+   ],
+   [
+    "living",
+    0.2291
+   ],
+   [
+    "dining",
+    0.4065
+   ],
+   [
+    "bedroom2",
+    0.2618
+   ],
+   [
+    "bathroom2",
+    0.2851
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "hallway",
+    0.2489
+   ],
+   [
+    "bedroom4",
+    0.2696
+   ],
+   [
+    "bedroom3",
+    0.2462
+   ]
+  ]
+ },
+ "DH-82.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 10,
+  "m_per_cell_median": 0.354,
+  "m_per_cell_min": 0.2501,
+  "m_per_cell_max": 0.3855,
+  "max_over_min": 1.54,
+  "rooms": [
+   [
+    "basement",
+    0.3079
+   ],
+   [
+    "bedroom1",
+    0.2649
+   ],
+   [
+    "bath1",
+    0.3556
+   ],
+   [
+    "bath2",
+    0.3556
+   ],
+   [
+    "dining",
+    0.3681
+   ],
+   [
+    "kitchen",
+    0.3528
+   ],
+   [
+    "garage",
+    0.3855
+   ],
+   [
+    "living",
+    0.2501
+   ],
+   [
+    "bedroom2",
+    0.2599
+   ],
+   [
+    "bedroom3",
+    0.3606
+   ]
+  ]
+ },
+ "DH-83.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 10,
+  "m_per_cell_median": 0.213,
+  "m_per_cell_min": 0.1665,
+  "m_per_cell_max": 0.2527,
+  "max_over_min": 1.52,
+  "rooms": [
+   [
+    "Bedroom2",
+    0.224
+   ],
+   [
+    "bedroom3",
+    0.2109
+   ],
+   [
+    "hallway1",
+    0.167
+   ],
+   [
+    "stair",
+    0.2155
+   ],
+   [
+    "bedroom1",
+    0.197
+   ],
+   [
+    "bathrooom1",
+    0.1665
+   ],
+   [
+    "dining",
+    0.224
+   ],
+   [
+    "kitchen",
+    0.2178
+   ],
+   [
+    "stair",
+    0.2527
+   ],
+   [
+    "living",
+    0.17
+   ]
+  ]
+ },
+ "DH-9.prj": {
+  "version": "ContamW 2.4a 0",
+  "n_rooms_drawn": 13,
+  "m_per_cell_median": 0.233,
+  "m_per_cell_min": 0.2093,
+  "m_per_cell_max": 0.4127,
+  "max_over_min": 1.97,
+  "rooms": [
+   [
+    "bedroom3",
+    0.2389
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "bedroom2",
+    0.2281
+   ],
+   [
+    "garage",
+    0.4127
+   ],
+   [
+    "kitchen",
+    0.2093
+   ],
+   [
+    "stair",
+    0.3197
+   ],
+   [
+    "living",
+    0.2333
+   ],
+   [
+    "den",
+    0.2709
+   ],
+   [
+    "bathroom1",
+    0.2231
+   ],
+   [
+    "hall",
+    0.2155
+   ],
+   [
+    "stair",
+    0.3048
+   ],
+   [
+    "bedroom1",
+    0.2155
+   ]
+  ]
+ }
+}

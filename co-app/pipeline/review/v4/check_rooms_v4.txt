@@ -1,0 +1,87 @@
+/tmp/rooms_v4.parquet: 1152807 rows, 50000 cases, 30 features
+targets: ['y_peak_ppm', 'y_mean_ppm', 'y_peak_ppm_cautious', 'y_mean_ppm_cautious']
+NaN 0  inf 0  negative targets 0  mean>peak 0
+feature ranges (min / median / max):
+                               min      50%       max
+f_gen_dist_house_m           0.900    4.243    20.000
+f_gen_dist_room_m            0.900   10.909    52.714
+f_gen_downwind_room         -1.000    0.000     1.000
+f_gen_crosswind_room_m       0.000    7.739    50.373
+f_exhaust_toward_room       -1.000    0.000     1.000
+f_room_area_m2               1.368   16.719   481.637
+f_room_volume_m3             3.094   42.109  1362.823
+f_room_floor_z_m            -2.926    0.000     2.926
+f_room_ext_wall_len_m        0.000    7.010    79.047
+f_room_faces_gen            -1.000    0.191     1.000
+f_room_wind_into_wall       -1.000    0.619     1.000
+f_room_open_win_area_m2      0.000    0.000     6.259
+f_house_n_open_win           0.000    1.000     6.000
+f_house_open_win_area_m2     0.000    0.363     6.259
+f_gen_dist_open_win_m        0.904   16.176    50.000
+f_wind_speed_ms              0.000    1.724     9.999
+f_temp_diff_c                0.001    5.406    31.811
+f_leak_factor                0.600    1.300     2.000
+f_house_volume_m3           66.901  513.164  2206.357
+f_house_n_rooms              1.000    9.000    15.000
+f_house_height_m             2.194    4.748     5.851
+f_house_ext_wall_len_m      16.905   68.894   186.066
+f_plume_room_max_ppm         0.000    1.422  5172.573
+f_plume_room_mean_ppm        0.000    0.794  2406.657
+f_plume_room_windward_ppm    0.000    0.598  2704.350
+f_plume_room_win_ppm         0.000    0.000  3267.041
+f_plume_house_max_ppm        0.000   27.850  5172.573
+f_plume_house_mean_ppm       0.000    5.875   382.971
+f_plume_house_windward_ppm   0.000    2.558  1061.643
+f_plume_openwin_flux         0.000    0.044  2885.715
+Spearman correlation of each feature with y_peak_ppm (strongest first):
+f_plume_house_windward_ppm    0.693
+f_plume_house_max_ppm         0.623
+f_plume_house_mean_ppm        0.577
+f_plume_room_windward_ppm     0.550
+f_plume_room_max_ppm          0.529
+f_plume_room_mean_ppm         0.523
+f_gen_dist_room_m            -0.430
+f_wind_speed_ms              -0.410
+f_gen_crosswind_room_m       -0.385
+f_gen_dist_house_m           -0.370
+f_gen_downwind_room           0.318
+f_plume_openwin_flux          0.240
+f_gen_dist_open_win_m        -0.162
+f_temp_diff_c                 0.157
+f_room_faces_gen              0.106
+f_room_ext_wall_len_m         0.086
+f_room_volume_m3              0.068
+f_room_area_m2                0.067
+f_plume_room_win_ppm          0.065
+f_house_height_m              0.057
+f_house_volume_m3            -0.046
+f_house_n_rooms              -0.045
+f_house_open_win_area_m2     -0.030
+f_room_open_win_area_m2       0.029
+f_house_n_open_win           -0.029
+f_room_wind_into_wall        -0.021
+f_leak_factor                 0.008
+f_house_ext_wall_len_m       -0.007
+f_exhaust_toward_room         0.007
+f_room_floor_z_m              0.000
+median room peak by generator->room distance: {Interval(0, 2, closed='right'): 16.49, Interval(2, 4, closed='right'): 11.05, Interval(4, 8, closed='right'): 4.3, Interval(8, 16, closed='right'): 1.05, Interval(16, 60, closed='right'): 0.07}
+rows per base house: {'DH-A_(1)_23.prj': 138960, 'DH-A_(2)_23.prj': 172938, 'DH-B_(1)_23.prj': 201587, 'DH-B_(2)_23.prj': 269869, 'DH-C_(1)_23.prj': 247413, 'MH-A_(1)_23.prj': 122040}
+median room peak cautious by generator->room distance: {Interval(0, 2, closed='right'): 9.48, Interval(2, 4, closed='right'): 6.07, Interval(4, 8, closed='right'): 2.44, Interval(8, 16, closed='right'): 0.58, Interval(16, 60, closed='right'): 0.05}
+== merge augmentation
+rows by merge kind: {'partial': 547411, 'none': 533331, 'whole': 37427, 'per_floor': 34638}
+room lists: 190204 (3.80 per case)
+n_rooms_visible == rows in the list == f_house_n_rooms: True
+room lists by n_rooms_visible: {1: 37427, 2: 16784, 3: 15041, 4: 11914, 5: 11576, 6: 11877, 7: 17504, 8: 14914, 9: 6606, 10: 13122, 11: 11158, 12: 2992, 13: 9645, 14: 1310, 15: 8334}
+rows by f_house_n_rooms: {1: 37427, 2: 33568, 3: 45123, 4: 47656, 5: 57880, 6: 71262, 7: 122528, 8: 119312, 9: 59454, 10: 131220, 11: 122738, 12: 35904, 13: 125385, 14: 18340, 15: 125010}
+unmerged lists have n_rooms_true rooms: True
+worst-room y_peak_ppm: largest |merged - unmerged| over 190204 room lists = 0
+worst-room y_peak_ppm_cautious: largest |merged - unmerged| over 190204 room lists = 0
+worst-room y_peak_ppm_upper: largest |merged - unmerged| over 190204 room lists = 0
+y_mean_ppm <= y_peak_ppm in every row: True
+y_mean_ppm_cautious <= y_peak_ppm_cautious in every row: True
+y_mean_ppm_upper <= y_peak_ppm_upper in every row: True
+upper = max(central, cautious) in every row: True
+merged rooms: 248959 rows; members per merged room: median 4, max 15
+house volume (m3) by merge kind, min/median: {'none': {'min': 76.7, 'median': 502.8}, 'partial': {'min': 73.5, 'median': 544.1}, 'per_floor': {'min': 123.8, 'median': 508.1}, 'whole': {'min': 66.9, 'median': 411.1}}
+house ext wall (m) by merge kind, min/median: {'none': {'min': 24.5, 'median': 66.4}, 'partial': {'min': 23.2, 'median': 73.3}, 'per_floor': {'min': 33.6, 'median': 84.8}, 'whole': {'min': 16.9, 'median': 40.1}}
+

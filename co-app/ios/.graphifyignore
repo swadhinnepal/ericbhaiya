@@ -1,0 +1,6 @@
+# Graphify: map only the live app code (code-only, no AI)
+backup-pre-heme/
+parity/
+*.zip
+GenSpot/Resources/
+graphify-out/

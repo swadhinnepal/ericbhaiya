@@ -1,0 +1,43 @@
+{
+ "scheme": "B",
+ "folds": {
+  "0": {
+   "m9": 44.96171653293324,
+   "n_calib_spots": 2396,
+   "allowed_misses": 2,
+   "n_inner_spots": 40000
+  },
+  "1": {
+   "m9": 60.5313288073382,
+   "n_calib_spots": 2368,
+   "allowed_misses": 2,
+   "n_inner_spots": 40000
+  },
+  "2": {
+   "m9": 57.39402664579722,
+   "n_calib_spots": 2350,
+   "allowed_misses": 2,
+   "n_inner_spots": 40000
+  },
+  "3": {
+   "m9": 57.56741597092445,
+   "n_calib_spots": 2371,
+   "allowed_misses": 2,
+   "n_inner_spots": 40000
+  },
+  "4": {
+   "m9": 57.92089005893281,
+   "n_calib_spots": 2383,
+   "allowed_misses": 2,
+   "n_inner_spots": 40000
+  }
+ },
+ "fold_sizes": [
+  230281,
+  229674,
+  231011,
+  230592,
+  231249
+ ],
+ "runtime_s": 163.5350217819214
+}

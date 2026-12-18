@@ -1,0 +1,149 @@
+{
+ "no_policy": {
+  "green_ge70": 0,
+  "green_ge9": 3,
+  "green_lt9": 6999,
+  "per_house_green_ge9": {
+   "DH-A_(1)_23.prj": 1,
+   "DH-A_(2)_23.prj": 0,
+   "DH-B_(1)_23.prj": 0,
+   "DH-B_(2)_23.prj": 0,
+   "DH-C_(1)_23.prj": 2,
+   "MH-A_(1)_23.prj": 0
+  },
+  "per_house_green_lt9": {
+   "DH-A_(1)_23.prj": 1302,
+   "DH-A_(2)_23.prj": 1221,
+   "DH-B_(1)_23.prj": 1181,
+   "DH-B_(2)_23.prj": 1006,
+   "DH-C_(1)_23.prj": 1064,
+   "MH-A_(1)_23.prj": 1225
+  },
+  "allversions_green_ge9": 16
+ },
+ "policy": {
+  "green_ge70": 0,
+  "green_ge9": 1,
+  "green_lt9": 4761,
+  "per_house_green_ge9": {
+   "DH-A_(1)_23.prj": 1,
+   "DH-A_(2)_23.prj": 0,
+   "DH-B_(1)_23.prj": 0,
+   "DH-B_(2)_23.prj": 0,
+   "DH-C_(1)_23.prj": 0,
+   "MH-A_(1)_23.prj": 0
+  },
+  "per_house_green_lt9": {
+   "DH-A_(1)_23.prj": 1302,
+   "DH-A_(2)_23.prj": 1214,
+   "DH-B_(1)_23.prj": 1147,
+   "DH-B_(2)_23.prj": 0,
+   "DH-C_(1)_23.prj": 0,
+   "MH-A_(1)_23.prj": 1098
+  },
+  "allversions_green_ge9": 7
+ },
+ "blocked_share_per_house_unmerged": {
+  "DH-A_(1)_23.prj": 0.0,
+  "DH-A_(2)_23.prj": 0.006,
+  "DH-B_(1)_23.prj": 0.025,
+  "DH-B_(2)_23.prj": 1.0,
+  "DH-C_(1)_23.prj": 1.0,
+  "MH-A_(1)_23.prj": 0.096
+ },
+ "dist_conformal_alpha_0.0005": {
+  "cuts": [
+   16.57,
+   16.57,
+   16.34,
+   16.3,
+   16.61,
+   16.61
+  ],
+  "ok_lt9": 3093,
+  "ok_ge9": 12,
+  "ok_ge70": 0
+ },
+ "dist_conformal_alpha_0.001": {
+  "cuts": [
+   15.76,
+   15.45,
+   15.39,
+   14.92,
+   15.76,
+   15.76
+  ],
+  "ok_lt9": 4107,
+  "ok_ge9": 19,
+  "ok_ge70": 0
+ },
+ "dist_conformal_alpha_0.002": {
+  "cuts": [
+   14.15,
+   14.09,
+   14.0,
+   13.72,
+   14.07,
+   14.09
+  ],
+  "ok_lt9": 5696,
+  "ok_ge9": 45,
+  "ok_ge70": 0
+ },
+ "dist_conformal_alpha_0.005": {
+  "cuts": [
+   12.46,
+   12.41,
+   12.35,
+   12.03,
+   12.35,
+   12.39
+  ],
+  "ok_lt9": 7681,
+  "ok_ge9": 112,
+  "ok_ge70": 0
+ },
+ "d_max": 19.999886364754794,
+ "n_unmerged_d_gt_18.92": 895,
+ "green_d_range": [
+  6.100152492086463,
+  13.23496827745323
+ ],
+ "the_green_ge9_spot": [
+  {
+   "key": "0|6536",
+   "house": "DH-A_(1)_23.prj",
+   "d": 7.196083000673799,
+   "y_peak_ppm": 17.021255655147442,
+   "y_peak_ppm_upper": 17.021255655147442,
+   "p_outer": 0.12445794597382524
+  }
+ ],
+ "farthest_ge9_spots": [
+  {
+   "house": "DH-B_(2)_23.prj",
+   "d": 16.87304295475798,
+   "y_peak_ppm_upper": 11.4138240931491
+  },
+  {
+   "house": "DH-B_(2)_23.prj",
+   "d": 17.08051250033495,
+   "y_peak_ppm_upper": 9.984874022539715
+  },
+  {
+   "house": "DH-B_(1)_23.prj",
+   "d": 17.843026111032902,
+   "y_peak_ppm_upper": 11.651944316830663
+  },
+  {
+   "house": "DH-A_(1)_23.prj",
+   "d": 18.6729030222035,
+   "y_peak_ppm_upper": 9.693791594986529
+  },
+  {
+   "house": "DH-B_(2)_23.prj",
+   "d": 18.92262451340233,
+   "y_peak_ppm_upper": 10.319970801186129
+  }
+ ]
+}

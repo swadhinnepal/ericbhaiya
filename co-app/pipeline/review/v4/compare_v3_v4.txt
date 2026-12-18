@@ -1,0 +1,6 @@
+v3 vs v4 sweep, cases with <= 3 open and wind >= 0.1 m/s (the conditions both cover)
+orig              n 10000 /  7994 | median ACH 0.375 / 0.392 | median max-room peak 5.16 / 4.55 ppm | p90 112.9 / 108.2 | cautious median 3.64 / 3.10
+v3 stretch range  n 40000 /  9349 | median ACH 0.380 / 0.406 | median max-room peak 4.87 / 4.63 ppm | p90 113.1 / 102.3 | cautious median 3.22 / 3.35
+(orig: same physics, so differences are sampling noise and the different window mix; stretch range: v4 also scales attic/crawl/garage leaks and storey heights)
+v4 only: median house ACH by plan-area factor sx*sy: {Interval(0.3, 0.45, closed='right'): 0.885, Interval(0.45, 0.64, closed='right'): 0.744, Interval(0.64, 0.8, closed='right'): 0.645, Interval(0.8, 1.0, closed='right'): 0.517, Interval(1.0, 1.25, closed='right'): 0.476, Interval(1.25, 1.57, closed='right'): 0.462}
+v4 only: median max-room peak by plan-area factor: {Interval(0.3, 0.45, closed='right'): 5.04, Interval(0.45, 0.64, closed='right'): 4.99, Interval(0.64, 0.8, closed='right'): 5.0, Interval(0.8, 1.0, closed='right'): 4.95, Interval(1.0, 1.25, closed='right'): 5.02, Interval(1.25, 1.57, closed='right'): 4.76}

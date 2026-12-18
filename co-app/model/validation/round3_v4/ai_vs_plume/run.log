@@ -1,0 +1,12 @@
+inner done 32s
+DH-A_(1)_23.prj P1 -> f_plume_house_windward_ppm 34s
+DH-A_(2)_23.prj P1 -> f_plume_house_windward_ppm 36s
+DH-B_(1)_23.prj P1 -> f_plume_house_windward_ppm 37s
+DH-B_(2)_23.prj P1 -> f_plume_house_windward_ppm 39s
+DH-C_(1)_23.prj P1 -> f_plume_house_windward_ppm 41s
+MH-A_(1)_23.prj P1 -> f_plume_house_windward_ppm 43s
+AI spot pred vs saved blind predictions: max rel diff 0.0
+accuracy done 50s
+AI level match vs saved 1.0 1.0
+AI level match vs saved 0.15 1.0
+done 54.99019455909729

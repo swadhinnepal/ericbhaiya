@@ -1,0 +1,74 @@
+[
+ {
+  "case_id": 0,
+  "house": "DH-B_(1)_23.prj",
+  "distance_m": 7.418,
+  "same_house": true,
+  "max_peak_copy": 13.089290757251296,
+  "max_peak_shipped": 13.089290757251296,
+  "max_rel_diff_rooms": 0.0
+ },
+ {
+  "case_id": 1,
+  "house": "DH-C_(1)_23.prj",
+  "distance_m": 14.007,
+  "same_house": true,
+  "max_peak_copy": 5.891463545536909,
+  "max_peak_shipped": 5.891463545536909,
+  "max_rel_diff_rooms": 0.0
+ },
+ {
+  "case_id": 777,
+  "house": "MH-A_(1)_23.prj",
+  "distance_m": 17.087,
+  "same_house": true,
+  "max_peak_copy": 0.20223146644409284,
+  "max_peak_shipped": 0.20223146644409284,
+  "max_rel_diff_rooms": 0.0
+ },
+ {
+  "case_id": 4242,
+  "house": "DH-A_(1)_23.prj",
+  "distance_m": 2.268,
+  "same_house": true,
+  "max_peak_copy": 3.555356528891907,
+  "max_peak_shipped": 3.555356528891907,
+  "max_rel_diff_rooms": 0.0
+ },
+ {
+  "case_id": 12345,
+  "house": "DH-B_(1)_23.prj",
+  "distance_m": 2.672,
+  "same_house": true,
+  "max_peak_copy": 23.490811510734623,
+  "max_peak_shipped": 23.490811510734623,
+  "max_rel_diff_rooms": 0.0
+ },
+ {
+  "case_id": 23456,
+  "house": "DH-B_(2)_23.prj",
+  "distance_m": 1.778,
+  "same_house": true,
+  "max_peak_copy": 311.76428722491306,
+  "max_peak_shipped": 311.76428722491306,
+  "max_rel_diff_rooms": 0.0
+ },
+ {
+  "case_id": 34567,
+  "house": "DH-C_(1)_23.prj",
+  "distance_m": 4.19,
+  "same_house": true,
+  "max_peak_copy": 57.68232029008491,
+  "max_peak_shipped": 57.68232029008491,
+  "max_rel_diff_rooms": 0.0
+ },
+ {
+  "case_id": 49999,
+  "house": "DH-A_(2)_23.prj",
+  "distance_m": 5.228,
+  "same_house": true,
+  "max_peak_copy": 8.50330841645604,
+  "max_peak_shipped": 8.50330841645604,
+  "max_rel_diff_rooms": 0.0
+ }
+]

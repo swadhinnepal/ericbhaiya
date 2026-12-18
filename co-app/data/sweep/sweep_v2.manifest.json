@@ -1,0 +1,141 @@
+{
+ "file": "sweep_v2.parquet",
+ "n_cases": 50000,
+ "n_ok": 50000,
+ "n_failed": 0,
+ "seed": 2,
+ "sampling": "Latin hypercube (stdlib random), log-spaced where noted",
+ "houses": [
+  "DH-A_(1)_23.prj",
+  "DH-A_(2)_23.prj",
+  "DH-B_(1)_23.prj",
+  "DH-B_(2)_23.prj",
+  "DH-C_(1)_23.prj",
+  "MH-A_(1)_23.prj"
+ ],
+ "exhaust_options": [
+  "toward",
+  "away",
+  "side",
+  "random"
+ ],
+ "n_windows_options": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "ranges": {
+  "distance_m": [
+   0.9,
+   20.0,
+   "log"
+  ],
+  "angle_deg": [
+   0.0,
+   360.0,
+   "lin"
+  ],
+  "wind_speed": [
+   0.5,
+   10.0,
+   "log"
+  ],
+  "wind_speed_calm": [
+   0.1,
+   0.5,
+   "log"
+  ],
+  "calm_fraction": 0.15,
+  "wind_dir": [
+   0.0,
+   360.0,
+   "lin"
+  ],
+  "temp_c": [
+   -10.0,
+   35.0,
+   "lin"
+  ],
+  "leak_factor": [
+   0.6,
+   2.0,
+   "lin"
+  ],
+  "n_open_probs": [
+   0.35,
+   0.35,
+   0.2,
+   0.1
+  ],
+  "window_width_m": [
+   0.4,
+   1.2,
+   "lin"
+  ],
+  "window_open_height_m": [
+   0.1,
+   0.6,
+   "lin"
+  ],
+  "door_fraction": 0.2,
+  "door_width_m": 0.9,
+  "door_height_m": 2.0,
+  "door_open": [
+   0.2,
+   1.0,
+   "lin"
+  ],
+  "door_centre_m": 1.0,
+  "stretch": [
+   0.8,
+   1.25,
+   "log"
+  ],
+  "ceil_f": [
+   0.9,
+   1.2,
+   "lin"
+  ],
+  "wall_sigma": 0.35,
+  "orig_fraction": 0.2
+ },
+ "indoor_temp_c": 20.0,
+ "emission_kg_h": 1.0,
+ "hours": 8,
+ "time_step_min": 5,
+ "units": {
+  "room_*_ppm": "ppm (1 ppm = 1.145 mg/m3)",
+  "op_outdoor_co_mgm3": "mg/m3"
+ },
+ "plume_scale": 1.0,
+ "plume_params": {
+  "jet_len": 1.0,
+  "u_min": 0.3,
+  "u_frac": 0.6,
+  "sig0": 0.5,
+  "sigth_a": 0.2,
+  "sigth_b": 0.4,
+  "sigz_a": 0.5,
+  "h_eff": 0.6,
+  "k_pool": 0.01,
+  "k_pool_u": 1.574,
+  "wall_gain": 15.26,
+  "ww_frac": 0.447,
+  "ang_pow": 2.0,
+  "shield": 0.15,
+  "cavity": 0.25,
+  "lw_cav": 45.0,
+  "lw_pow": 8.0,
+  "ww_pow": 4.0
+ },
+ "code_version_sha1": "817e0bb57c50",
+ "contamx": "contamxpy 0.0.9 / ContamX 3.4.1",
+ "python": "3.13.18",
+ "workers": 4,
+ "wall_time_s": 417.7,
+ "mean_run_s_per_case_per_worker": 0.0329,
+ "created": "2026-12-15 08:50:54",
+ "columns_note": "One row per case. room_* lists are aligned with room_names. op_* lists have one entry per outside opening (leaks, vents, doors and the added open windows); op_downwindness = cos(angle between the wind's travel direction and generator->opening), +1 straight downwind. op_wind_into_wall = +1 wind blows straight at that wall. op_wall_faces_gen = +1 wall faces the generator.",
+ "augmentation_note": "Each case runs on a VARIANT of one of the 6 NIST houses (columns mirror, rot90, sx, sy, ceil_f, wall_sigma, variant_seed; wall_leak_mult_json = the random leakage multiplier of each (zone, wall facing)). Variants are NOT new houses: use base_house to hold out all variants of a house in validation. Positions (gen_x, gen_y, op_x, op_y) are in the variant's own frame. mirror/rot90 are exact symmetries (no new physics)."
+}

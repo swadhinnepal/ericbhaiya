@@ -1,0 +1,6 @@
+# Round 4 status
+- 22:47 UTC: PREREGISTRATION.md written (held-out AH-B). Next: build combined table, nested leave-one-family-out.
+- 22:53 UTC: training table built (/tmp/r4/data/rooms_r4_train.parquet, 2,025,443 rows, 90,000 cases, 10 houses, sha256 59a4c9d4...). Party walls checked (counted as outside walls in features, as in the app). Nested leave-one-family-out running (21 fits, ~20 s each). 3.0 files archived to model/validation/round3_v4/shipped_3.0/ (sha256 checked).
+- 23:02 UTC: dev LOFO done (0 GREEN >= 70 everywhere) BUT detached RED catch at >= 70 ppm drops 96.7 % -> 90.1 % when townhouses are added (diag_weight.csv). AMENDMENT 1 in PREREGISTRATION.md: 3.0 stays shipped; 4.0 candidate built in candidate_4.0/ only; AH-B still scored once for the record. Next: final candidate fit + export + AH-B scoring.
+- 23:06 UTC: final candidate fit (deterministic), exported (parity 0 mismatches / 4.8e-6), parity_cases refilled, AH-B scored once: pass (0 green >= 9 / >= 70) but >= 70 RED 93.7 % vs 3.0's 98.0 %. RESULTS.md written. 3.0 stays shipped; candidate in candidate_4.0/. Remaining: model/RESULTS.md headline, RESUME.md.
+- 23:07 UTC: DONE. model/RESULTS.md headline + RESUME.md updated; model/ unchanged (3.0).

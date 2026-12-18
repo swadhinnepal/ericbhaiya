@@ -1,0 +1,77 @@
+spots 229956 loaded in 5s
+candidate spots 36370 cases 9877 turns [-41.25, -33.0, -24.75, -16.5, -11.25, -8.25, -5.625, 5.625, 8.25, 11.25, 16.5, 24.75, 33.0, 41.25]
+turned rows 2903376 51s
+/mnt/project-files/co-app/model/validation/frozen_house/scripts/frozen_rates_eval.py:180: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  v['+band_north%g' % e] = np.where((base == 'GREEN') & ~s['band%g_ok_%g' % (e, q)].values, 'YELLOW', base)
+/mnt/project-files/co-app/model/validation/frozen_house/scripts/frozen_rates_eval.py:183: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  v['+house_blocks+band_north%g' % e] = np.where((hb == 'GREEN') & ~s['band%g_ok_%g' % (e, q)].values, 'YELLOW', hb)
+/mnt/project-files/co-app/model/validation/frozen_house/scripts/frozen_rates_eval.py:186: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+  v['+named_basement_only+band_north30'] = np.where((tb == 'GREEN') & ~s['band30_ok_%g' % q].values, 'YELLOW', tb)
+q3|merge0|shipping_rule {'<9': [31125, 6905, 20163, 4057], '9-70': [14063, 9285, 4778, 0], '>=70': [14812, 14224, 588, 0]} green% 0.0676 ge9 0 ge70 0
+q3|merge0|+band_north0 {'<9': [31125, 6905, 21311, 2909], '9-70': [14063, 9285, 4778, 0], '>=70': [14812, 14224, 588, 0]} green% 0.0485 ge9 0 ge70 0
+q3|merge0|+band_north30 {'<9': [31125, 6905, 22962, 1258], '9-70': [14063, 9285, 4778, 0], '>=70': [14812, 14224, 588, 0]} green% 0.021 ge9 0 ge70 0
+q3|merge0|+house_blocks {'<9': [31125, 6905, 23477, 743], '9-70': [14063, 9285, 4778, 0], '>=70': [14812, 14224, 588, 0]} green% 0.0124 ge9 0 ge70 0
+q3|merge0|+house_blocks+band_north0 {'<9': [31125, 6905, 23660, 560], '9-70': [14063, 9285, 4778, 0], '>=70': [14812, 14224, 588, 0]} green% 0.0093 ge9 0 ge70 0
+q3|merge0|+house_blocks+band_north30 {'<9': [31125, 6905, 23972, 248], '9-70': [14063, 9285, 4778, 0], '>=70': [14812, 14224, 588, 0]} green% 0.0041 ge9 0 ge70 0
+q3|merge0|+named_basement_only+band_north30 {'<9': [31125, 6905, 23101, 1119], '9-70': [14063, 9285, 4778, 0], '>=70': [14812, 14224, 588, 0]} green% 0.0186 ge9 0 ge70 0
+q1.5|merge0|shipping_rule {'<9': [36391, 7285, 23684, 5422], '9-70': [12797, 7729, 5068, 0], '>=70': [10812, 10434, 378, 0]} green% 0.0904 ge9 0 ge70 0
+q1.5|merge0|+band_north0 {'<9': [36391, 7285, 25092, 4014], '9-70': [12797, 7729, 5068, 0], '>=70': [10812, 10434, 378, 0]} green% 0.0669 ge9 0 ge70 0
+q1.5|merge0|+band_north30 {'<9': [36391, 7285, 27362, 1744], '9-70': [12797, 7729, 5068, 0], '>=70': [10812, 10434, 378, 0]} green% 0.0291 ge9 0 ge70 0
+q1.5|merge0|+house_blocks {'<9': [36391, 7285, 28025, 1081], '9-70': [12797, 7729, 5068, 0], '>=70': [10812, 10434, 378, 0]} green% 0.018 ge9 0 ge70 0
+q1.5|merge0|+house_blocks+band_north0 {'<9': [36391, 7285, 28305, 801], '9-70': [12797, 7729, 5068, 0], '>=70': [10812, 10434, 378, 0]} green% 0.0134 ge9 0 ge70 0
+q1.5|merge0|+house_blocks+band_north30 {'<9': [36391, 7285, 28759, 347], '9-70': [12797, 7729, 5068, 0], '>=70': [10812, 10434, 378, 0]} green% 0.0058 ge9 0 ge70 0
+q1.5|merge0|+named_basement_only+band_north30 {'<9': [36391, 7285, 27594, 1512], '9-70': [12797, 7729, 5068, 0], '>=70': [10812, 10434, 378, 0]} green% 0.0252 ge9 0 ge70 0
+q1|merge0|shipping_rule {'<9': [39264, 7328, 24717, 7219], '9-70': [12163, 7265, 4896, 2], '>=70': [8573, 8308, 265, 0]} green% 0.1203 ge9 2 ge70 0
+q1|merge0|+band_north0 {'<9': [39264, 7328, 26177, 5759], '9-70': [12163, 7265, 4896, 2], '>=70': [8573, 8308, 265, 0]} green% 0.096 ge9 2 ge70 0
+q1|merge0|+band_north30 {'<9': [39264, 7328, 28875, 3061], '9-70': [12163, 7265, 4897, 1], '>=70': [8573, 8308, 265, 0]} green% 0.051 ge9 1 ge70 0
+q1|merge0|+house_blocks {'<9': [39264, 7328, 30412, 1524], '9-70': [12163, 7265, 4898, 0], '>=70': [8573, 8308, 265, 0]} green% 0.0254 ge9 0 ge70 0
+q1|merge0|+house_blocks+band_north0 {'<9': [39264, 7328, 30706, 1230], '9-70': [12163, 7265, 4898, 0], '>=70': [8573, 8308, 265, 0]} green% 0.0205 ge9 0 ge70 0
+q1|merge0|+house_blocks+band_north30 {'<9': [39264, 7328, 31286, 650], '9-70': [12163, 7265, 4898, 0], '>=70': [8573, 8308, 265, 0]} green% 0.0108 ge9 0 ge70 0
+q1|merge0|+named_basement_only+band_north30 {'<9': [39264, 7328, 29332, 2604], '9-70': [12163, 7265, 4898, 0], '>=70': [8573, 8308, 265, 0]} green% 0.0434 ge9 0 ge70 0
+q0.45|merge0|shipping_rule {'<9': [44239, 6922, 29843, 7474], '9-70': [11236, 7081, 4154, 1], '>=70': [4525, 4394, 131, 0]} green% 0.1246 ge9 1 ge70 0
+q0.45|merge0|+band_north0 {'<9': [44239, 6922, 31339, 5978], '9-70': [11236, 7081, 4154, 1], '>=70': [4525, 4394, 131, 0]} green% 0.0997 ge9 1 ge70 0
+q0.45|merge0|+band_north30 {'<9': [44239, 6922, 34057, 3260], '9-70': [11236, 7081, 4154, 1], '>=70': [4525, 4394, 131, 0]} green% 0.0544 ge9 1 ge70 0
+q0.45|merge0|+house_blocks {'<9': [44239, 6922, 35745, 1572], '9-70': [11236, 7081, 4155, 0], '>=70': [4525, 4394, 131, 0]} green% 0.0262 ge9 0 ge70 0
+q0.45|merge0|+house_blocks+band_north0 {'<9': [44239, 6922, 36039, 1278], '9-70': [11236, 7081, 4155, 0], '>=70': [4525, 4394, 131, 0]} green% 0.0213 ge9 0 ge70 0
+q0.45|merge0|+house_blocks+band_north30 {'<9': [44239, 6922, 36618, 699], '9-70': [11236, 7081, 4155, 0], '>=70': [4525, 4394, 131, 0]} green% 0.0117 ge9 0 ge70 0
+q0.45|merge0|+named_basement_only+band_north30 {'<9': [44239, 6922, 34545, 2772], '9-70': [11236, 7081, 4155, 0], '>=70': [4525, 4394, 131, 0]} green% 0.0462 ge9 0 ge70 0
+q0.225|merge0|shipping_rule {'<9': [48336, 6223, 33356, 8757], '9-70': [9886, 6595, 3291, 0], '>=70': [1778, 1714, 64, 0]} green% 0.1459 ge9 0 ge70 0
+q0.225|merge0|+band_north0 {'<9': [48336, 6223, 34875, 7238], '9-70': [9886, 6595, 3291, 0], '>=70': [1778, 1714, 64, 0]} green% 0.1206 ge9 0 ge70 0
+q0.225|merge0|+band_north30 {'<9': [48336, 6223, 37789, 4324], '9-70': [9886, 6595, 3291, 0], '>=70': [1778, 1714, 64, 0]} green% 0.0721 ge9 0 ge70 0
+q0.225|merge0|+house_blocks {'<9': [48336, 6223, 40215, 1898], '9-70': [9886, 6595, 3291, 0], '>=70': [1778, 1714, 64, 0]} green% 0.0316 ge9 0 ge70 0
+q0.225|merge0|+house_blocks+band_north0 {'<9': [48336, 6223, 40552, 1561], '9-70': [9886, 6595, 3291, 0], '>=70': [1778, 1714, 64, 0]} green% 0.026 ge9 0 ge70 0
+q0.225|merge0|+house_blocks+band_north30 {'<9': [48336, 6223, 41166, 947], '9-70': [9886, 6595, 3291, 0], '>=70': [1778, 1714, 64, 0]} green% 0.0158 ge9 0 ge70 0
+q0.225|merge0|+named_basement_only+band_north30 {'<9': [48336, 6223, 38455, 3658], '9-70': [9886, 6595, 3291, 0], '>=70': [1778, 1714, 64, 0]} green% 0.061 ge9 0 ge70 0
+q0.15|merge0|shipping_rule {'<9': [50597, 5670, 35449, 9478], '9-70': [8606, 5772, 2834, 0], '>=70': [797, 767, 30, 0]} green% 0.158 ge9 0 ge70 0
+q0.15|merge0|+band_north0 {'<9': [50597, 5670, 36941, 7986], '9-70': [8606, 5772, 2834, 0], '>=70': [797, 767, 30, 0]} green% 0.1331 ge9 0 ge70 0
+q0.15|merge0|+band_north30 {'<9': [50597, 5670, 39942, 4985], '9-70': [8606, 5772, 2834, 0], '>=70': [797, 767, 30, 0]} green% 0.0831 ge9 0 ge70 0
+q0.15|merge0|+house_blocks {'<9': [50597, 5670, 42866, 2061], '9-70': [8606, 5772, 2834, 0], '>=70': [797, 767, 30, 0]} green% 0.0343 ge9 0 ge70 0
+q0.15|merge0|+house_blocks+band_north0 {'<9': [50597, 5670, 43179, 1748], '9-70': [8606, 5772, 2834, 0], '>=70': [797, 767, 30, 0]} green% 0.0291 ge9 0 ge70 0
+q0.15|merge0|+house_blocks+band_north30 {'<9': [50597, 5670, 43832, 1095], '9-70': [8606, 5772, 2834, 0], '>=70': [797, 767, 30, 0]} green% 0.0182 ge9 0 ge70 0
+q0.15|merge0|+named_basement_only+band_north30 {'<9': [50597, 5670, 40758, 4169], '9-70': [8606, 5772, 2834, 0], '>=70': [797, 767, 30, 0]} green% 0.0695 ge9 0 ge70 0
+{
+ "merge0": {
+  "basement": 40000,
+  "gt13_rooms": 0,
+  "by_house": {
+   "AH-A_(1)_23.prj": 1.0,
+   "AH-A_(2)_23.prj": 0.0,
+   "AH-B_(1)_23.prj": 1.0,
+   "AH-B_(2)_23.prj": 1.0,
+   "AH-C_(1)_23.prj": 0.0,
+   "AH-C_(2)_23.prj": 1.0
+  }
+ },
+ "all_merges": {
+  "basement": 153230,
+  "gt13_rooms": 0,
+  "by_house": {
+   "AH-A_(1)_23.prj": 1.0,
+   "AH-A_(2)_23.prj": 0.0,
+   "AH-B_(1)_23.prj": 1.0,
+   "AH-B_(2)_23.prj": 1.0,
+   "AH-C_(1)_23.prj": 0.0,
+   "AH-C_(2)_23.prj": 1.0
+  }
+ }
+}

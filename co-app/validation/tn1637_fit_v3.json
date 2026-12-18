@@ -1,0 +1,228 @@
+{
+ "mode": "fit-central",
+ "target_study": "NIST TN 1637 (MH-A_(1))",
+ "loss": 0.034965631195181424,
+ "evaluations": 133,
+ "fit_keys": {
+  "wall_gain": [
+   0.0,
+   40.0
+  ],
+  "ww_frac": [
+   0.05,
+   3.0
+  ],
+  "k_pool": [
+   0.01,
+   3.0
+  ],
+  "k_pool_u": [
+   0.01,
+   3.0
+  ],
+  "sigz_a": [
+   0.05,
+   0.5
+  ],
+  "jet_len": [
+   0.3,
+   3.0
+  ]
+ },
+ "constants_at_bounds": [
+  "k_pool at lower bound 0.01",
+  "jet_len at lower bound 0.3"
+ ],
+ "lw_cav_from": "TN 1637 Fig 6 shading",
+ "seconds": 23.8,
+ "created": "2026-12-15 10:36:17",
+ "rms_log_tn1637_fitted": 0.18699099228353602,
+ "rms_log_tn1666_DH-B_(2)": 1.8248942526754588,
+ "rms_log_tn1666_DH-C_(1)": 1.9593701744178822,
+ "tn1637_worst_under_factor": 1.6325152377501155,
+ "targets": [
+  {
+   "case": "S1  0.9m upwind, exhaust toward",
+   "nist_mgm3": 142,
+   "weight": 1.0,
+   "source": "text",
+   "ours_mgm3": 151.2
+  },
+  {
+   "case": "S2  0.9m upwind, exhaust away",
+   "nist_mgm3": 134,
+   "weight": 1.0,
+   "source": "text",
+   "ours_mgm3": 142.57
+  },
+  {
+   "case": "S5  4.6m upwind",
+   "nist_mgm3": 21,
+   "weight": 1.0,
+   "source": "text (also given as 27)",
+   "ours_mgm3": 21.52
+  },
+  {
+   "case": "Fig7 0.9m upwind, 0.05 m2 window",
+   "nist_mgm3": 129,
+   "weight": 0.5,
+   "source": "Fig 7",
+   "ours_mgm3": 152.68
+  },
+  {
+   "case": "Fig7 4.6m upwind, 0.05 m2 window",
+   "nist_mgm3": 19,
+   "weight": 0.5,
+   "source": "Fig 7",
+   "ours_mgm3": 21.63
+  },
+  {
+   "case": "Fig7 7.6m upwind",
+   "nist_mgm3": 3,
+   "weight": 0.5,
+   "source": "Fig 7",
+   "ours_mgm3": 5.41
+  },
+  {
+   "case": "Fig7 0.9m downwind",
+   "nist_mgm3": 0,
+   "weight": 0.3,
+   "source": "text: small, window all outflow",
+   "ours_mgm3": 0.0
+  },
+  {
+   "case": "Fig7 4.6m downwind",
+   "nist_mgm3": 0,
+   "weight": 0.3,
+   "source": "text: small, window all outflow",
+   "ours_mgm3": 0.0
+  },
+  {
+   "case": "Fig8 0.9m, 1 m/s",
+   "nist_mgm3": 695,
+   "weight": 0.5,
+   "source": "Fig 8",
+   "ours_mgm3": 693.48
+  },
+  {
+   "case": "Fig8 0.9m, 1 m/s, dT=-20C",
+   "nist_mgm3": 715,
+   "weight": 1.0,
+   "source": "text",
+   "ours_mgm3": 593.3
+  },
+  {
+   "case": "Fig8 0.9m, 1 m/s, dT=+10C",
+   "nist_mgm3": 15,
+   "weight": 0.0,
+   "source": "Fig 8",
+   "ours_mgm3": 671.26
+  },
+  {
+   "case": "Fig8 0.9m, 10 m/s",
+   "nist_mgm3": 75,
+   "weight": 0.5,
+   "source": "Fig 8",
+   "ours_mgm3": 76.58
+  },
+  {
+   "case": "Fig8 4.6m, 1 m/s",
+   "nist_mgm3": 85,
+   "weight": 0.5,
+   "source": "Fig 8",
+   "ours_mgm3": 69.26
+  },
+  {
+   "case": "Fig8 4.6m, 1 m/s, dT=-20C",
+   "nist_mgm3": 89,
+   "weight": 1.0,
+   "source": "text",
+   "ours_mgm3": 97.51
+  },
+  {
+   "case": "Fig8 4.6m, 10 m/s",
+   "nist_mgm3": 20,
+   "weight": 0.5,
+   "source": "Fig 8",
+   "ours_mgm3": 11.86
+  },
+  {
+   "case": "Fig8 7.6m, 1 m/s",
+   "nist_mgm3": 12,
+   "weight": 0.25,
+   "source": "Fig 8 (set-up ambiguous)",
+   "ours_mgm3": 14.98
+  },
+  {
+   "case": "Fig8 7.6m, 10 m/s",
+   "nist_mgm3": 3,
+   "weight": 0.25,
+   "source": "Fig 8 (set-up ambiguous)",
+   "ours_mgm3": 3.09
+  },
+  {
+   "case": "Fig8 0.9m, 1 m/s, wind 30deg off",
+   "nist_mgm3": 3,
+   "weight": 0.0,
+   "source": "Fig 8",
+   "ours_mgm3": 446.4
+  },
+  {
+   "case": "Fig8 0.9m, 10 m/s, wind 30deg off",
+   "nist_mgm3": 3,
+   "weight": 0.0,
+   "source": "Fig 8",
+   "ours_mgm3": 48.24
+  },
+  {
+   "case": "Fig8 4.6m, 1 m/s, wind 30deg off",
+   "nist_mgm3": 3,
+   "weight": 0.0,
+   "source": "Fig 8",
+   "ours_mgm3": 47.81
+  }
+ ],
+ "params": {
+  "jet_len": 0.3065946285816883,
+  "u_min": 0.3,
+  "u_frac": 0.6,
+  "sig0": 0.5,
+  "sigth_a": 0.2,
+  "sigth_b": 0.4,
+  "sigz_a": 0.0873211500552129,
+  "h_eff": 0.6,
+  "buoy_f13": 0.0,
+  "k_pool": 0.01036213591090413,
+  "k_pool_u": 1.8535320898284213,
+  "wall_gain": 29.420432912744463,
+  "ww_frac": 0.4423795882636217,
+  "ang_pow": 2.0,
+  "shield": 0.15,
+  "cavity": 0.25,
+  "lw_cav": 45.0,
+  "lw_pow": 8.0,
+  "ww_pow": 4.0
+ },
+ "fit_history": "Nelder-Mead from 2 starts (round-1 constants -> loss 0.0500; hand estimate -> 0.0356), then a restart from the best point (--polish) -> 0.0350. evaluations/seconds above are for the last restart only.",
+ "params_in_plume_py": {
+  "jet_len": 0.3066,
+  "u_min": 0.3,
+  "u_frac": 0.6,
+  "sig0": 0.5,
+  "sigth_a": 0.2,
+  "sigth_b": 0.4,
+  "sigz_a": 0.0873,
+  "h_eff": 0.6,
+  "buoy_f13": 0.0,
+  "k_pool": 0.0104,
+  "k_pool_u": 1.8535,
+  "wall_gain": 29.4204,
+  "ww_frac": 0.4424,
+  "ang_pow": 2.0,
+  "shield": 0.15,
+  "cavity": 0.25,
+  "lw_cav": 45.0,
+  "lw_pow": 8.0,
+  "ww_pow": 4.0
+ }
+}

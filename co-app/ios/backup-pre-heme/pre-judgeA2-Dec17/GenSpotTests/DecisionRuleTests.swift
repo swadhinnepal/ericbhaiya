@@ -1,0 +1,683 @@
+import XCTest
+import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
+@testable import GenSpot
+
+// DecisionRuleTests.swift
+//
+// Checks Heme's safety decision rule with plain logic only (no Core ML model needed):
+//   - CoreMLPredictor.spotLevel: the three levels (High risk / Warning / Lower risk) and their edges
+//   - SafetyRules: the fixed numbers, and that no shown sentence uses the word "safe"
+//   - Prediction.cappedAtWarning: takes every Lower risk away, changes nothing else
+//   - SpotHeat.bestSpot: BEST SPOT is only ever a green square, never within 20 ft of the house
+//   - CoreMLPredictor.otherHours: the other forecast hours, each kind once
+//   - PredictionRecord: a placeholder answer never reads back as Lower risk
+//   - GeneratorType: emission rates and storage keys
+// Set-up: same as FeatureParityTests.swift (add this file to the GenSpotTests target, press Cmd-U).
+
+final class DecisionRuleTests: XCTestCase {
+
+    // MARK: - Helpers
+
+    /// Calm weather, well inside the wind range the model was trained on.
+    private let calm = Weather(windSpeed: 3, windFromDegrees: 270, outdoorTempC: 5)
+
+    /// A test m9 of 1, so "worst x m9 < 9" is just "worst < 9".
+    private func level(ppm: Double, distance: Double, wind: Double = 3, m9: Double = 1,
+                       inRange: Bool = true) -> RiskLevel {
+        let w = Weather(windSpeed: wind, windFromDegrees: 270, outdoorTempC: 5)
+        return CoreMLPredictor.spotLevel(worstPPM: ppm, distanceToOutline: distance, weather: w,
+                                         m9: m9, featuresInRange: inRange)
+    }
+
+    /// The m9 values the shipped model uses (judge's retest, Dec 17 2026). Here only as test inputs.
+    private let m9Conventional = 67.774
+    private let m9LowCO = 132.271
+
+    /// The demo house's outline runs from x = -7.5 to 7.5 m (y = -4.9 to 4.9 m). A point straight
+    /// east of it at y = 0 is `metres` from the outline.
+    private func eastOfDemo(_ metres: Double) -> CGPoint {
+        CGPoint(x: 7.5 + metres, y: 0)
+    }
+
+    /// True when `text` has "safe" as a whole word (any case). "safety" does not count.
+    private func hasWordSafe(_ text: String) -> Bool {
+        text.range(of: "\\bsafe\\b", options: [.regularExpression, .caseInsensitive]) != nil
+    }
+
+    // MARK: - spotLevel: High risk (red)
+
+    func testUnderThreeFeetIsHighRiskWhateverThePPM() {
+        let ppms: [Double] = [0.0, 0.001, 5, 8.999, 9, 1_000, .nan, .infinity, -.infinity]
+        for ppm in ppms {
+            for d in [0.0, 0.3, 0.9, 0.9143] {
+                XCTAssertEqual(level(ppm: ppm, distance: d), RiskLevel.higher, "ppm \(ppm), \(d) m")
+                XCTAssertEqual(level(ppm: ppm, distance: d, m9: m9Conventional, inRange: false),
+                               RiskLevel.higher, "ppm \(ppm), \(d) m, out of range")
+            }
+        }
+    }
+
+    func testThreeFootBoundaryIsExactly0_9144() {
+        XCTAssertEqual(level(ppm: 0, distance: 0.9143), RiskLevel.higher)
+        // At 0.9144 m the 3 ft rule no longer applies; still inside 20 ft, so Warning, never green.
+        XCTAssertEqual(level(ppm: 0, distance: 0.9144), RiskLevel.cantTell)
+        XCTAssertEqual(level(ppm: 0, distance: SafetyRules.minDistanceMeters.nextDown), RiskLevel.higher)
+        XCTAssertEqual(level(ppm: 0, distance: SafetyRules.minDistanceMeters), RiskLevel.cantTell)
+    }
+
+    func testNinePPMOrMoreIsHighRisk() {
+        for d in [0.9144, 3, 6.0, SafetyRules.cpscFloorMeters, 10, 18] {
+            XCTAssertEqual(level(ppm: 9.0, distance: d), RiskLevel.higher, "\(d) m")
+            XCTAssertEqual(level(ppm: 9.0001, distance: d), RiskLevel.higher, "\(d) m")
+            XCTAssertEqual(level(ppm: 500, distance: d), RiskLevel.higher, "\(d) m")
+            // Out of the training range or too windy can only block green, never a High risk.
+            XCTAssertEqual(level(ppm: 9.0, distance: d, inRange: false), RiskLevel.higher, "\(d) m")
+            XCTAssertEqual(level(ppm: 9.0, distance: d, wind: 25), RiskLevel.higher, "\(d) m")
+        }
+    }
+
+    func testJustUnderNinePPMIsNotHighRisk() {
+        XCTAssertNotEqual(level(ppm: 8.999, distance: 10), RiskLevel.higher)
+        XCTAssertNotEqual(level(ppm: 8.999, distance: 3), RiskLevel.higher)
+        // m9 x 8.999 is far over 9, so this is a Warning, not green.
+        XCTAssertEqual(level(ppm: 8.999, distance: 10, m9: m9Conventional), RiskLevel.cantTell)
+        // With m9 = 1 (test only) 8.999 < 9: green at 10 m.
+        XCTAssertEqual(level(ppm: 8.999, distance: 10, m9: 1), RiskLevel.lower)
+    }
+
+    // MARK: - spotLevel: never green inside 20 ft
+
+    func testNeverGreenInsideTwentyFeetEvenAtZeroPPM() {
+        let floor = SafetyRules.cpscFloorMeters
+        for d in [0.0, 0.9144, 1, 3, 5, 6.0, 6.0959, floor - 0.001, floor.nextDown] {
+            for ppm in [0.0, 1e-9, 0.01] {
+                for m9 in [1.0, m9Conventional, m9LowCO] {
+                    XCTAssertNotEqual(level(ppm: ppm, distance: d, m9: m9), RiskLevel.lower,
+                                      "ppm \(ppm), \(d) m, m9 \(m9)")
+                }
+            }
+        }
+    }
+
+    func testTwentyFootFloorBoundary() {
+        let floor = SafetyRules.cpscFloorMeters
+        XCTAssertEqual(level(ppm: 0, distance: floor - 0.001), RiskLevel.cantTell)
+        XCTAssertEqual(level(ppm: 0, distance: floor), RiskLevel.lower)
+        XCTAssertEqual(level(ppm: 0, distance: floor + 0.001), RiskLevel.lower)
+        // Exactly 20 ft (6.096 m) is green only if the floor is not above it.
+        let at20ft = level(ppm: 0, distance: 6.096)
+        XCTAssertEqual(at20ft, 6.096 >= floor ? RiskLevel.lower : RiskLevel.cantTell)
+    }
+
+    // MARK: - spotLevel: green only by the validated rule
+
+    func testGreenNeedsWorstTimesM9UnderNine() {
+        // m9 = 2: 4.5 x 2 = 9 is not under 9 -> Warning; 4.4995 x 2 = 8.999 -> green.
+        XCTAssertEqual(level(ppm: 4.5, distance: 10, m9: 2), RiskLevel.cantTell)
+        XCTAssertEqual(level(ppm: 4.4995, distance: 10, m9: 2), RiskLevel.lower)
+        // The shipped conventional m9 (67.774): 0.1 ppm -> 6.78 (green); 0.14 ppm -> 9.49 (Warning).
+        XCTAssertEqual(level(ppm: 0.1, distance: 10, m9: m9Conventional), RiskLevel.lower)
+        XCTAssertEqual(level(ppm: 0.14, distance: 10, m9: m9Conventional), RiskLevel.cantTell)
+        // CO-reducing m9 (132.271): 0.06 ppm -> 7.94 (green); 0.07 ppm -> 9.26 (Warning).
+        XCTAssertEqual(level(ppm: 0.06, distance: 10, m9: m9LowCO), RiskLevel.lower)
+        XCTAssertEqual(level(ppm: 0.07, distance: 10, m9: m9LowCO), RiskLevel.cantTell)
+    }
+
+    func testGreenNeedsFeaturesInRange() {
+        XCTAssertEqual(level(ppm: 0, distance: 10, inRange: true), RiskLevel.lower)
+        XCTAssertEqual(level(ppm: 0, distance: 10, inRange: false), RiskLevel.cantTell)
+        XCTAssertEqual(level(ppm: 0.1, distance: 15, m9: m9Conventional, inRange: false), RiskLevel.cantTell)
+    }
+
+    func testGreenNeedsWindAtMostMax() {
+        let maxWind = SafetyRules.maxWind
+        XCTAssertEqual(level(ppm: 0, distance: 10, wind: maxWind), RiskLevel.lower)
+        XCTAssertEqual(level(ppm: 0, distance: 10, wind: maxWind + 0.001), RiskLevel.cantTell)
+        XCTAssertEqual(level(ppm: 0, distance: 10, wind: 30), RiskLevel.cantTell)
+        XCTAssertNotEqual(level(ppm: 0, distance: 10, wind: .nan), RiskLevel.lower)
+        XCTAssertNotEqual(level(ppm: 0, distance: 10, wind: .infinity), RiskLevel.lower)
+    }
+
+    func testNaNOrInfinitePPMIsNeverGreen() {
+        let ppms: [Double] = [.nan, .infinity, -.infinity]
+        for ppm in ppms {
+            for d in [0.9144, 3, SafetyRules.cpscFloorMeters, 10, 18] {
+                for m9 in [1.0, m9Conventional, m9LowCO] {
+                    XCTAssertNotEqual(level(ppm: ppm, distance: d, m9: m9), RiskLevel.lower,
+                                      "ppm \(ppm), \(d) m, m9 \(m9)")
+                }
+            }
+        }
+    }
+
+    func testNaNDistanceIsNeverGreen() {
+        for ppm in [0.0, 0.01, 5] {
+            XCTAssertNotEqual(level(ppm: ppm, distance: .nan), RiskLevel.lower, "ppm \(ppm)")
+            // A distance that isn't a number is treated as too close: High risk.
+            XCTAssertEqual(level(ppm: ppm, distance: .nan), RiskLevel.higher, "ppm \(ppm)")
+        }
+    }
+
+    func testInfinitePPMIsHighRisk() {
+        for d in [0.9144, 3, SafetyRules.cpscFloorMeters, 10, 18] {
+            XCTAssertEqual(level(ppm: .infinity, distance: d), RiskLevel.higher, "\(d) m")
+        }
+    }
+
+    func testGridOfInputsNeverBreaksTheRules() {
+        // Every combination: green only at/after the floor, red always under 3 ft or at 9 ppm.
+        let distances: [Double] = [0.0, 0.5, 0.9143, 0.9144, 2, 4, 6.0, 6.096, SafetyRules.cpscFloorMeters, 7, 12, 18.3]
+        let ppms: [Double] = [0.0, 0.01, 0.05, 0.1, 0.13, 0.2, 1, 4, 8.999, 9, 9.001, 70, .nan, .infinity]
+        let winds: [Double] = [0.0, 5, 10, 10.5, 20]
+        for d in distances {
+            for ppm in ppms {
+                for wind in winds {
+                    for m9 in [1.0, m9Conventional, m9LowCO] {
+                        for inRange in [true, false] {
+                            let l = level(ppm: ppm, distance: d, wind: wind, m9: m9, inRange: inRange)
+                            let tag = "d \(d), ppm \(ppm), wind \(wind), m9 \(m9), inRange \(inRange)"
+                            if d < SafetyRules.minDistanceMeters {
+                                XCTAssertEqual(l, RiskLevel.higher, tag)
+                            } else if !ppm.isNaN && ppm >= SafetyRules.highRiskPPM {   // +inf is red too
+                                XCTAssertEqual(l, RiskLevel.higher, tag)
+                            } else if l == .lower {
+                                XCTAssertGreaterThanOrEqual(d, SafetyRules.cpscFloorMeters, tag)
+                                XCTAssertTrue(ppm.isFinite, tag)
+                                XCTAssertLessThan(ppm * m9, SafetyRules.lowerPPM, tag)
+                                XCTAssertTrue(inRange, tag)
+                                XCTAssertLessThanOrEqual(wind, SafetyRules.maxWind, tag)
+                            } else {
+                                XCTAssertEqual(l, RiskLevel.cantTell, tag)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - SafetyRules
+
+    func testSafetyRulesConstants() {
+        XCTAssertEqual(SafetyRules.minDistanceMeters, 0.9144)
+        XCTAssertEqual(SafetyRules.highRiskPPM, 9.0)
+        XCTAssertEqual(SafetyRules.lowerPPM, 9.0)
+        XCTAssertGreaterThanOrEqual(SafetyRules.cpscFloorMeters, 6.096)   // 20 ft
+        XCTAssertEqual(SafetyRules.maxWind, 10.0)
+    }
+
+    func testNoShownSentenceSaysSafe() {
+        let sentences: [(String, String)] = [
+            ("lowerHeadline", SafetyRules.lowerHeadline),
+            ("lowerRiskNote", SafetyRules.lowerRiskNote),
+            ("noLowerSpot", SafetyRules.noLowerSpot),
+            ("modelUnavailable", SafetyRules.modelUnavailable),
+            ("warningLead", SafetyRules.warningLead),
+            ("warningAdvice", SafetyRules.warningAdvice),
+            ("warningAdviceUnder20ft", SafetyRules.warningAdviceUnder20ft),
+            ("alarmReminder", SafetyRules.alarmReminder),
+            ("needsForecastReason", SafetyRules.needsForecastReason),
+            ("demoHouseReason", SafetyRules.demoHouseReason),
+            ("confirmOpeningsReason", SafetyRules.confirmOpeningsReason),
+            ("hiddenPPMWord", SafetyRules.hiddenPPMWord),
+            ("hiddenPPMNote", SafetyRules.hiddenPPMNote),
+            ("hiddenPPMSpoken", SafetyRules.hiddenPPMSpoken),
+            ("noOutsideOpeningHeadline 10 ft", SafetyRules.noOutsideOpeningHeadline(distanceToOutline: 3.0)),
+            ("noOutsideOpeningHeadline 25 ft", SafetyRules.noOutsideOpeningHeadline(distanceToOutline: 7.6)),
+            ("needsForecastHeadline", SafetyRules.needsForecastHeadline(distanceToOutline: 7.6)),
+            ("demoHouseHeadline", SafetyRules.demoHouseHeadline(distanceToOutline: 7.6)),
+            ("lowerHeadlineFor 3", SafetyRules.lowerHeadlineFor(forecastHours: 3)),
+            ("lowerHeadlineFor 1", SafetyRules.lowerHeadlineFor(forecastHours: 1)),
+            ("noLowerSpotStep", SafetyRules.noLowerSpotStep),
+            ("openingsAssumption", SafetyRules.openingsAssumption),
+            ("openingsAssumptionLine 0", SafetyRules.openingsAssumptionLine(openCount: 0)),
+            ("openingsAssumptionLine 2", SafetyRules.openingsAssumptionLine(openCount: 2)),
+            ("needsForecastHeadline 10 ft", SafetyRules.needsForecastHeadline(distanceToOutline: 3.0)),
+        ]
+        for (name, text) in sentences {
+            XCTAssertFalse(text.isEmpty, name)
+            XCTAssertFalse(hasWordSafe(text), "SafetyRules.\(name) says \"safe\": \(text)")
+        }
+        // The checker itself: it must catch "safe" and leave "safety" alone.
+        XCTAssertTrue(hasWordSafe("This is not safe."))
+        XCTAssertTrue(hasWordSafe("Safe spot"))
+        XCTAssertFalse(hasWordSafe("CPSC safety advice"))
+    }
+
+    func testCOAlarmAdviceIsKept() {
+        XCTAssertTrue(SafetyRules.alarmReminder.contains("CO alarm"))
+        XCTAssertTrue(SafetyRules.alarmReminder.contains("911"))
+        XCTAssertTrue(SafetyRules.lowerRiskNote.contains("CO alarm"))
+        XCTAssertTrue(SafetyRules.lowerHeadline.contains("CO alarm"))
+        XCTAssertTrue(SafetyRules.noLowerSpot.contains("CO alarm"))
+        XCTAssertTrue(SafetyRules.warningAdvice.contains("CO alarm"))
+        XCTAssertTrue(SafetyRules.warningAdviceUnder20ft.contains("CO alarm"))
+    }
+
+    /// The no-green message and every Warning ending give a concrete next step (judge review,
+    /// Dec 17): never just "don't".
+    func testNoLowerSpotGivesNextSteps() {
+        let s = SafetyRules.noLowerSpot
+        XCTAssertTrue(s.contains("farther"), s)
+        XCTAssertTrue(s.contains("exhaust"), s)
+        XCTAssertTrue(s.contains("smaller"), s)
+        XCTAssertTrue(s.contains("UL 2201"), s)
+        XCTAssertTrue(s.contains("Lower risk"), s)          // "If no spot shows Lower risk, don't run it here"
+        XCTAssertFalse(s.contains("Do not operate"), s)     // the old dead end
+    }
+
+    func testWarningAdviceGivesANextStep() {
+        for s in [SafetyRules.warningAdvice, SafetyRules.warningAdviceUnder20ft,
+                  SafetyRules.adviceForWarning(distanceToOutline: 3.0),
+                  SafetyRules.adviceForWarning(distanceToOutline: 7.6),
+                  SafetyRules.adviceForWarning(distanceToOutline: .nan)] {
+            XCTAssertTrue(s.contains("farther") || s.contains("20 ft"), s)
+            XCTAssertTrue(s.contains("exhaust"), s)
+            XCTAssertTrue(s.contains("CO alarm"), s)
+        }
+        // Under 20 ft (or no real distance) it is the firmer "at least 20 ft".
+        XCTAssertEqual(SafetyRules.adviceForWarning(distanceToOutline: 3.0), SafetyRules.warningAdviceUnder20ft)
+        XCTAssertEqual(SafetyRules.adviceForWarning(distanceToOutline: .nan), SafetyRules.warningAdviceUnder20ft)
+        XCTAssertEqual(SafetyRules.adviceForWarning(distanceToOutline: 7.6), SafetyRules.warningAdvice)
+    }
+
+    /// Green states its assumption (judge review, Dec 17): windows and doors start closed and the
+    /// answer depends on which are open. Every green headline and the map legend line say so, and the
+    /// headline stays short (3 sentences at most).
+    func testGreenStatesTheOpeningsAssumption() {
+        let greens = [SafetyRules.lowerHeadline,
+                      SafetyRules.lowerHeadlineFor(forecastHours: 8),
+                      SafetyRules.lowerHeadlineFor(forecastHours: 3),
+                      SafetyRules.lowerHeadlineFor(forecastHours: 1),
+                      SafetyRules.lowerHeadlineFor(forecastHours: 0)]
+        for s in greens {
+            XCTAssertTrue(s.contains("windows and doors"), s)
+            XCTAssertTrue(s.contains("as marked"), s)
+            XCTAssertTrue(s.contains("Opening one near the generator"), s)
+            XCTAssertTrue(s.contains("CO alarm"), s)
+            XCTAssertLessThanOrEqual(s.components(separatedBy: ". ").count, 3, s)
+        }
+        XCTAssertTrue(SafetyRules.openingsAssumption.contains("windows and doors"))
+        XCTAssertTrue(SafetyRules.openingsAssumptionLine(openCount: 2).contains("(2 open)"))
+        XCTAssertTrue(SafetyRules.openingsAssumptionLine(openCount: 0).contains("(none open)"))
+        XCTAssertEqual(SafetyRules.openingsAssumptionLine(openCount: nil), SafetyRules.openingsAssumption)
+        XCTAssertEqual(SafetyRules.openingsAssumptionLine(openCount: -1), SafetyRules.openingsAssumption)
+    }
+
+    /// One honest message when no spot is Lower risk (judge review, Dec 17): the map line and every
+    /// Warning ending say the same "don't run it here", never a softer fallback.
+    func testWarningAndNoLowerSpotAgreeWhenNothingIsGreen() {
+        let step = SafetyRules.noLowerSpotStep
+        XCTAssertTrue(step.contains("don't run it here"), step)
+        XCTAssertTrue(step.contains("Lower risk"), step)
+        for s in [SafetyRules.noLowerSpot, SafetyRules.warningAdvice, SafetyRules.warningAdviceUnder20ft,
+                  SafetyRules.adviceForWarning(distanceToOutline: 3.0),
+                  SafetyRules.adviceForWarning(distanceToOutline: 7.6),
+                  SafetyRules.needsForecastHeadline(distanceToOutline: 7.6),
+                  SafetyRules.demoHouseHeadline(distanceToOutline: 3.0)] {
+            XCTAssertTrue(s.contains(step), s)
+            XCTAssertFalse(s.contains("run it only"), s)        // no "run it anyway with alarms" fallback
+        }
+    }
+
+    /// The red distance is shown as "3 ft", never in metres.
+    func testShownSentencesUseFeetNotMetres() {
+        let shown = [SafetyRules.noLowerSpot, SafetyRules.warningAdvice, SafetyRules.warningAdviceUnder20ft,
+                     SafetyRules.modelUnavailable, SafetyRules.alarmReminder, SafetyRules.hiddenPPMNote,
+                     SafetyRules.noOutsideOpeningHeadline(distanceToOutline: 0.5)] + SafetyRules.alwaysSay
+        for s in shown {
+            XCTAssertFalse(s.contains("0.9 m") || s.contains("0.91") || s.contains("0.9144"), s)
+        }
+    }
+
+    // MARK: - No ppm number on Warning
+
+    func testPPMIsHiddenOnWarningOnly() {
+        XCTAssertFalse(SafetyRules.showsPPM(.cantTell))
+        XCTAssertTrue(SafetyRules.showsPPM(.higher))
+        XCTAssertTrue(SafetyRules.showsPPM(.lower))
+        XCTAssertFalse(SafetyRules.showsPPM(nil))           // no saved answer: hidden too
+    }
+
+    func testRoomPPMIsHiddenWhenTheRoomOrTheAnswerIsWarning() {
+        // A Warning answer hides every room's number.
+        for room in [RiskLevel.higher, .cantTell, .lower] {
+            XCTAssertFalse(SafetyRules.showsRoomPPM(room: room, overall: .cantTell), "\(room)")
+        }
+        // A Warning room hides its own number under any answer.
+        XCTAssertFalse(SafetyRules.showsRoomPPM(room: .cantTell, overall: .higher))
+        XCTAssertFalse(SafetyRules.showsRoomPPM(room: .cantTell, overall: .lower))
+        // Red and green keep theirs.
+        XCTAssertTrue(SafetyRules.showsRoomPPM(room: .higher, overall: .higher))
+        XCTAssertTrue(SafetyRules.showsRoomPPM(room: .lower, overall: .lower))
+    }
+
+    func testHiddenPPMWordingIsShortAndSaysWarning() {
+        XCTAssertEqual(SafetyRules.hiddenPPMWord, RiskLevel.cantTell.label)
+        XCTAssertTrue(SafetyRules.hiddenPPMNote.contains("Warning"))
+        XCTAssertLessThanOrEqual(SafetyRules.hiddenPPMNote.count, 80)
+        XCTAssertFalse(SafetyRules.hiddenPPMNote.contains(where: { $0.isNumber }))
+        XCTAssertFalse(SafetyRules.hiddenPPMSpoken.contains(where: { $0.isNumber }))
+    }
+
+    // MARK: - Prediction.cappedAtWarning
+
+    private func prediction(overall: RiskLevel, rooms: [RoomResult], zone: [ZoneCell],
+                            headline: String = "original headline") -> Prediction {
+        Prediction(rooms: rooms, overall: overall, headline: headline, nearestOpeningMeters: 12,
+                   isPlaceholder: false, openingIntensity: [:], zone: zone, zoneHours: 3)
+    }
+
+    private let mixedRooms: [RoomResult] = [
+        RoomResult(id: UUID(), name: "Red room", isBedroom: true, peakPPM: 12, level: .higher, reason: "r"),
+        RoomResult(id: UUID(), name: "Yellow room", isBedroom: false, peakPPM: 3, level: .cantTell, reason: "y"),
+        RoomResult(id: UUID(), name: "Green room", isBedroom: false, peakPPM: 0.01, level: .lower, reason: "g"),
+    ]
+
+    private let mixedZone: [ZoneCell] = [
+        ZoneCell(center: CGPoint(x: 9, y: 0), level: .higher, worstPPM: 20),
+        ZoneCell(center: CGPoint(x: 11, y: 0), level: .cantTell, worstPPM: 2),
+        ZoneCell(center: CGPoint(x: 15, y: 0), level: .lower, worstPPM: 0.01),
+        ZoneCell(center: CGPoint(x: 16, y: 0), level: .lower),
+    ]
+
+    func testCappedAtWarningLeavesNoLowerAnywhere() {
+        let p = prediction(overall: .lower, rooms: mixedRooms, zone: mixedZone)
+        let c = p.cappedAtWarning(lowerBecomes: "capped headline")
+        XCTAssertEqual(c.overall, RiskLevel.cantTell)
+        XCTAssertEqual(c.headline, "capped headline")
+        XCTAssertFalse(c.rooms.contains { $0.level == .lower })
+        XCTAssertFalse(c.zone.contains { $0.level == .lower })
+        // Red and yellow stay as they were, in the same order.
+        XCTAssertEqual(c.rooms.map(\.level), [RiskLevel.higher, .cantTell, .cantTell])
+        XCTAssertEqual(c.rooms.map(\.id), p.rooms.map(\.id))
+        XCTAssertEqual(c.rooms.map(\.peakPPM), p.rooms.map(\.peakPPM))
+        XCTAssertEqual(c.zone.map(\.level), [RiskLevel.higher, .cantTell, .cantTell, .cantTell])
+        XCTAssertEqual(c.zone.map(\.center), p.zone.map(\.center))
+        XCTAssertEqual(c.zone.map(\.worstPPM), p.zone.map(\.worstPPM))
+        XCTAssertEqual(c.zoneHours, p.zoneHours)
+        XCTAssertEqual(c.nearestOpeningMeters, p.nearestOpeningMeters)
+        XCTAssertEqual(c.isPlaceholder, p.isPlaceholder)
+    }
+
+    func testCappedAtWarningKeepsHighRiskAndWarningAnswers() {
+        for overall in [RiskLevel.higher, .cantTell] {
+            let p = prediction(overall: overall, rooms: mixedRooms, zone: mixedZone)
+            let c = p.cappedAtWarning(lowerBecomes: "should not be used")
+            XCTAssertEqual(c.overall, overall)
+            XCTAssertEqual(c.headline, "original headline")
+            XCTAssertFalse(c.rooms.contains { $0.level == .lower })
+            XCTAssertFalse(c.zone.contains { $0.level == .lower })
+        }
+    }
+
+    func testCappedAtWarningOnEmptyPrediction() {
+        let p = prediction(overall: .lower, rooms: [], zone: [])
+        let c = p.cappedAtWarning(lowerBecomes: "capped")
+        XCTAssertEqual(c.overall, RiskLevel.cantTell)
+        XCTAssertTrue(c.rooms.isEmpty)
+        XCTAssertTrue(c.zone.isEmpty)
+    }
+
+    // MARK: - SpotHeat.bestSpot (BEST SPOT)
+
+    func testDemoHouseGeometryAssumption() {
+        // The tests below place squares by distance east of the demo house; check that first.
+        let house = HouseModel.demo
+        XCTAssertEqual(house.distanceToOutline(from: eastOfDemo(3)), 3, accuracy: 1e-6)
+        XCTAssertEqual(house.distanceToOutline(from: eastOfDemo(8)), 8, accuracy: 1e-6)
+        XCTAssertFalse(SpotHeat.isInsideBuilding(eastOfDemo(3), house: house))
+        XCTAssertTrue(SpotHeat.yardRect(.default, house: house).contains(eastOfDemo(8)))
+    }
+
+    func testBestSpotIsNilWithNoSquares() {
+        XCTAssertNil(SpotHeat.bestSpot([], house: HouseModel.demo, yard: .default))
+    }
+
+    func testBestSpotIsNilWhenNoSquareIsGreen() {
+        let zone = [
+            ZoneCell(center: eastOfDemo(8), level: .cantTell, worstPPM: 0.001),
+            ZoneCell(center: eastOfDemo(7), level: .cantTell),
+            ZoneCell(center: eastOfDemo(6.5), level: .higher, worstPPM: 30),
+            ZoneCell(center: eastOfDemo(1), level: .higher, worstPPM: 0),
+        ]
+        XCTAssertNil(SpotHeat.bestSpot(zone, house: HouseModel.demo, yard: .default))
+    }
+
+    func testBestSpotNeverPicksAGreenSquareInsideTwentyFeet() {
+        // Even if a square inside 20 ft somehow came in green with the lowest ppm, it is not offered.
+        let house = HouseModel.demo
+        let near = [
+            ZoneCell(center: eastOfDemo(1), level: .lower, worstPPM: 0),
+            ZoneCell(center: eastOfDemo(3), level: .lower, worstPPM: 0.0001),
+            ZoneCell(center: eastOfDemo(SafetyRules.cpscFloorMeters - 0.01), level: .lower, worstPPM: 0.0001),
+        ]
+        XCTAssertNil(SpotHeat.bestSpot(near, house: house, yard: .default))
+
+        let far = ZoneCell(center: eastOfDemo(8), level: .lower, worstPPM: 0.05)
+        let best = SpotHeat.bestSpot(near + [far], house: house, yard: .default)
+        XCTAssertNotNil(best)
+        if let best {
+            XCTAssertEqual(best.point, far.center)
+            XCTAssertEqual(best.level, RiskLevel.lower)
+            XCTAssertGreaterThanOrEqual(best.distanceToOutline, SafetyRules.cpscFloorMeters)
+            XCTAssertGreaterThanOrEqual(house.distanceToOutline(from: best.point), SafetyRules.cpscFloorMeters)
+        }
+    }
+
+    func testBestSpotPicksTheLowestPPMGreenSquare() {
+        let zone = [
+            ZoneCell(center: eastOfDemo(7), level: .lower, worstPPM: 0.08),
+            ZoneCell(center: eastOfDemo(8), level: .lower, worstPPM: 0.02),
+            ZoneCell(center: eastOfDemo(8.5), level: .cantTell, worstPPM: 0.0),   // yellow: never picked
+            ZoneCell(center: eastOfDemo(6.5), level: .lower),                    // no ppm: ranked last
+        ]
+        let best = SpotHeat.bestSpot(zone, house: HouseModel.demo, yard: .default)
+        XCTAssertEqual(best?.point, eastOfDemo(8))
+        XCTAssertEqual(best?.level, RiskLevel.lower)
+    }
+
+    func testBestSpotIgnoresGreenSquaresOutsideTheYard() {
+        // The default yard reaches 30 ft (9.144 m) past the outline box; 15 m is outside it.
+        let zone = [ZoneCell(center: eastOfDemo(15), level: .lower, worstPPM: 0.0)]
+        XCTAssertNil(SpotHeat.bestSpot(zone, house: HouseModel.demo, yard: .default))
+    }
+
+    func testBestSpotOverAWholeGreenGridIsAlwaysGreenAndPastTheFloor() {
+        // A whole yard of squares marked green, with the ppm LOWEST next to the house (the worst
+        // temptation): BEST SPOT must still be a green square at least 20 ft out.
+        let house = HouseModel.demo
+        let palette: [RiskLevel] = [.lower, .lower, .cantTell, .higher]
+        var zone: [ZoneCell] = []
+        var y = -15.0
+        while y <= 15 {
+            var x = -18.0
+            while x <= 18 {
+                let p = CGPoint(x: x, y: y)
+                let d = house.distanceToOutline(from: p)
+                let shade = palette[Int((abs(x) + abs(y)).rounded()) % 4]
+                zone.append(ZoneCell(center: p, level: shade, worstPPM: d * 0.01))
+                x += 0.75
+            }
+            y += 0.75
+        }
+        for yard in [YardExtent.default,
+                     YardExtent(top: YardExtent.maxMeters, bottom: YardExtent.maxMeters,
+                                left: YardExtent.maxMeters, right: YardExtent.maxMeters),
+                     YardExtent(top: 7, bottom: 7, left: 7, right: 7)] {
+            guard let best = SpotHeat.bestSpot(zone, house: house, yard: yard) else {
+                XCTFail("expected a green square past 20 ft in yard \(yard)")
+                continue
+            }
+            XCTAssertEqual(best.level, RiskLevel.lower)
+            XCTAssertGreaterThanOrEqual(house.distanceToOutline(from: best.point), SafetyRules.cpscFloorMeters)
+            let cell = zone.first { $0.center == best.point }
+            XCTAssertEqual(cell?.level, RiskLevel.lower)
+        }
+        // A yard of 5 ft each side has no room 20 ft out: no BEST SPOT at all.
+        let tiny = YardExtent(top: YardExtent.minMeters, bottom: YardExtent.minMeters,
+                              left: YardExtent.minMeters, right: YardExtent.minMeters)
+        XCTAssertNil(SpotHeat.bestSpot(zone, house: house, yard: tiny))
+    }
+
+    // MARK: - CoreMLPredictor.otherHours
+
+    func testOtherHoursDropsTheChosenHourAndDuplicates() {
+        let a = Weather(windSpeed: 2, windFromDegrees: 180, outdoorTempC: 4)
+        let b = Weather(windSpeed: 4, windFromDegrees: 200, outdoorTempC: 3)
+        let c = Weather(windSpeed: 6, windFromDegrees: 220, outdoorTempC: 2)
+        XCTAssertEqual(CoreMLPredictor.otherHours([a, b, a, c, b, c], besides: a), [b, c])
+        XCTAssertEqual(CoreMLPredictor.otherHours([b, b, b], besides: a), [b])
+        XCTAssertEqual(CoreMLPredictor.otherHours([a, a], besides: a), [Weather]())
+        XCTAssertEqual(CoreMLPredictor.otherHours([], besides: a), [Weather]())
+        // The chosen hour need not be in the list.
+        XCTAssertEqual(CoreMLPredictor.otherHours([c, b], besides: calm), [c, b])
+    }
+
+    // MARK: - PredictionRecord (History)
+
+    private func record(overall: RiskLevel, roomLevel: RiskLevel, isPlaceholder: Bool,
+                        demo: Bool = false) -> PredictionRecord {
+        let rooms = [RoomResult(id: UUID(), name: "Bedroom 1", isBedroom: true, peakPPM: 0.01,
+                                level: roomLevel, reason: "test")]
+        let p = Prediction(rooms: rooms, overall: overall, headline: "test", nearestOpeningMeters: 10,
+                           isPlaceholder: isPlaceholder, openingIntensity: [:], zone: [])
+        return PredictionRecord(prediction: p, weather: calm, generatorType: .conventional,
+                                usingDemoHouse: demo)
+    }
+
+    func testDemoHouseRecordNeverReadsBackAsLower() {
+        let rec = record(overall: .lower, roomLevel: .lower, isPlaceholder: false, demo: true)
+        XCTAssertEqual(rec.overallLevel, RiskLevel.cantTell)
+    }
+
+    func testPlaceholderRecordNeverReadsBackAsLower() throws {
+        var rec = record(overall: .lower, roomLevel: .lower, isPlaceholder: true)
+        XCTAssertEqual(rec.overallLevel, RiskLevel.cantTell)
+        XCTAssertEqual(rec.level(forRoom: nil), RiskLevel.cantTell)
+        XCTAssertEqual(rec.level(forRoom: "Bedroom 1"), RiskLevel.cantTell)
+
+        // An old record (saved before the three levels) is no different.
+        rec.ruleVersion = nil
+        XCTAssertEqual(rec.overallLevel, RiskLevel.cantTell)
+        XCTAssertEqual(rec.level(forRoom: "Bedroom 1"), RiskLevel.cantTell)
+
+        // Saved to disk and read back: still never green.
+        let data = try JSONEncoder().encode(rec)
+        let back = try JSONDecoder().decode(PredictionRecord.self, from: data)
+        XCTAssertEqual(back.overallLevel, RiskLevel.cantTell)
+        XCTAssertEqual(back.level(forRoom: "Bedroom 1"), RiskLevel.cantTell)
+    }
+
+    func testPlaceholderRecordKeepsHighRisk() {
+        let rec = record(overall: .higher, roomLevel: .higher, isPlaceholder: true)
+        XCTAssertEqual(rec.overallLevel, RiskLevel.higher)
+        XCTAssertEqual(rec.level(forRoom: "Bedroom 1"), RiskLevel.higher)
+    }
+
+    func testModelRecordKeepsItsLevel() {
+        let rec = record(overall: .lower, roomLevel: .lower, isPlaceholder: false)
+        XCTAssertEqual(rec.overallLevel, RiskLevel.lower)
+        XCTAssertEqual(rec.ruleVersion, PredictionRecord.currentRule)
+    }
+
+    func testRiskLevelStorageKeysUnchanged() {
+        XCTAssertEqual(RiskLevel.higher.rawValue, "Higher risk")
+        XCTAssertEqual(RiskLevel.cantTell.rawValue, "Can't tell - move it farther")
+        XCTAssertEqual(RiskLevel.lower.rawValue, "Lower predicted CO")
+        XCTAssertEqual(RiskLevel.higher.label, "High risk")
+        XCTAssertEqual(RiskLevel.cantTell.label, "Warning")
+        XCTAssertEqual(RiskLevel.lower.label, "Lower risk")
+    }
+
+    // MARK: - GeneratorType
+
+    func testGeneratorEmissionRates() {
+        XCTAssertEqual(GeneratorType.lowCO.coKgPerHour, 0.15)
+        XCTAssertEqual(GeneratorType.conventional.coKgPerHour, 1.0)
+        XCTAssertEqual(GeneratorType.unknown.coKgPerHour, 1.0)
+        // Only the CO-reducing type gets the lower rate.
+        let reduced = GeneratorType.allCases.filter { $0.coKgPerHour < 1.0 }
+        XCTAssertEqual(reduced, [GeneratorType.lowCO])
+    }
+
+    func testGeneratorStorageKeysUnchanged() {
+        XCTAssertEqual(GeneratorType.unknown.rawValue, "Not sure")
+        XCTAssertEqual(GeneratorType.conventional.rawValue, "Conventional")
+        XCTAssertEqual(GeneratorType.lowCO.rawValue, "CO-reducing (UL 2201 / PGMA G300)")
+        XCTAssertEqual(GeneratorType.allCases.count, 3)
+        for t in GeneratorType.allCases {
+            XCTAssertEqual(GeneratorType(rawValue: t.rawValue), t)
+        }
+    }
+
+    // MARK: - GeneratorSize (emission scale)
+
+    func testEverySizeScaleIsAtLeastOne() {
+        // A size may only make an answer more cautious, never lower the 1 kg/h validated rate.
+        for size in GeneratorSize.allCases {
+            XCTAssertGreaterThanOrEqual(size.emissionScale, 1.0, "\(size)")
+        }
+    }
+
+    func testNotSureSizeUsesTheLargestScale() {
+        let largest = GeneratorSize.allCases.map(\.emissionScale).max() ?? 0
+        XCTAssertEqual(GeneratorSize.unknown.emissionScale, largest)
+        XCTAssertEqual(GeneratorSize.largestScale, largest)
+    }
+
+    func testKgPerHourIsTypeTimesSize() {
+        for type in GeneratorType.allCases {
+            for size in GeneratorSize.allCases {
+                XCTAssertEqual(Emission.coKgPerHour(type: type, size: size),
+                               type.coKgPerHour * size.emissionScale, accuracy: 1e-12)
+                XCTAssertGreaterThanOrEqual(Emission.coKgPerHour(type: type, size: size), type.coKgPerHour)
+            }
+        }
+        XCTAssertEqual(Emission.coKgPerHour(type: .conventional, size: .large), 3.0, accuracy: 1e-12)
+        XCTAssertEqual(Emission.coKgPerHour(type: .conventional, size: .medium), 1.5, accuracy: 1e-12)
+        XCTAssertEqual(Emission.coKgPerHour(type: .conventional, size: .small), 1.0, accuracy: 1e-12)
+        XCTAssertEqual(Emission.coKgPerHour(type: .unknown, size: .unknown), 3.0, accuracy: 1e-12)
+        XCTAssertEqual(Emission.coKgPerHour(type: .lowCO, size: .small), 0.15, accuracy: 1e-12)
+    }
+
+    func testGeneratorSizeStorageKeysUnchanged() {
+        XCTAssertEqual(GeneratorSize.unknown.rawValue, "Not sure")
+        XCTAssertEqual(GeneratorSize.small.rawValue, "Small")
+        XCTAssertEqual(GeneratorSize.medium.rawValue, "Medium")
+        XCTAssertEqual(GeneratorSize.large.rawValue, "Large")
+        XCTAssertEqual(GeneratorSize.stored(nil), .unknown)
+        XCTAssertEqual(GeneratorSize.stored("garbage"), .unknown)
+        for size in GeneratorSize.allCases {
+            XCTAssertEqual(GeneratorSize.stored(size.rawValue), size)
+            XCTAssertFalse(size.label.lowercased().contains("safe"))
+        }
+    }
+
+    func testOldRecordWithoutSizeReadsAsNotSure() throws {
+        let rec = record(overall: .cantTell, roomLevel: .cantTell, isPlaceholder: false)
+        XCTAssertEqual(rec.generatorSize, GeneratorSize.unknown.rawValue)
+        // A file saved before sizes existed has no generatorSize key at all.
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(rec)) as? [String: Any])
+        json.removeValue(forKey: "generatorSize")
+        let old = try JSONDecoder().decode(PredictionRecord.self,
+                                           from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertNil(old.generatorSize)
+        XCTAssertEqual(old.generatorSizeLabel, GeneratorSize.unknown.label)
+    }
+
+    func testOldWatchedSpotWithoutSizeReadsAsNotSure() throws {
+        let spot = WatchedSpot(generator: GeneratorPlacement(position: CGPoint(x: 8, y: 0), exhaustAngle: 0),
+                               generatorType: .conventional, yearBuilt: .y1980to2000,
+                               usingDemoHouse: true, house: nil, generatorSize: .small)
+        XCTAssertEqual(spot.size, .small)
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(spot)) as? [String: Any])
+        json.removeValue(forKey: "generatorSize")
+        let old = try JSONDecoder().decode(WatchedSpot.self, from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertEqual(old.size, .unknown)
+        XCTAssertFalse(old.isSameSpot(as: spot))   // a different size is a different spot
+    }
+}

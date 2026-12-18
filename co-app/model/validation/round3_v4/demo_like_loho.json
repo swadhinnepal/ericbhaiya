@@ -1,0 +1,91 @@
+{
+ "all spots >= 6.1 m (every house, every version)": {
+  "spots": 72817,
+  "houses": [
+   "DH-A_(1)",
+   "DH-A_(2)",
+   "DH-B_(1)",
+   "DH-B_(2)",
+   "DH-C_(1)",
+   "MH-A_(1)"
+  ],
+  "1": {
+   "contam_truth_lt9_share": 0.844,
+   "contam_truth_ge70_share": 0.019,
+   "Lower": 19625,
+   "Lower_share": 0.27,
+   "Lower_but_truth_ge9": 7,
+   "ge70_not_Higher": 3,
+   "CantTell": 19556,
+   "Higher": 33636,
+   "share_of_truly_lt9_that_got_Lower": 0.319
+  },
+  "0.15": {
+   "contam_truth_lt9_share": 0.977,
+   "contam_truth_ge70_share": 0.0,
+   "Lower": 25350,
+   "Lower_share": 0.348,
+   "Lower_but_truth_ge9": 0,
+   "ge70_not_Higher": 0,
+   "CantTell": 42007,
+   "Higher": 5460,
+   "share_of_truly_lt9_that_got_Lower": 0.356
+  }
+ },
+ "demo-like: >= 6.1 m, 4-6 rooms visible, one storey (height < 3.2 m), 250-500 m3": {
+  "spots": 1606,
+  "houses": [
+   "DH-A_(1)",
+   "DH-A_(2)",
+   "MH-A_(1)"
+  ],
+  "1": {
+   "contam_truth_lt9_share": 0.867,
+   "contam_truth_ge70_share": 0.013,
+   "Lower": 636,
+   "Lower_share": 0.396,
+   "Lower_but_truth_ge9": 0,
+   "ge70_not_Higher": 0,
+   "CantTell": 214,
+   "Higher": 756,
+   "share_of_truly_lt9_that_got_Lower": 0.457
+  },
+  "0.15": {
+   "contam_truth_lt9_share": 0.984,
+   "contam_truth_ge70_share": 0.0,
+   "Lower": 792,
+   "Lower_share": 0.493,
+   "Lower_but_truth_ge9": 0,
+   "ge70_not_Higher": 0,
+   "CantTell": 702,
+   "Higher": 112,
+   "share_of_truly_lt9_that_got_Lower": 0.501
+  }
+ },
+ "demo-like by distance (1 kg/h)": {
+  "6.1-8 m": {
+   "spots": 381,
+   "Lower_share": 0.207,
+   "contam_lt9_share": 0.633,
+   "Lower_but_ge9": 0
+  },
+  "8-10 m": {
+   "spots": 320,
+   "Lower_share": 0.309,
+   "contam_lt9_share": 0.816,
+   "Lower_but_ge9": 0
+  },
+  "10-14 m": {
+   "spots": 444,
+   "Lower_share": 0.455,
+   "contam_lt9_share": 0.975,
+   "Lower_but_ge9": 0
+  },
+  "14-20.1 m": {
+   "spots": 461,
+   "Lower_share": 0.555,
+   "contam_lt9_share": 0.993,
+   "Lower_but_ge9": 0
+  }
+ }
+}

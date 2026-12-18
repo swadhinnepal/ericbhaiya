@@ -1,0 +1,30 @@
+D2 D2 1.0 ['AH-A', 'AH-C', 'DH-A', 'DH-B', 'DH-C', 'MH-A']
+fit D2_pair_AH-A_AH-C families=4 rows=1152807 feats=31 w_ah=1.0 13.0s
+fit D2_pair_AH-A_DH-A families=4 rows=1330641 feats=31 w_ah=1.0 15.3s
+fit D2_pair_AH-A_DH-B families=4 rows=1171083 feats=31 w_ah=1.0 17.2s
+fit D2_pair_AH-A_DH-C families=4 rows=1395126 feats=31 w_ah=1.0 17.1s
+fit D2_pair_AH-A_MH-A families=4 rows=1520499 feats=31 w_ah=1.0 17.2s
+fit D2_pair_AH-C_DH-A families=4 rows=1223813 feats=31 w_ah=1.0 13.8s
+fit D2_pair_AH-C_DH-B families=4 rows=1064255 feats=31 w_ah=1.0 81.6s
+fit D2_pair_AH-C_DH-C families=4 rows=1288298 feats=31 w_ah=1.0 95.3s
+fit D2_pair_AH-C_MH-A families=4 rows=1413671 feats=31 w_ah=1.0 16.5s
+fit D2_pair_DH-A_DH-B families=4 rows=1242089 feats=31 w_ah=1.0 13.9s
+fit D2_pair_DH-A_DH-C families=4 rows=1466132 feats=31 w_ah=1.0 17.3s
+fit D2_pair_DH-A_MH-A families=4 rows=1591505 feats=31 w_ah=1.0 18.3s
+fit D2_pair_DH-B_DH-C families=4 rows=1306574 feats=31 w_ah=1.0 15.1s
+fit D2_pair_DH-B_MH-A families=4 rows=1431947 feats=31 w_ah=1.0 18.4s
+fit D2_pair_DH-C_MH-A families=4 rows=1655990 feats=31 w_ah=1.0 20.2s
+pairs done 424s
+fit D2_outer_AH-A families=5 rows=1642539 feats=31 w_ah=1.0 20.3s
+AH-A {'1.0': {'m9': 62.06713626699065, 'n_calib_spots': 4318, 'allowed_misses': 4}, '0.15': {'m9': 145.52660988540043, 'n_calib_spots': 636, 'allowed_misses': 0}} {} 448s
+fit D2_outer_AH-C families=5 rows=1535711 feats=31 w_ah=1.0 18.0s
+AH-C {'1.0': {'m9': 55.115537603781036, 'n_calib_spots': 4240, 'allowed_misses': 4}, '0.15': {'m9': 141.7981056200294, 'n_calib_spots': 579, 'allowed_misses': 0}} {'f_room_area_m2': 1322, 'f_room_volume_m3': 658, 'f_room_floor_z_m': 92914, 'f_house_height_m': 234635, 'f_plume_house_mean_ppm': 22, 'f_plume_house_windward_ppm': 12, 'f_plume_openwin_flux': 27, 'f_house_shared_wall_len_m': 131220} 469s
+fit D2_outer_DH-A families=5 rows=1713545 feats=31 w_ah=1.0 20.2s
+DH-A {'1.0': {'m9': 91.2884777457356, 'n_calib_spots': 4709, 'allowed_misses': 4}, '0.15': {'m9': 229.46798878960203, 'n_calib_spots': 668, 'allowed_misses': 0}} {'f_room_area_m2': 9282, 'f_room_ext_wall_len_m': 9920, 'f_room_open_win_area_m2': 1, 'f_house_open_win_area_m2': 18, 'f_house_volume_m3': 505} 493s
+fit D2_outer_DH-B families=5 rows=1553987 feats=31 w_ah=1.0 18.0s
+DH-B {'1.0': {'m9': 68.1535035620029, 'n_calib_spots': 4416, 'allowed_misses': 4}, '0.15': {'m9': 285.07407440813046, 'n_calib_spots': 574, 'allowed_misses': 0}} {'f_room_volume_m3': 1, 'f_house_n_rooms': 143350, 'f_plume_room_mean_ppm': 2, 'f_plume_room_win_ppm': 4} 515s
+fit D2_outer_DH-C families=5 rows=1778030 feats=31 w_ah=1.0 21.1s
+DH-C {'1.0': {'m9': 63.254484227910304, 'n_calib_spots': 5034, 'allowed_misses': 5}, '0.15': {'m9': 197.2574508764317, 'n_calib_spots': 693, 'allowed_misses': 0}} {'f_house_ext_wall_len_m': 1362, 'f_plume_room_max_ppm': 4, 'f_plume_room_windward_ppm': 1, 'f_plume_house_max_ppm': 31} 539s
+fit D2_outer_MH-A families=5 rows=1903403 feats=31 w_ah=1.0 23.2s
+MH-A {'1.0': {'m9': 83.10108266386393, 'n_calib_spots': 5238, 'allowed_misses': 5}, '0.15': {'m9': 204.0275460140104, 'n_calib_spots': 745, 'allowed_misses': 0}} {'f_house_volume_m3': 3} 566s
+done 566.1287388801575

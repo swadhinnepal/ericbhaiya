@@ -1,0 +1,208 @@
+{
+ "folds": {
+  "AH-A": {
+   "m9": {
+    "1.0": {
+     "m9": 73.18776690158576,
+     "n_calib_spots": 3874,
+     "allowed_misses": 3
+    },
+    "0.15": {
+     "m9": 126.78618591587738,
+     "n_calib_spots": 584,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_plume_room_win_ppm": 4,
+    "f_plume_house_mean_ppm": 2,
+    "f_plume_openwin_flux": 15
+   },
+   "n_rooms_out_of_range": 21,
+   "n_test_rooms": 382904,
+   "n_train_rows": 1642539,
+   "train_families": [
+    "AH-C",
+    "DH-A",
+    "DH-B",
+    "DH-C",
+    "MH-A"
+   ],
+   "test_houses": [
+    "AH-A_(1)_23.prj",
+    "AH-A_(2)_23.prj"
+   ]
+  },
+  "AH-C": {
+   "m9": {
+    "1.0": {
+     "m9": 60.22160892982424,
+     "n_calib_spots": 3719,
+     "allowed_misses": 3
+    },
+    "0.15": {
+     "m9": 124.9978444975154,
+     "n_calib_spots": 530,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_gen_dist_house_m": 80,
+    "f_gen_dist_room_m": 25,
+    "f_room_area_m2": 1322,
+    "f_room_volume_m3": 658,
+    "f_room_floor_z_m": 92914,
+    "f_house_height_m": 234635,
+    "f_plume_room_max_ppm": 9,
+    "f_plume_room_mean_ppm": 11,
+    "f_plume_room_windward_ppm": 11,
+    "f_plume_house_max_ppm": 55,
+    "f_plume_house_windward_ppm": 1
+   },
+   "n_rooms_out_of_range": 236085,
+   "n_test_rooms": 489732,
+   "n_train_rows": 1535711,
+   "train_families": [
+    "AH-A",
+    "DH-A",
+    "DH-B",
+    "DH-C",
+    "MH-A"
+   ],
+   "test_houses": [
+    "AH-C_(1)_23.prj",
+    "AH-C_(2)_23.prj"
+   ]
+  },
+  "DH-A": {
+   "m9": {
+    "1.0": {
+     "m9": 66.45661563412897,
+     "n_calib_spots": 3744,
+     "allowed_misses": 3
+    },
+    "0.15": {
+     "m9": 150.00107549958403,
+     "n_calib_spots": 567,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_room_area_m2": 9282,
+    "f_room_ext_wall_len_m": 9920,
+    "f_room_open_win_area_m2": 1,
+    "f_house_open_win_area_m2": 18,
+    "f_house_volume_m3": 505
+   },
+   "n_rooms_out_of_range": 11714,
+   "n_test_rooms": 311898,
+   "n_train_rows": 1713545,
+   "train_families": [
+    "AH-A",
+    "AH-C",
+    "DH-B",
+    "DH-C",
+    "MH-A"
+   ],
+   "test_houses": [
+    "DH-A_(1)_23.prj",
+    "DH-A_(2)_23.prj"
+   ]
+  },
+  "DH-B": {
+   "m9": {
+    "1.0": {
+     "m9": 56.045810461716684,
+     "n_calib_spots": 3451,
+     "allowed_misses": 3
+    },
+    "0.15": {
+     "m9": 139.65463981078204,
+     "n_calib_spots": 473,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_room_volume_m3": 1,
+    "f_house_n_rooms": 143350,
+    "f_house_ext_wall_len_m": 151
+   },
+   "n_rooms_out_of_range": 143502,
+   "n_test_rooms": 471456,
+   "n_train_rows": 1553987,
+   "train_families": [
+    "AH-A",
+    "AH-C",
+    "DH-A",
+    "DH-C",
+    "MH-A"
+   ],
+   "test_houses": [
+    "DH-B_(1)_23.prj",
+    "DH-B_(2)_23.prj"
+   ]
+  },
+  "DH-C": {
+   "m9": {
+    "1.0": {
+     "m9": 65.98643195537836,
+     "n_calib_spots": 4069,
+     "allowed_misses": 4
+    },
+    "0.15": {
+     "m9": 181.43498100199741,
+     "n_calib_spots": 592,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_gen_dist_open_win_m": 34,
+    "f_house_ext_wall_len_m": 1362
+   },
+   "n_rooms_out_of_range": 1396,
+   "n_test_rooms": 247413,
+   "n_train_rows": 1778030,
+   "train_families": [
+    "AH-A",
+    "AH-C",
+    "DH-A",
+    "DH-B",
+    "MH-A"
+   ],
+   "test_houses": [
+    "DH-C_(1)_23.prj"
+   ]
+  },
+  "MH-A": {
+   "m9": {
+    "1.0": {
+     "m9": 56.19063898620752,
+     "n_calib_spots": 4273,
+     "allowed_misses": 4
+    },
+    "0.15": {
+     "m9": 146.36247343092697,
+     "n_calib_spots": 644,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_house_volume_m3": 3
+   },
+   "n_rooms_out_of_range": 3,
+   "n_test_rooms": 122040,
+   "n_train_rows": 1903403,
+   "train_families": [
+    "AH-A",
+    "AH-C",
+    "DH-A",
+    "DH-B",
+    "DH-C"
+   ],
+   "test_houses": [
+    "MH-A_(1)_23.prj"
+   ]
+  }
+ },
+ "runtime_s": 464.94522070884705
+}

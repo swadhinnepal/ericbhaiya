@@ -1,0 +1,159 @@
+{
+ "name": "base30det",
+ "design": "D1",
+ "w_ah": 1.0,
+ "features": [
+  "f_gen_dist_house_m",
+  "f_gen_dist_room_m",
+  "f_gen_downwind_room",
+  "f_gen_crosswind_room_m",
+  "f_exhaust_toward_room",
+  "f_room_area_m2",
+  "f_room_volume_m3",
+  "f_room_floor_z_m",
+  "f_room_ext_wall_len_m",
+  "f_room_faces_gen",
+  "f_room_wind_into_wall",
+  "f_room_open_win_area_m2",
+  "f_house_n_open_win",
+  "f_house_open_win_area_m2",
+  "f_gen_dist_open_win_m",
+  "f_wind_speed_ms",
+  "f_temp_diff_c",
+  "f_leak_factor",
+  "f_house_volume_m3",
+  "f_house_n_rooms",
+  "f_house_height_m",
+  "f_house_ext_wall_len_m",
+  "f_plume_room_max_ppm",
+  "f_plume_room_mean_ppm",
+  "f_plume_room_windward_ppm",
+  "f_plume_room_win_ppm",
+  "f_plume_house_max_ppm",
+  "f_plume_house_mean_ppm",
+  "f_plume_house_windward_ppm",
+  "f_plume_openwin_flux"
+ ],
+ "families": [
+  "DH-A",
+  "DH-B",
+  "DH-C",
+  "MH-A"
+ ],
+ "folds": {
+  "DH-A": {
+   "m9": {
+    "1.0": {
+     "m9": 74.38661536344955,
+     "n_calib_spots": 2085,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 75.94381011584184,
+     "n_calib_spots": 325,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_room_area_m2": 9282,
+    "f_room_ext_wall_len_m": 9920,
+    "f_room_open_win_area_m2": 1,
+    "f_house_open_win_area_m2": 18,
+    "f_house_volume_m3": 505,
+    "f_plume_openwin_flux": 19
+   },
+   "n_rooms_out_of_range": 11733,
+   "n_test_rooms": 311898,
+   "train_families": [
+    "DH-B",
+    "DH-C",
+    "MH-A"
+   ]
+  },
+  "DH-B": {
+   "m9": {
+    "1.0": {
+     "m9": 75.70051329895075,
+     "n_calib_spots": 1792,
+     "allowed_misses": 1
+    },
+    "0.15": {
+     "m9": 136.5290695123414,
+     "n_calib_spots": 231,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_room_area_m2": 258,
+    "f_room_volume_m3": 130,
+    "f_house_n_rooms": 143350,
+    "f_house_ext_wall_len_m": 789,
+    "f_plume_room_mean_ppm": 2,
+    "f_plume_room_win_ppm": 4
+   },
+   "n_rooms_out_of_range": 144422,
+   "n_test_rooms": 471456,
+   "train_families": [
+    "DH-A",
+    "DH-C",
+    "MH-A"
+   ]
+  },
+  "DH-C": {
+   "m9": {
+    "1.0": {
+     "m9": 70.55576363713404,
+     "n_calib_spots": 2410,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 120.63480472537854,
+     "n_calib_spots": 350,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_room_floor_z_m": 90571,
+    "f_gen_dist_open_win_m": 34,
+    "f_house_ext_wall_len_m": 1362,
+    "f_plume_room_max_ppm": 17,
+    "f_plume_room_windward_ppm": 1,
+    "f_plume_house_max_ppm": 116,
+    "f_plume_house_windward_ppm": 7
+   },
+   "n_rooms_out_of_range": 91546,
+   "n_test_rooms": 247413,
+   "train_families": [
+    "DH-A",
+    "DH-B",
+    "MH-A"
+   ]
+  },
+  "MH-A": {
+   "m9": {
+    "1.0": {
+     "m9": 74.6932500462836,
+     "n_calib_spots": 2614,
+     "allowed_misses": 2
+    },
+    "0.15": {
+     "m9": 110.81067597521489,
+     "n_calib_spots": 402,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_house_volume_m3": 10771,
+    "f_plume_house_mean_ppm": 26
+   },
+   "n_rooms_out_of_range": 10771,
+   "n_test_rooms": 122040,
+   "train_families": [
+    "DH-A",
+    "DH-B",
+    "DH-C"
+   ]
+  }
+ },
+ "runtime_s": 105.34813785552979
+}

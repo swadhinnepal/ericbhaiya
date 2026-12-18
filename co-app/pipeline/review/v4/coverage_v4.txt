@@ -1,0 +1,11 @@
+== coverage of ../data/features/rooms_v4.json
+demo house (all settings): 96000 rooms, 0 with ANY feature out of range (0.0 %)
+   demo house, 0 open: 24000 rooms, 0 with ANY feature out of range (0.0 %)
+   demo house, 1 open: 24000 rooms, 0 with ANY feature out of range (0.0 %)
+   demo house, 3 open: 24000 rooms, 0 with ANY feature out of range (0.0 %)
+   demo house, 6 open: 24000 rooms, 0 with ANY feature out of range (0.0 %)
+parity file ../model/parity_cases.json: 565 rooms, 0 with ANY feature out of range (0.0 %)
+parity file ../ios/parity/parity_cases.json: 107 rooms, 13 with ANY feature out of range (12.1 %)
+   f_gen_dist_house_m           out     13 (12.1 %)  app values 0..30  training 0.9..20
+   f_gen_dist_room_m            out      1 (0.9 %)  app values 0.8..30  training 0.9..52.7
+   cases with an out-of-range room: ['generator in attached garage', 'negative exhaust angle, very close to wall', 'one room, far, strong wind', 'random house 4 (1x3)', 'random house 7 (1x3)'] 

@@ -1,0 +1,58 @@
+{
+ "features": [
+  "f_gen_dist_house_m",
+  "f_gen_dist_room_m",
+  "f_gen_downwind_room",
+  "f_gen_crosswind_room_m",
+  "f_exhaust_toward_room",
+  "f_room_area_m2",
+  "f_room_volume_m3",
+  "f_room_floor_z_m",
+  "f_room_ext_wall_len_m",
+  "f_room_faces_gen",
+  "f_room_wind_into_wall",
+  "f_room_open_win_area_m2",
+  "f_house_n_open_win",
+  "f_house_open_win_area_m2",
+  "f_gen_dist_open_win_m",
+  "f_wind_speed_ms",
+  "f_temp_diff_c",
+  "f_leak_factor",
+  "f_house_volume_m3",
+  "f_house_n_rooms",
+  "f_house_height_m",
+  "f_house_ext_wall_len_m",
+  "f_plume_room_max_ppm",
+  "f_plume_room_mean_ppm",
+  "f_plume_room_windward_ppm",
+  "f_plume_room_win_ppm",
+  "f_plume_house_max_ppm",
+  "f_plume_house_mean_ppm",
+  "f_plume_house_windward_ppm",
+  "f_plume_openwin_flux"
+ ],
+ "id_columns": [
+  "case_id",
+  "house_name",
+  "room_name",
+  "is_bedroom",
+  "distance_m",
+  "q_kg_h"
+ ],
+ "targets": [
+  "y_peak_ppm",
+  "y_mean_ppm"
+ ],
+ "extra_columns": [
+  "base_house",
+  "variant"
+ ],
+ "n_rows": 533329,
+ "n_cases": 50000,
+ "units": "targets in ppm at 1 kg/h CO (scale linearly with kg/h); features: see model/FEATURE_SPEC.md",
+ "group_column_for_validation": "base_house (hold out all variants of a house together)",
+ "source_sweep": "sweep_v2.parquet",
+ "created": "2026-12-15 08:51:56",
+ "source_code_version_sha1": "817e0bb57c50",
+ "features_code_version_sha1": "817e0bb57c50"
+}

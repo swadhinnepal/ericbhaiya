@@ -1,0 +1,11 @@
+{"written_before_AH_B_scoring": true,
+ "red_ppm": 9.0, "red_d": 0.9144, "red_mult": 1.0,
+ "why": "No red-sooner decision exists (model/validation/red_sooner/ has a tradeoff table and a suggestion of k=2, not a decision) at 23:04 UTC Dec 17, so the final rule = the app's current rule. Secondary rows below are descriptive only.",
+ "secondary": {
+  "b_k1.5": {"red_ppm": 9.0, "red_d": 0.9144, "red_mult": 1.5},
+  "b_k2_suggested": {"red_ppm": 9.0, "red_d": 0.9144, "red_mult": 2.0},
+  "b_k3": {"red_ppm": 9.0, "red_d": 0.9144, "red_mult": 3.0},
+  "d_Dred1.5": {"red_ppm": 9.0, "red_d": 1.5},
+  "d_Dred3": {"red_ppm": 9.0, "red_d": 3.0},
+  "e_close_calm": {"red_ppm": 9.0, "red_d": 0.9144, "calm_d": 6.1, "calm_wind": 3.0}
+ }}

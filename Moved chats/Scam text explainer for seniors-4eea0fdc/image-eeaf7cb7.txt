@@ -1,0 +1,48 @@
+You are a senior AI researcher and a tough competition judge helping a high school team pick a project for the 2027 Presidential SI Challenge (SI = "Super Intelligence," the U.S. government's new name for AI), High School Trailblazer Track.
+
+## Contest facts
+- Trailblazer projects must pass two checks before scoring: (1) ORIGINAL — a new or unique approach, and (2) NATIONAL — a problem affecting the whole U.S., not one town.
+- Scoring (100 pts): SI Solution 20, Use & Validation of SI Concepts 20, Research Supporting Novelty 15 (first tiebreaker), Process & Learning 15, National Challenge Definition 10, Safety 10, Video 10.
+- The team MUST report how they tested the AI's accuracy and how accurate it was.
+- Deadline: Dec 23, 2026. The team has about 7 days to build a working prototype using free tools (Python, public datasets, LLM APIs, open-source models, phone apps). No lab equipment, no hospital or bank data, no special permissions.
+- All work must be new (made after Aug 1, 2026).
+
+## Ideas already rejected (do NOT suggest these or close versions)
+Scam text checkers or scam training for seniors, deepfake spotting games, payment pause apps, bank teller scam copilots, food recall receipt scanners, lead pipe photo identifiers, flooded road detection, fake crypto site detectors, heat alerts for athletes, deer crash predictors, alt-text graders, old handwriting transcription, disaster damage photo triage, invasive species finders, microplastic counters, fake charger spotters, and anything on the contest's sample list (multiplication tutors, spelling bee tools, classroom energy monitors, school crossing drones, bee drones, drawing tutors, poisonous snake/mushroom ID, sign language detection, song prediction, meal planners, homework chatbots, novel theme comparers, drama script assistants, collection classifiers, job predictors, legislation explainers, recipe tools, artery segmentation, writing feedback apps, AI energy-use meters, video editing assistants).
+
+## Your task
+Find 5 strong project plans. Each must attack a MAJOR problem (measured in deaths, dollars, or millions of people affected) that has solid research behind it (government data, peer-reviewed studies, major reports).
+
+Work like this, and actually argue with yourself:
+1. Brainstorm at least 20 candidate ideas across very different areas (health access, disasters, education, environment, infrastructure, public safety, economy, accessibility, agriculture, and others).
+2. Attack every candidate with these 6 tests:
+   - IMPACT: How big is the problem? Give real numbers with sources.
+   - RESEARCH: Is there strong evidence the problem exists AND that this kind of AI approach can help?
+   - NOVELTY: Search the web for existing apps, startups, university research, hackathon projects, and past Presidential AI Challenge winners. If something close exists, name it. The idea only survives if it has a clear, specific difference.
+   - BUILDABLE: Can high schoolers build a working prototype in 7 days with free tools and public data?
+   - MEASURABLE: Is there a clear way to get an accuracy number (a public test dataset, or a labeled set the team can make)?
+   - SAFE: Could a wrong answer hurt someone? If so, can the design prevent that?
+3. Kill any idea that clearly fails a test. Write one line on why. Replace it with a new idea and test that one too.
+4. Repeat until 5 ideas pass all 6 tests. Then argue AGAINST each survivor one last time as a harsh judge would, and fix or replace any that break.
+
+## Output format
+Start with a short "Kill log" table: idea | test it failed | one-line reason.
+
+Then, for each of the 5 final plans:
+- **Name + one-sentence pitch**
+- **The problem:** 2-3 key facts with sources (links)
+- **The AI solution:** what it does, step by step, in plain words, and which AI method it uses (computer vision, NLP, prediction model, etc.)
+- **Why it's new:** what already exists (named, with links) and exactly what this does that they don't
+- **Data:** the specific public dataset(s) to use, with links
+- **7-day build plan:** day-by-day
+- **Accuracy test:** how to measure it, and what a good result would look like
+- **Safety plan:** main risks and how the design handles them
+- **Biggest weakness:** the one thing a judge would attack, and how to answer it
+
+End with a ranking of the 5 from best to worst for winning this contest, with one sentence each on why.
+
+## Quality checks before you answer
+- Every statistic has a real source link. Do not make up numbers or links. If you can't find a source, say so.
+- Every "why it's new" claim is backed by an actual search, not a guess.
+- No idea from the rejected list, even renamed.
+- Use plain, simple English that a high schooler can read fast.

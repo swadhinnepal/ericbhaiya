@@ -1,0 +1,100 @@
+{
+ "file": "sweep_robust_x2.parquet",
+ "n_cases": 1000,
+ "n_ok": 1000,
+ "n_failed": 0,
+ "seed": 1,
+ "sampling": "Latin hypercube (stdlib random), log-spaced where noted",
+ "houses": [
+  "DH-A_(1)_23.prj",
+  "DH-A_(2)_23.prj",
+  "DH-B_(1)_23.prj",
+  "DH-B_(2)_23.prj",
+  "DH-C_(1)_23.prj",
+  "MH-A_(1)_23.prj"
+ ],
+ "exhaust_options": [
+  "toward",
+  "away",
+  "side"
+ ],
+ "n_windows_options": [
+  0,
+  1,
+  2
+ ],
+ "ranges": {
+  "distance_m": [
+   0.9,
+   14.0,
+   "log"
+  ],
+  "angle_deg": [
+   0.0,
+   360.0,
+   "lin"
+  ],
+  "wind_speed": [
+   0.5,
+   10.0,
+   "log"
+  ],
+  "wind_dir": [
+   0.0,
+   360.0,
+   "lin"
+  ],
+  "temp_c": [
+   -10.0,
+   35.0,
+   "lin"
+  ],
+  "leak_factor": [
+   0.6,
+   1.8,
+   "lin"
+  ],
+  "window_area_m2": [
+   0.05,
+   0.31,
+   "lin"
+  ]
+ },
+ "indoor_temp_c": 20.0,
+ "emission_kg_h": 1.0,
+ "hours": 8,
+ "time_step_min": 5,
+ "units": {
+  "room_*_ppm": "ppm (1 ppm = 1.145 mg/m3)",
+  "op_outdoor_co_mgm3": "mg/m3"
+ },
+ "plume_scale": 2.0,
+ "plume_params": {
+  "jet_len": 1.0,
+  "u_min": 0.3,
+  "u_frac": 0.6,
+  "sig0": 0.5,
+  "sigth_a": 0.2,
+  "sigth_b": 0.4,
+  "sigz_a": 1.0,
+  "h_eff": 0.6,
+  "k_pool": 0.02,
+  "k_pool_u": 3.148,
+  "wall_gain": 30.52,
+  "ww_frac": 0.894,
+  "ang_pow": 2.0,
+  "shield": 0.15,
+  "cavity": 0.25,
+  "lw_cav": 90.0,
+  "lw_pow": 8.0,
+  "ww_pow": 4.0
+ },
+ "code_version_sha1": "2a2447e6476a",
+ "contamx": "contamxpy 0.0.9 / ContamX 3.4.1",
+ "python": "3.13.18",
+ "workers": 4,
+ "wall_time_s": 3.7,
+ "mean_run_s_per_case_per_worker": 0.0139,
+ "created": "2026-12-15 08:31:47",
+ "columns_note": "One row per case. room_* lists are aligned with room_names. op_* lists have one entry per outside opening (leaks, vents, doors and the added open windows); op_downwindness = cos(angle between the wind's travel direction and generator->opening), +1 straight downwind. op_wind_into_wall = +1 wind blows straight at that wall. op_wall_faces_gen = +1 wall faces the generator."
+}

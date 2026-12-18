@@ -1,0 +1,360 @@
+{
+ "n_2006_DH": 83,
+ "versions": [
+  "ContamW 2.4a 0"
+ ],
+ "n_with_scale_line": 0,
+ "n_plan_codes": 35,
+ "n_distinct_sketches": 51,
+ "sketches_shared_by_2plus_files": 19,
+ "sketches_shared_with_area_ratio_ge_1_5": 0,
+ "worst_reuse": [
+  {
+   "sketch": "7fd3e6f571",
+   "files": [
+    "DH-57.prj",
+    "DH-72.prj"
+   ],
+   "plans": [
+    "DH-B(3)"
+   ],
+   "floor_area_min": 176.2,
+   "floor_area_max": 180.4,
+   "ratio": 1.02
+  },
+  {
+   "sketch": "089fa8a5a7",
+   "files": [
+    "DH-1.prj",
+    "DH-35.prj",
+    "DH-64.prj"
+   ],
+   "plans": [
+    "DH-B(1)"
+   ],
+   "floor_area_min": 174.7,
+   "floor_area_max": 174.7,
+   "ratio": 1.0
+  },
+  {
+   "sketch": "f88515ee03",
+   "files": [
+    "DH-2.prj",
+    "DH-19.prj",
+    "DH-25.prj"
+   ],
+   "plans": [
+    "DH-A(8)"
+   ],
+   "floor_area_min": 105.5,
+   "floor_area_max": 105.5,
+   "ratio": 1.0
+  }
+ ],
+ "storey_sketches_drawn_identically_but_area_differs_ge_1_2": 0,
+ "storey_sketch_reuse_worst": [
+  {
+   "storey_sketch": "c2877f5393",
+   "members": [
+    "DH-17.prj:<5>:62.2",
+    "DH-20.prj:<5>:66.0",
+    "DH-58.prj:<5>:62.2"
+   ],
+   "area_min": 62.2,
+   "area_max": 66.0,
+   "ratio": 1.06
+  },
+  {
+   "storey_sketch": "d9e7002e80",
+   "members": [
+    "DH-57.prj:firstfloor:176.2",
+    "DH-72.prj:firstfloor:180.4"
+   ],
+   "area_min": 176.2,
+   "area_max": 180.4,
+   "ratio": 1.02
+  },
+  {
+   "storey_sketch": "7b093ab0fe",
+   "members": [
+    "DH-1.prj:firstfloor:174.7",
+    "DH-13.prj:firstfloor:174.7",
+    "DH-30.prj:firstfloor:174.7",
+    "DH-35.prj:firstfloor:174.7",
+    "DH-64.prj:firstfloor:174.7",
+    "DH-82.prj:firstfloor:174.7"
+   ],
+   "area_min": 174.7,
+   "area_max": 174.7,
+   "ratio": 1.0
+  },
+  {
+   "storey_sketch": "8348c6e7d0",
+   "members": [
+    "DH-2.prj:basement:51.9",
+    "DH-19.prj:basement:51.9",
+    "DH-25.prj:basement:51.9",
+    "DH-27.prj:basement:51.9",
+    "DH-49.prj:basement:51.9",
+    "DH-83.prj:basement:51.9"
+   ],
+   "area_min": 51.9,
+   "area_max": 51.9,
+   "ratio": 1.0
+  },
+  {
+   "storey_sketch": "50ef4e4e1d",
+   "members": [
+    "DH-2.prj:firstfloor:53.5",
+    "DH-19.prj:firstfloor:53.5",
+    "DH-25.prj:firstfloor:53.5",
+    "DH-44.prj:firstfloor:53.5"
+   ],
+   "area_min": 53.5,
+   "area_max": 53.5,
+   "ratio": 1.0
+  },
+  {
+   "storey_sketch": "00b3f1fb60",
+   "members": [
+    "DH-3.prj:firstfloor:86.2",
+    "DH-26.prj:firstfloor:86.2",
+    "DH-61.prj:firstfloor:86.2",
+    "DH-70.prj:firstfloor:86.2"
+   ],
+   "area_min": 86.2,
+   "area_max": 86.2,
+   "ratio": 1.0
+  }
+ ],
+ "n_2006_files_storey_bigger_than_its_wall_box_at_1ft_per_cell": 13,
+ "families": {
+  "DH-A": {
+   "n_files": 33,
+   "plans": [
+    "DH-A(1)",
+    "DH-A(2)",
+    "DH-A(3)",
+    "DH-A(4)",
+    "DH-A(5)",
+    "DH-A(6)",
+    "DH-A(7)",
+    "DH-A(8)",
+    "DH-A(9)"
+   ],
+   "storeys": [
+    1,
+    2
+   ],
+   "floor_area_m2": [
+    86.2,
+    107.0
+   ],
+   "rooms": [
+    5,
+    10
+   ]
+  },
+  "DH-B": {
+   "n_files": 15,
+   "plans": [
+    "DH-B(1)",
+    "DH-B(2)",
+    "DH-B(3)",
+    "DH-B(4)",
+    "DH-B(5)"
+   ],
+   "storeys": [
+    1,
+    2
+   ],
+   "floor_area_m2": [
+    174.6,
+    193.0
+   ],
+   "rooms": [
+    7,
+    12
+   ]
+  },
+  "DH-C": {
+   "n_files": 2,
+   "plans": [
+    "DH-C(1)",
+    "DH-C(2)"
+   ],
+   "storeys": [
+    1
+   ],
+   "floor_area_m2": [
+    275.6,
+    275.6
+   ],
+   "rooms": [
+    11,
+    12
+   ]
+  },
+  "DH-D": {
+   "n_files": 10,
+   "plans": [
+    "DH-D(1)",
+    "DH-D(2)",
+    "DH-D(3)",
+    "DH-D(4)"
+   ],
+   "storeys": [
+    2,
+    3
+   ],
+   "floor_area_m2": [
+    107.0,
+    107.0
+   ],
+   "rooms": [
+    11,
+    12
+   ]
+  },
+  "DH-E": {
+   "n_files": 12,
+   "plans": [
+    "DH-E(1)",
+    "DH-E(2)",
+    "DH-E(3)",
+    "DH-E(4)",
+    "DH-E(5)",
+    "DH-E(6)",
+    "DH-E(7)",
+    "DH-E(8)"
+   ],
+   "storeys": [
+    2,
+    3
+   ],
+   "floor_area_m2": [
+    161.8,
+    187.6
+   ],
+   "rooms": [
+    12,
+    16
+   ]
+  },
+  "DH-F": {
+   "n_files": 9,
+   "plans": [
+    "DH-F(1)",
+    "DH-F(2)",
+    "DH-F(3)",
+    "DH-F(4)",
+    "DH-F(5)"
+   ],
+   "storeys": [
+    2,
+    3
+   ],
+   "floor_area_m2": [
+    275.6,
+    282.2
+   ],
+   "rooms": [
+    15,
+    17
+   ]
+  },
+  "DH-G": {
+   "n_files": 2,
+   "plans": [
+    "DH-G(1)",
+    "DH-G(2)"
+   ],
+   "storeys": [
+    3
+   ],
+   "floor_area_m2": [
+    353.7,
+    361.9
+   ],
+   "rooms": [
+    13,
+    14
+   ]
+  }
+ },
+ "training": [
+  {
+   "file": "DH-A_(1)_23.prj",
+   "version": "ContamW 3.4.0.6 0",
+   "scale_m_per_cell": 0.3048,
+   "storeys": 1,
+   "rooms": 8,
+   "floor_area_m2": 181.9,
+   "garage": true,
+   "basement": false,
+   "crawlspace": false,
+   "outdoor_paths": 55
+  },
+  {
+   "file": "DH-A_(2)_23.prj",
+   "version": "ContamW 3.4.0.6 0",
+   "scale_m_per_cell": 0.3048,
+   "storeys": 1,
+   "rooms": 10,
+   "floor_area_m2": 312.8,
+   "garage": true,
+   "basement": false,
+   "crawlspace": false,
+   "outdoor_paths": 57
+  },
+  {
+   "file": "DH-B_(1)_23.prj",
+   "version": "ContamW 3.4.0.6 0",
+   "scale_m_per_cell": 0.3048,
+   "storeys": 2,
+   "rooms": 11,
+   "floor_area_m2": 173.8,
+   "garage": true,
+   "basement": false,
+   "crawlspace": false,
+   "outdoor_paths": 72
+  },
+  {
+   "file": "DH-B_(2)_23.prj",
+   "version": "ContamW 3.4.0.6 0",
+   "scale_m_per_cell": 0.3048,
+   "storeys": 2,
+   "rooms": 15,
+   "floor_area_m2": 304.6,
+   "garage": true,
+   "basement": false,
+   "crawlspace": false,
+   "outdoor_paths": 78
+  },
+  {
+   "file": "DH-C_(1)_23.prj",
+   "version": "ContamW 3.4.0.6 0",
+   "scale_m_per_cell": 0.3048,
+   "storeys": 3,
+   "rooms": 13,
+   "floor_area_m2": 313.1,
+   "garage": true,
+   "basement": true,
+   "crawlspace": false,
+   "outdoor_paths": 72
+  },
+  {
+   "file": "MH-A_(1)_23.prj",
+   "version": "ContamW 3.4.0.6 0",
+   "scale_m_per_cell": 0.3048,
+   "storeys": 1,
+   "rooms": 7,
+   "floor_area_m2": 92.8,
+   "garage": false,
+   "basement": false,
+   "crawlspace": true,
+   "outdoor_paths": 46
+  }
+ ],
+ "plan_codes_found_in_tn2329": 83
+}

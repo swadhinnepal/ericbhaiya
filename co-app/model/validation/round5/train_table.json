@@ -1,0 +1,60 @@
+{
+ "rows": 2025443,
+ "cases": 90000,
+ "families": [
+  "AH-A",
+  "AH-C",
+  "DH-A",
+  "DH-B",
+  "DH-C",
+  "MH-A"
+ ],
+ "ah_case_id_offset": 1000000,
+ "per_house": {
+  "AH-A_(1)_23.prj": {
+   "rows": 180967,
+   "cases": 10000
+  },
+  "AH-A_(2)_23.prj": {
+   "rows": 201937,
+   "cases": 10000
+  },
+  "AH-C_(1)_23.prj": {
+   "rows": 234635,
+   "cases": 10000
+  },
+  "AH-C_(2)_23.prj": {
+   "rows": 255097,
+   "cases": 10000
+  },
+  "DH-A_(1)_23.prj": {
+   "rows": 138960,
+   "cases": 8333
+  },
+  "DH-A_(2)_23.prj": {
+   "rows": 172938,
+   "cases": 8334
+  },
+  "DH-B_(1)_23.prj": {
+   "rows": 201587,
+   "cases": 8333
+  },
+  "DH-B_(2)_23.prj": {
+   "rows": 269869,
+   "cases": 8334
+  },
+  "DH-C_(1)_23.prj": {
+   "rows": 247413,
+   "cases": 8332
+  },
+  "MH-A_(1)_23.prj": {
+   "rows": 122040,
+   "cases": 8334
+  }
+ },
+ "sha256": "bf1e8240f1cf3edf47f810602d795bd43ab051b29da44bb31cc9153760e7e6ba",
+ "inputs_sha256": {
+  "/tmp/r5/data/rooms_v4.parquet": "edfe8f2764ba72fd71e69ee96dd7539decd4cbbdb8d6838603cb4e57e53e9a2c",
+  "/tmp/r5/data/rooms_ah_v5_train.parquet": "3330b5b1aa7b100f5b01b8d845c58c171a6049c2525fef17aa1b595fb3601f4f"
+ }
+}

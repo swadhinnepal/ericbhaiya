@@ -1,0 +1,37 @@
+{
+ "scheme": "C",
+ "folds": {
+  "DH-A_(1)_23.prj": {
+   "m9": 56.51828516263846,
+   "n_calib_spots": 2551,
+   "allowed_misses": 2
+  },
+  "DH-A_(2)_23.prj": {
+   "m9": 61.38974526999801,
+   "n_calib_spots": 2501,
+   "allowed_misses": 2
+  },
+  "DH-B_(1)_23.prj": {
+   "m9": 61.2466953283672,
+   "n_calib_spots": 2444,
+   "allowed_misses": 2
+  },
+  "DH-B_(2)_23.prj": {
+   "m9": 69.25886402221616,
+   "n_calib_spots": 2315,
+   "allowed_misses": 2
+  },
+  "DH-C_(1)_23.prj": {
+   "m9": 47.54518605181054,
+   "n_calib_spots": 2410,
+   "allowed_misses": 2
+  },
+  "MH-A_(1)_23.prj": {
+   "m9": 92.91990377345206,
+   "n_calib_spots": 2614,
+   "allowed_misses": 2
+  }
+ },
+ "max_abs_dlog10_vs_blind": 0.0,
+ "n_spots_matched": 190204
+}

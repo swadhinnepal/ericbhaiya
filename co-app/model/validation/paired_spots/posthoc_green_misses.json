@@ -1,0 +1,15 @@
+{
+ "q1": [
+  {
+   "pair_id": 1329,
+   "slot": 1,
+   "house": "AH-B_(2)_23.prj",
+   "distance_m": 7.56,
+   "wind_ms": 9.33,
+   "estimate_worst_ppm": 0.124,
+   "simulated_worst_ppm": 9.43,
+   "partner_answer": "YELLOW"
+  }
+ ],
+ "q3": []
+}

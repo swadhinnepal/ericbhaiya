@@ -1,0 +1,16 @@
+{
+ "outer_MH-A": {
+  "max_abs_diff_log10": 0.0,
+  "mean_abs_diff": 0.0,
+  "rmse_vs_truth_refit": 0.6808039297559799,
+  "rmse_vs_truth_saved": 0.6808039297559799
+ },
+ "pair_MH-A+DH-A1_on_DH-A1": {
+  "max_abs_diff_log10": 0.0,
+  "mean_abs_diff": 0.0
+ },
+ "LEAKY_all6_on_MH-A": {
+  "rmse_vs_truth": 0.5088741811760307,
+  "mean_abs_diff_vs_saved_outer": 0.2300884266628161
+ }
+}

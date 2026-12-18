@@ -1,0 +1,74 @@
+{
+ "merge 0|1": {
+  "<9": {
+   "RED": 603,
+   "YELLOW": 19527,
+   "GREEN": 7365
+  },
+  "9-70": {
+   "RED": 6589,
+   "YELLOW": 6611,
+   "GREEN": 0
+  },
+  ">=70": {
+   "RED": 8973,
+   "YELLOW": 332,
+   "GREEN": 0
+  },
+  "blocked_rooms": 0
+ },
+ "merge 0|0.15": {
+  "<9": {
+   "RED": 621,
+   "YELLOW": 29946,
+   "GREEN": 9082
+  },
+  "9-70": {
+   "RED": 5263,
+   "YELLOW": 4592,
+   "GREEN": 0
+  },
+  ">=70": {
+   "RED": 402,
+   "YELLOW": 94,
+   "GREEN": 0
+  },
+  "blocked_rooms": 0
+ },
+ "all merges|1": {
+  "<9": {
+   "RED": 2591,
+   "YELLOW": 74072,
+   "GREEN": 27685
+  },
+  "9-70": {
+   "RED": 26178,
+   "YELLOW": 24258,
+   "GREEN": 0
+  },
+  ">=70": {
+   "RED": 34041,
+   "YELLOW": 1379,
+   "GREEN": 0
+  },
+  "blocked_rooms": 0
+ },
+ "all merges|0.15": {
+  "<9": {
+   "RED": 2996,
+   "YELLOW": 113784,
+   "GREEN": 34003
+  },
+  "9-70": {
+   "RED": 20749,
+   "YELLOW": 16802,
+   "GREEN": 0
+  },
+  ">=70": {
+   "RED": 1480,
+   "YELLOW": 390,
+   "GREEN": 0
+  },
+  "blocked_rooms": 0
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "file": "sweep_v3.parquet",
+ "n_cases": 50000,
+ "n_ok": 50000,
+ "n_failed": 0,
+ "seed": 3,
+ "sampling": "Latin hypercube (stdlib random), log-spaced where noted",
+ "houses": [
+  "DH-A_(1)_23.prj",
+  "DH-A_(2)_23.prj",
+  "DH-B_(1)_23.prj",
+  "DH-B_(2)_23.prj",
+  "DH-C_(1)_23.prj",
+  "MH-A_(1)_23.prj"
+ ],
+ "exhaust_options": [
+  "toward",
+  "away",
+  "side",
+  "random"
+ ],
+ "n_windows_options": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "ranges": {
+  "distance_m": [
+   0.9,
+   20.0,
+   "log"
+  ],
+  "angle_deg": [
+   0.0,
+   360.0,
+   "lin"
+  ],
+  "wind_speed": [
+   0.5,
+   10.0,
+   "log"
+  ],
+  "wind_speed_calm": [
+   0.1,
+   0.5,
+   "log"
+  ],
+  "calm_fraction": 0.15,
+  "wind_dir": [
+   0.0,
+   360.0,
+   "lin"
+  ],
+  "temp_c": [
+   -10.0,
+   35.0,
+   "lin"
+  ],
+  "leak_factor": [
+   0.6,
+   2.0,
+   "lin"
+  ],
+  "n_open_probs": [
+   0.35,
+   0.35,
+   0.2,
+   0.1
+  ],
+  "window_width_m": [
+   0.4,
+   1.2,
+   "lin"
+  ],
+  "window_open_height_m": [
+   0.1,
+   0.6,
+   "lin"
+  ],
+  "door_fraction": 0.2,
+  "door_width_m": 0.9,
+  "door_height_m": 2.0,
+  "door_open": [
+   0.2,
+   1.0,
+   "lin"
+  ],
+  "door_centre_m": 1.0,
+  "stretch": [
+   0.8,
+   1.25,
+   "log"
+  ],
+  "ceil_f": [
+   0.9,
+   1.2,
+   "lin"
+  ],
+  "wall_sigma": 0.35,
+  "orig_fraction": 0.2
+ },
+ "indoor_temp_c": "sampled: T_out > 20 C: T_out + U(0, 4); else U(max(T_out + 3, 10), 22) C (features.indoor_temp_range); attic/crawlspace = outdoor, garage = mean of indoor and outdoor",
+ "emission_kg_h": 1.0,
+ "hours": 8,
+ "time_step_min": 5,
+ "units": {
+  "room_*_ppm": "ppm = mole fraction x 1e6 (kg/kg x 28.965/28.010 x 1e6; round 2)",
+  "op_outdoor_co_mgm3": "mg/m3 (converted to kg/kg with the air density at the outdoor temperature)",
+  "max_outdoor_ppm": "highest outdoor CO at any opening, ppm"
+ },
+ "plume_scale": 1.0,
+ "plume_params": {
+  "jet_len": 0.3066,
+  "u_min": 0.3,
+  "u_frac": 0.6,
+  "sig0": 0.5,
+  "sigth_a": 0.2,
+  "sigth_b": 0.4,
+  "sigz_a": 0.0873,
+  "h_eff": 0.6,
+  "buoy_f13": 0.0,
+  "k_pool": 0.0104,
+  "k_pool_u": 1.8535,
+  "wall_gain": 29.4204,
+  "ww_frac": 0.4424,
+  "ang_pow": 2.0,
+  "shield": 0.15,
+  "cavity": 0.25,
+  "lw_cav": 45.0,
+  "lw_pow": 8.0,
+  "ww_pow": 4.0
+ },
+ "plume_params_cautious": {
+  "jet_len": 3.2691,
+  "u_min": 0.3,
+  "u_frac": 0.6,
+  "sig0": 0.5,
+  "sigth_a": 0.03,
+  "sigth_b": 0.4,
+  "sigz_a": 0.03,
+  "h_eff": 0.6,
+  "buoy_f13": 0.2912,
+  "k_pool": 0.0104,
+  "k_pool_u": 2.9999,
+  "wall_gain": 39.9989,
+  "ww_frac": 0.1578,
+  "ang_pow": 2.0,
+  "shield": 0.15,
+  "cavity": 0.25,
+  "lw_cav": 45.0,
+  "lw_pow": 8.0,
+  "ww_pow": 1.0962
+ },
+ "label_sets": {
+  "central": "room_peak_ppm, room_mean_ppm (plume.DEFAULTS, fitted to NIST TN 1637)",
+  "cautious": "room_peak_ppm_cautious, room_mean_ppm_cautious (plume.CAUTIOUS, fitted to NIST TN 1666 with TN 1637 as a floor); same CONTAM run, second CO tracer"
+ },
+ "house_leak_corrections": {
+  "DH-B_(1)_23.prj": {
+   "ext_wall": 0.0329
+  }
+ },
+ "code_version_sha1": "ba67eecef3cf",
+ "contamx": "contamxpy 0.0.9 / ContamX 3.4.1",
+ "python": "3.13.18",
+ "workers": 4,
+ "wall_time_s": 347.7,
+ "mean_run_s_per_case_per_worker": 0.0272,
+ "created": "2026-12-15 12:11:37",
+ "columns_note": "One row per case. room_* lists are aligned with room_names. op_* lists have one entry per outside opening (leaks, vents, doors and the added open windows); op_downwindness = cos(angle between the wind's travel direction and generator->opening), +1 straight downwind. op_wind_into_wall = +1 wind blows straight at that wall. op_wall_faces_gen = +1 wall faces the generator.",
+ "augmentation_note": "Each case runs on a VARIANT of one of the 6 NIST houses: stretched (sx, sy), ceiling factor (ceil_f), random leakage per outside wall (wall_sigma, variant_seed; wall_leak_mult_json). No mirror/rotation in v3 (mirror=False, rot90=0). Variants are NOT new houses: use base_house to hold out all variants of a house in validation. Positions are in the variant's own frame.",
+ "sha256_parquet": "c6ab10e002f0816ba6fdafcce3bf930bb5072481cc980548350ba016002f703d",
+ "command": "python sweep.py --v3 --n 50000 --seed 3 --out sweep_v3 --features v3",
+ "pip_freeze": [
+  "attrs==26.1.0",
+  "cattrs==26.2.1",
+  "cffi==2.1.1",
+  "cloudpickle==3.1.3",
+  "contamxpy==0.0.9",
+  "contourpy==1.4.0",
+  "coremltools==9.0",
+  "cycler==0.12.1",
+  "fonttools==4.69.1",
+  "joblib==1.6.0",
+  "kiwisolver==1.5.1",
+  "matplotlib==3.11.2",
+  "mpmath==1.3.0",
+  "narwhals==2.31.0",
+  "numpy==2.5.5",
+  "nvidia-nccl-cu13==2.32.7",
+  "packaging==26.4",
+  "pandas==3.1.2",
+  "pillow==13.0.0",
+  "protobuf==7.37.0",
+  "pyaml==26.7.0",
+  "pyarrow==26.0.1",
+  "pycparser==3.12",
+  "pyparsing==3.3.3",
+  "python-dateutil==4.0.0",
+  "PyYAML==6.0.5",
+  "scikit-learn==1.10.0",
+  "scipy==1.18.1",
+  "sympy==1.14.0",
+  "threadpoolctl==3.8.0",
+  "tqdm==4.70.1",
+  "typing_extensions==4.16.0",
+  "tzdata==2026.6",
+  "xgboost==3.4.1"
+ ],
+ "code_version_note": "code_version_sha1 = sha1 of all pipeline/*.py when this manifest was written (end of the run). If the files have changed since, see pipeline/review/ROUND2_CHANGES.md."
+}

@@ -1,0 +1,24 @@
+case,distance_m,wind_from_deg,wind_ms,outdoor_C,indoor_C,window_m2,exhaust,nist_peak_mgm3,nist_source,weight,ours_peak_mgm3,ours_worst_room,ratio_ours_over_nist,ours_outdoor_at_window_mgm3,window_in_m3h,window_out_m3h,house_ach
+"S1  0.9m upwind, exhaust toward",0.9,180,5,20,20.0,0.31,T,142,text,1.0,137.43,living_room,0.97,137.3,403.1,0.0,1.82
+"S2  0.9m upwind, exhaust away",0.9,180,5,20,20.0,0.31,A,134,text,1.0,170.28,living_room,1.27,170.7,403.1,0.0,1.82
+S5  4.6m upwind,4.6,180,5,20,20.0,0.31,T,21,text,1.0,25.65,living_room,1.22,25.7,403.1,0.0,1.82
+"Fig7 0.9m upwind, 0.05 m2 window",0.9,180,5,20,20.0,0.05,T,129,Fig 7,0.5,138.1,living_room,1.07,137.3,224.7,0.0,1.18
+"Fig7 4.6m upwind, 0.05 m2 window",4.6,180,5,20,20.0,0.05,T,19,Fig 7,0.5,25.33,living_room,1.33,25.7,224.7,0.0,1.18
+Fig7 7.6m upwind,7.6,180,5,20,20.0,0.31,T,3,Fig 7,0.5,5.24,living_room,1.75,5.2,403.1,0.0,1.82
+Fig7 0.9m downwind,0.9,0,5,20,20.0,0.31,T,1,Fig 7,0.3,2.85,bedroom_1,2.85,67.8,0.0,48.9,0.38
+Fig7 4.6m downwind,4.6,0,5,20,20.0,0.31,T,1,Fig 7,0.3,0.45,kitchen,0.45,62.9,0.0,48.9,0.38
+"Fig8 0.9m, 1 m/s",0.9,180,1,20,20.0,0.31,T,695,Fig 8,0.5,578.17,living_room,0.83,579.8,51.2,0.0,0.23
+"Fig8 0.9m, 1 m/s, dT=-20C",0.9,180,1,0,20.0,0.31,T,715,text,1.0,555.77,living_room,0.78,579.8,105.5,108.7,0.82
+"Fig8 0.9m, 1 m/s, dT=+10C",0.9,180,1,30,20.0,0.31,T,15,Fig 8,0.0,540.36,living_room,36.02,579.8,92.0,50.0,0.51
+"Fig8 0.9m, 10 m/s",0.9,180,10,20,20.0,0.31,T,75,Fig 8,0.5,70.27,living_room,0.94,70.2,972.4,0.0,4.41
+"Fig8 4.6m, 1 m/s",4.6,180,1,20,20.0,0.31,T,85,Fig 8,0.5,72.51,living_room,0.85,72.7,51.2,0.0,0.23
+"Fig8 4.6m, 1 m/s, dT=-20C",4.6,180,1,0,20.0,0.31,T,89,text,1.0,72.57,living_room,0.82,72.7,105.5,108.7,0.82
+"Fig8 4.6m, 10 m/s",4.6,180,10,20,20.0,0.31,T,20,Fig 8,0.5,14.37,living_room,0.72,14.4,972.4,0.0,4.41
+"Fig8 7.6m, 1 m/s",7.6,180,1,20,20.0,0.31,T,12,Fig 8,0.5,14.93,living_room,1.24,15.0,51.2,0.0,0.23
+"Fig8 7.6m, 10 m/s",7.6,180,10,20,20.0,0.31,T,3,Fig 8,0.5,2.97,living_room,0.99,3.0,972.4,0.0,4.41
+"Fig8 0.9m, 1 m/s, wind 30deg off",0.9,210,1,20,20.0,0.31,T,3,Fig 8,0.0,427.0,living_room,142.33,429.8,43.8,0.0,0.2
+"Fig8 0.9m, 10 m/s, wind 30deg off",0.9,210,10,20,20.0,0.31,T,3,Fig 8,0.0,49.75,living_room,16.58,49.7,831.6,0.0,3.77
+"Fig8 4.6m, 1 m/s, wind 30deg off",4.6,210,1,20,20.0,0.31,T,3,Fig 8,0.0,66.95,living_room,22.32,67.4,43.8,0.0,0.2
+"Fig6 outdoor at back wall, 0.9m downwind (outdoor!)",0.9,0,5,20,20.0,,T,160.0,Fig 6 shading,,67.8,(outdoor),0.42,,,,
+"Fig6 outdoor at back wall, 4.6m downwind (outdoor!)",4.6,0,5,20,20.0,,T,100.0,Fig 6 shading,,62.9,(outdoor),0.63,,,,
+"Fig6 outdoor at back wall, 7.6m downwind (outdoor!)",7.6,0,5,20,20.0,,T,5.0,Fig 6 shading,,22.5,(outdoor),4.49,,,,

@@ -1,0 +1,42 @@
+{
+ "rule": "pre-registered: stage 1 = D1, D2 (weight 1); stage 2 (only if no stage-1 design passes) = D1w, D2w (weight 0.25). Among passing designs: fewest yellow >= 70 ppm spots in dev (pooled, merge 0, summed over 0.15/1/3 kg/h); within 1 %: fewer features / weight 1. No pass: no candidate ships; AH-B scored once with D2 (weight 1) for the record.",
+ "designs": {
+  "D1": {
+   "all_pass": false,
+   "yellow70_sum": 461,
+   "failed": [
+    "c_pass@1.0"
+   ]
+  },
+  "D2": {
+   "all_pass": false,
+   "yellow70_sum": 474,
+   "failed": [
+    "b_pass@0.15",
+    "c_pass@1.0"
+   ]
+  },
+  "D1w": {
+   "all_pass": false,
+   "yellow70_sum": 472,
+   "failed": [
+    "c_pass@1.0"
+   ]
+  },
+  "D2w": {
+   "all_pass": false,
+   "yellow70_sum": 455,
+   "failed": [
+    "c_pass@1.0"
+   ]
+  }
+ },
+ "chosen": null,
+ "ship_possible": false,
+ "record_design": "D2",
+ "record_spec": {
+  "design": "D2",
+  "w_ah": 1.0,
+  "n_features": 31
+ }
+}

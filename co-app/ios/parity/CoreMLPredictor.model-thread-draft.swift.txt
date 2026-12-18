@@ -1,0 +1,265 @@
+import Foundation
+import CoreML
+import CoreGraphics
+
+// MARK: - What the feature builder must provide
+//
+// The model does not look at the house picture. It looks at a short list of numbers per room
+// (distance to the generator, wind, leakiness, ...), listed in model/feature_order.json and explained
+// in model/FEATURE_SPEC.md. Turning the house + generator + weather into those numbers is the job of
+// FeatureBuilder (written in a separate step, in its own file). It only has to conform to this protocol:
+//
+//     struct FeatureBuilder: RoomFeatureBuilding { ... }
+//
+// and then the app creates the predictor with   CoreMLPredictor(featureBuilder: FeatureBuilder())
+
+/// Builds the model's input numbers for ONE room.
+protocol RoomFeatureBuilding {
+    /// Keys must be exactly the names in model/feature_order.json (the model also stores that list).
+    /// Every key must be present and every value a real number: the training data had no missing values,
+    /// so a NaN or infinity means a bug in the feature code, and the predictor refuses to use it.
+    func features(room: HouseModel.Room, house: HouseModel, generator: GeneratorPlacement,
+                  weather: Weather, yearBuilt: YearBuilt, generatorType: GeneratorType) -> [String: Double]
+}
+
+// MARK: - The Core ML model itself (thin wrapper around GenSpotCO.mlmodel)
+
+enum GenSpotModelError: Error, CustomStringConvertible {
+    case notInBundle
+    case missingFeature(String)
+    case notFinite(String)
+    case badOutput
+
+    var description: String {
+        switch self {
+        case .notInBundle: return "GenSpotCO.mlmodel is not in the app. Drag it into Xcode and tick the GenSpot target."
+        case .missingFeature(let n): return "FeatureBuilder did not provide the feature '\(n)'."
+        case .notFinite(let n): return "FeatureBuilder gave NaN or infinity for '\(n)'."
+        case .badOutput: return "The model returned no 'log_peak_ppm' value."
+        }
+    }
+}
+
+/// Loads GenSpotCO and turns rows of numbers into peak CO in ppm.
+///
+/// The model answers in "log units": value = log10(peak ppm per 1 kg/h of CO + floor), floor = 0.05 ppm.
+/// We undo that:   ppm = (10^value - floor) * kgPerHour
+/// (The log base and floor are read from the model file, so a retrained model with other settings still works.)
+/// It is per 1 kg/h because CONTAM is linear: twice the CO from the generator means twice the CO indoors.
+final class GenSpotCOModel {
+    let model: MLModel
+    /// Input names in the order the model was trained on (read from the model file itself).
+    let featureOrder: [String]
+    let ppmFloor: Double
+    let logBase10: Bool
+    let version: String
+    /// From training (leave-one-house-out): multiply the predicted ppm by this ONLY when asking
+    /// "could this room reach the higher-risk line (70 ppm)?". Sized so no truly high room was missed.
+    let safetyMultiplier: Double
+
+    static let outputName = "log_peak_ppm"
+
+    init(bundle: Bundle = .main) throws {
+        // Xcode compiles GenSpotCO.mlmodel into GenSpotCO.mlmodelc when it builds the app.
+        guard let url = bundle.url(forResource: "GenSpotCO", withExtension: "mlmodelc") else {
+            throw GenSpotModelError.notInBundle
+        }
+        let config = MLModelConfiguration()
+        config.computeUnits = .cpuOnly          // trees run on the CPU anyway; this avoids GPU/ANE start-up cost
+        model = try MLModel(contentsOf: url, configuration: config)
+
+        // export_coreml.py stored these facts inside the model file, so the app never gets out of step.
+        let meta = model.modelDescription.metadata
+        let extra = meta[.creatorDefinedKey] as? [String: String] ?? [:]
+        if let json = extra["feature_order"]?.data(using: .utf8),
+           let names = try? JSONDecoder().decode([String].self, from: json) {
+            featureOrder = names
+        } else {
+            featureOrder = model.modelDescription.inputDescriptionsByName.keys.sorted()
+        }
+        ppmFloor = Double(extra["ppm_floor"] ?? "") ?? 0.05
+        logBase10 = (extra["log_base"] ?? "10") == "10"
+        safetyMultiplier = max(1, Double(extra["safety_margin_multiplier"] ?? "") ?? 1)
+        version = meta[.versionString] as? String ?? "?"
+    }
+
+    /// Predict for many rows at once (one row per room, or per room per yard cell). Returns ln-values.
+    func logPeak(rows: [[String: Double]]) throws -> [Double] {
+        let providers: [MLFeatureProvider] = try rows.map { row -> MLFeatureProvider in
+            var dict: [String: MLFeatureValue] = [:]
+            for name in featureOrder {
+                guard let v = row[name] else { throw GenSpotModelError.missingFeature(name) }
+                guard v.isFinite else { throw GenSpotModelError.notFinite(name) }
+                // XGBoost compares numbers as 32-bit Floats. Rounding here makes Core ML take exactly the
+                // same branch at every split, even when a value sits right on a threshold.
+                dict[name] = MLFeatureValue(double: Double(Float(v)))
+            }
+            return try MLDictionaryFeatureProvider(dictionary: dict)
+        }
+        let batch = try model.predictions(from: MLArrayBatchProvider(array: providers),
+                                          options: MLPredictionOptions())
+        return try (0..<batch.count).map { i -> Double in
+            guard let v = batch.features(at: i).featureValue(for: Self.outputName)?.doubleValue else {
+                throw GenSpotModelError.badOutput
+            }
+            return v
+        }
+    }
+
+    /// Same, for a row given as plain numbers in feature_order.json order.
+    func logPeak(vector: [Double]) throws -> Double {
+        precondition(vector.count == featureOrder.count, "expected \(featureOrder.count) features")
+        let row = Dictionary(uniqueKeysWithValues: zip(featureOrder, vector))
+        return try logPeak(rows: [row])[0]
+    }
+
+    /// Undo the log and scale to this generator:  ppm = (10^value - floor) * kgPerHour
+    func ppm(fromLog value: Double, kgPerHour: Double) -> Double {
+        let perKg = (logBase10 ? pow(10, value) : exp(value)) - ppmFloor
+        return max(0, perKg) * kgPerHour      // tiny negatives are rounding noise, not "negative CO"
+    }
+}
+
+// MARK: - The predictor the app uses
+
+/// The trained surrogate model: thousands of NIST CONTAM runs squeezed into a few hundred small decision trees.
+/// Every answer still goes through SafetyRules, which can only make the answer more cautious.
+struct CoreMLPredictor: COPredictor {
+    let coModel: GenSpotCOModel
+    let featureBuilder: any RoomFeatureBuilding
+    /// Size of the yard grid for the green-zone map, metres (same as the placeholder).
+    var zoneStep: CGFloat = 1.5
+
+    init(featureBuilder: any RoomFeatureBuilding, bundle: Bundle = .main) throws {
+        self.coModel = try GenSpotCOModel(bundle: bundle)
+        self.featureBuilder = featureBuilder
+    }
+
+    func predict(house: HouseModel, generator: GeneratorPlacement, weather: Weather,
+                 yearBuilt: YearBuilt, generatorType: GeneratorType) -> Prediction {
+        do {
+            return try predictOrThrow(house: house, generator: generator, weather: weather,
+                                      yearBuilt: yearBuilt, generatorType: generatorType)
+        } catch {
+            // If the model can't run, show the placeholder answer. It is labelled "placeholder" in the UI,
+            // so nobody mistakes it for the trained model.
+            print("CoreMLPredictor failed: \(error). Falling back to the placeholder.")
+            return PlaceholderPredictor().predict(house: house, generator: generator, weather: weather,
+                                                  yearBuilt: yearBuilt, generatorType: generatorType)
+        }
+    }
+
+    private func predictOrThrow(house: HouseModel, generator: GeneratorPlacement, weather: Weather,
+                                yearBuilt: YearBuilt, generatorType: GeneratorType) throws -> Prediction {
+        let q = generatorType.coKgPerHour
+        let dist = house.nearestOpeningDistance(from: generator.position)
+
+        // 1. One row of features per room  >>> FeatureBuilder does this (see model/FEATURE_SPEC.md) <<<
+        let rows = house.rooms.map {
+            featureBuilder.features(room: $0, house: house, generator: generator,
+                                    weather: weather, yearBuilt: yearBuilt, generatorType: generatorType)
+        }
+
+        // 2. Ask the model, then undo the log and scale to this generator's CO output.
+        let logs = try coModel.logPeak(rows: rows)
+
+        // 3. Safety rules on every room. They can say "higher" or "can't tell" no matter what the model says.
+        let rooms: [RoomResult] = zip(house.rooms, logs).map { pair -> RoomResult in
+            let (room, value) = pair
+            let ppm = coModel.ppm(fromLog: value, kgPerHour: q)
+            return RoomResult(id: room.id, name: room.name, isBedroom: room.isBedroom, peakPPM: ppm,
+                              level: cautiousLevel(ppm: ppm, distance: dist, weather: weather),
+                              reason: reason(for: room, house: house, generator: generator, weather: weather))
+        }.sorted { $0.peakPPM > $1.peakPPM }
+
+        let worst = rooms.first
+        let overall: RiskLevel = rooms.contains { $0.level == .higher } ? .higher
+            : rooms.contains { $0.level == .cantTell } ? .cantTell : .lower
+        let headline: String
+        switch overall {
+        case .higher:
+            headline = "Higher risk: \(worst?.name ?? "a room") could reach \(Int(worst?.peakPPM ?? 0)) ppm by morning."
+        case .cantTell:
+            headline = "Can't tell from here. Move the generator farther from the house."
+        case .lower:
+            headline = "Lower predicted CO for this spot tonight. Still run a CO alarm."
+        }
+
+        // For the drawing: colour each opening by its room's predicted CO (0...1, 400 ppm = full red).
+        var intensity: [UUID: Double] = [:]
+        let ppmByRoom = Dictionary(uniqueKeysWithValues: rooms.map { ($0.id, $0.peakPPM) })
+        for o in house.openings {
+            if let r = house.room(for: o) { intensity[o.id] = min(1, (ppmByRoom[r.id] ?? 0) / 400) }
+        }
+
+        let zone = (try? zoneGrid(house: house, weather: weather, yearBuilt: yearBuilt,
+                                  generatorType: generatorType)) ?? []
+
+        return Prediction(rooms: rooms, overall: overall, headline: headline,
+                          nearestOpeningMeters: dist, isPlaceholder: false,
+                          openingIntensity: intensity, zone: zone)
+    }
+
+    /// Green-zone map: pretend the generator sits at each grid cell (exhaust pointed away from the house),
+    /// predict every room, and keep the worst room. All cells go to Core ML in one batch.
+    private func zoneGrid(house: HouseModel, weather: Weather, yearBuilt: YearBuilt,
+                          generatorType: GeneratorType) throws -> [ZoneCell] {
+        guard !house.rooms.isEmpty else { return [] }
+        let hb = house.bounds
+        let inside = hb.insetBy(dx: -0.3, dy: -0.3)
+        let b = hb.insetBy(dx: -14, dy: -14)
+        var points: [CGPoint] = []
+        var rows: [[String: Double]] = []
+        var y = b.minY
+        while y <= b.maxY {
+            var x = b.minX
+            while x <= b.maxX {
+                let p = CGPoint(x: x, y: y)
+                if !inside.contains(p) {
+                    let away = Double(atan2(p.y - hb.midY, p.x - hb.midX))
+                    let g = GeneratorPlacement(position: p, exhaustAngle: away)
+                    points.append(p)
+                    for room in house.rooms {      // >>> FeatureBuilder <<<
+                        rows.append(featureBuilder.features(room: room, house: house, generator: g, weather: weather,
+                                                            yearBuilt: yearBuilt, generatorType: generatorType))
+                    }
+                }
+                x += zoneStep
+            }
+            y += zoneStep
+        }
+        let logs = try coModel.logPeak(rows: rows)
+        let n = house.rooms.count
+        return points.enumerated().map { item -> ZoneCell in
+            let (i, p) = (item.offset, item.element)
+            let worst = logs[(i * n)..<((i + 1) * n)].map { coModel.ppm(fromLog: $0, kgPerHour: generatorType.coKgPerHour) }.max() ?? 0
+            let d = house.nearestOpeningDistance(from: p)
+            return ZoneCell(center: p, level: cautiousLevel(ppm: worst, distance: d, weather: weather))
+        }
+    }
+
+    /// SafetyRules decides the level. On top of that, the training safety margin can only push a room UP to
+    /// "higher risk" (if ppm x margin reaches 70 ppm). It can never make anything look safer.
+    private func cautiousLevel(ppm: Double, distance: Double, weather: Weather) -> RiskLevel {
+        let plain = SafetyRules.level(forPPM: ppm, distance: distance, weather: weather)
+        let withMargin = SafetyRules.level(forPPM: ppm * coModel.safetyMultiplier, distance: distance, weather: weather)
+        return withMargin == .higher ? .higher : plain
+    }
+
+    /// A plain-language reason for a room: its nearest window/door/vent and whether the wind blows toward it.
+    private func reason(for room: HouseModel.Room, house: HouseModel, generator g: GeneratorPlacement,
+                        weather: Weather) -> String {
+        let mine = house.openings.filter { house.room(for: $0)?.id == room.id }
+        guard let o = mine.min(by: {
+            hypot($0.position.x - g.position.x, $0.position.y - g.position.y)
+                < hypot($1.position.x - g.position.x, $1.position.y - g.position.y)
+        }) else { return "Air reaches this room from other rooms." }
+        let dx = o.position.x - g.position.x, dy = o.position.y - g.position.y
+        let len = max(0.01, hypot(dx, dy))
+        let b = weather.blowVector
+        let downwind = (dx * b.dx + dy * b.dy) / len > 0.5
+        let feet = Int((len / 0.3048).rounded())
+        if downwind { return "The wind blows from the generator toward this \(o.kind.rawValue), \(feet) ft away." }
+        return "This room's nearest \(o.kind.rawValue) is \(feet) ft from the generator."
+    }
+}

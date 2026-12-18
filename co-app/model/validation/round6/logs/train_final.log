@@ -1,0 +1,95 @@
+fit final families=6 rows=2025443 feats=30 w_ah=1.0 23.6s
+fit final_refit_det_check families=6 rows=2025443 feats=30 w_ah=1.0 23.3s
+{
+ "decision": {
+  "m9": {
+   "1": 76.336,
+   "0.15": 153.802
+  },
+  "m70": {
+   "1": 90.574,
+   "0.15": 39.756
+  },
+  "m9_raw": {
+   "1": 76.32807744308535,
+   "0.15": 153.7861255405117
+  },
+  "n_calib": {
+   "1": {
+    "m9_spots": 5591,
+    "m9_allowed_misses": 5,
+    "m70_spots": 17735,
+    "m70_allowed_misses": 17
+   },
+   "0.15": {
+    "m9_spots": 779,
+    "m9_allowed_misses": 0,
+    "m70_spots": 1461,
+    "m70_allowed_misses": 1
+   }
+  }
+ },
+ "info": {
+  "model_sha256": "ab6767a6066640ef776543045c313d37d568dd35e2351c5f06e8ff29499eec96",
+  "train_rmse_log10": 0.5691021763071596,
+  "refit_max_abs_diff": 0.0,
+  "n_rows": 2025443,
+  "n_cases": 90000,
+  "houses": [
+   "AH-A_(1)_23.prj",
+   "AH-A_(2)_23.prj",
+   "AH-C_(1)_23.prj",
+   "AH-C_(2)_23.prj",
+   "DH-A_(1)_23.prj",
+   "DH-A_(2)_23.prj",
+   "DH-B_(1)_23.prj",
+   "DH-B_(2)_23.prj",
+   "DH-C_(1)_23.prj",
+   "MH-A_(1)_23.prj"
+  ],
+  "families": [
+   "AH-A",
+   "AH-C",
+   "DH-A",
+   "DH-B",
+   "DH-C",
+   "MH-A"
+  ],
+  "design": "D1",
+  "w_ah": 1.0,
+  "features": [
+   "f_gen_dist_house_m",
+   "f_gen_dist_room_m",
+   "f_gen_downwind_room",
+   "f_gen_crosswind_room_m",
+   "f_exhaust_toward_room",
+   "f_room_area_m2",
+   "f_room_volume_m3",
+   "f_room_floor_z_m",
+   "f_room_ext_wall_len_m",
+   "f_room_faces_gen",
+   "f_room_wind_into_wall",
+   "f_room_open_win_area_m2",
+   "f_house_n_open_win",
+   "f_house_open_win_area_m2",
+   "f_gen_dist_open_win_m",
+   "f_wind_speed_ms",
+   "f_temp_diff_c",
+   "f_leak_factor",
+   "f_house_volume_m3",
+   "f_house_n_rooms",
+   "f_house_height_m",
+   "f_house_ext_wall_len_m",
+   "f_plume_room_max_ppm",
+   "f_plume_room_mean_ppm",
+   "f_plume_room_windward_ppm",
+   "f_plume_room_win_ppm",
+   "f_plume_house_max_ppm",
+   "f_plume_house_mean_ppm",
+   "f_plume_house_windward_ppm",
+   "f_plume_openwin_flux"
+  ],
+  "lofo_name": "D1s",
+  "xgboost_version": "3.4.1"
+ }
+}

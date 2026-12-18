@@ -1,0 +1,118 @@
+{
+ "criteria": {
+  "0.15": {
+   "n70": 597,
+   "yellow70_5": 2,
+   "yellow70_3": 0,
+   "share5": 0.0033500837520938024,
+   "share3": 0.0,
+   "tol": 0.0033500837520938024,
+   "b_pass": true,
+   "green9_5": 0,
+   "green9_3": 0,
+   "c_pass": true
+  },
+  "1.0": {
+   "n70": 4519,
+   "yellow70_5": 5,
+   "yellow70_3": 11,
+   "share5": 0.0011064394777605664,
+   "share3": 0.0024341668510732464,
+   "tol": 0.003,
+   "b_pass": true,
+   "green9_5": 0,
+   "green9_3": 0,
+   "c_pass": true
+  },
+  "3.0": {
+   "n70": 7315,
+   "yellow70_5": 54,
+   "yellow70_3": 52,
+   "share5": 0.007382091592617908,
+   "share3": 0.0071086807928913195,
+   "tol": 0.003,
+   "b_pass": true,
+   "green9_5": 0,
+   "green9_3": 0,
+   "c_pass": true
+  },
+  "a_merge0": {
+   "0.15": {
+    "green70_5": 0,
+    "green70_3": 0
+   },
+   "1.0": {
+    "green70_5": 0,
+    "green70_3": 0
+   },
+   "3.0": {
+    "green70_5": 0,
+    "green70_3": 0
+   }
+  },
+  "a_all": {
+   "0.15": {
+    "green70_5": 0,
+    "green70_3": 0
+   },
+   "1.0": {
+    "green70_5": 0,
+    "green70_3": 0
+   },
+   "3.0": {
+    "green70_5": 0,
+    "green70_3": 0
+   }
+  },
+  "a_pass": true,
+  "b_pass": true,
+  "c_pass": true
+ },
+ "m9_5": {
+  "1": 76.336,
+  "0.15": 153.802
+ },
+ "blocking_rooms_5": {
+  "f_room_volume_m3": 15,
+  "f_plume_room_windward_ppm": 10
+ },
+ "range_policy": {
+  "far_not_red_1kg": 6059,
+  "blocked_5": 0,
+  "blocked_3": 0
+ },
+ "accuracy": {
+  "5.0": {
+   "rooms_central": {
+    "n": 180000,
+    "median_factor": 2.1710831280562943,
+    "p90_factor": 13.130735730661222,
+    "bias_log10": 0.017683071033644995,
+    "spearman": 0.8309969251632798
+   },
+   "spots_upper": {
+    "n": 20000,
+    "median_factor": 2.050936943543938,
+    "p90_factor": 8.12305801556701,
+    "bias_log10": 0.1442523701890262,
+    "spearman": 0.9145725159312179
+   }
+  },
+  "3.0": {
+   "rooms_central": {
+    "n": 180000,
+    "median_factor": 2.2772138838783995,
+    "p90_factor": 16.313656947058234,
+    "bias_log10": -0.035928771609945925,
+    "spearman": 0.7804319506539548
+   },
+   "spots_upper": {
+    "n": 20000,
+    "median_factor": 2.1929720234835925,
+    "p90_factor": 9.394699249890197,
+    "bias_log10": 0.15174989940260092,
+    "spearman": 0.9014928923237424
+   }
+  }
+ }
+}

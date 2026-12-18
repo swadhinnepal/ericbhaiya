@@ -1,0 +1,83 @@
+DH-1.prj             ContamW 2.4a 0 rooms= 9 m/cell median=0.356 min=0.2501 max=0.3855 max/min=1.54
+DH-10.prj            ContamW 2.4a 0 rooms=17 m/cell median=0.313 min=0.2807 max=0.4502 max/min=1.6
+DH-11.prj            ContamW 2.4a 0 rooms= 8 m/cell median=0.264 min=0.1955 max=0.3622 max/min=1.85
+DH-12.prj            ContamW 2.4a 0 rooms=17 m/cell median=0.373 min=0.3197 max=0.5008 max/min=1.57
+DH-13.prj            ContamW 2.4a 0 rooms= 9 m/cell median=0.356 min=0.2501 max=0.3855 max/min=1.54
+DH-14.prj            ContamW 2.4a 0 rooms=15 m/cell median=0.32 min=0.2807 max=0.4502 max/min=1.6
+DH-15.prj            ContamW 2.4a 0 rooms=18 m/cell median=0.373 min=0.3197 max=0.5863 max/min=1.83
+DH-16.prj            ContamW 2.4a 0 rooms= 7 m/cell median=0.249 min=0.1955 max=0.3048 max/min=1.56
+DH-17.prj            ContamW 2.4a 0 rooms=16 m/cell median=0.317 min=0.2807 max=0.4502 max/min=1.6
+DH-18.prj            ContamW 2.4a 0 rooms=12 m/cell median=0.231 min=0.2093 max=0.3197 max/min=1.53
+DH-19.prj            ContamW 2.4a 0 rooms=11 m/cell median=0.215 min=0.1665 max=0.2957 max/min=1.78
+DH-2.prj             ContamW 2.4a 0 rooms=11 m/cell median=0.215 min=0.1665 max=0.2957 max/min=1.78
+DH-20.prj            ContamW 2.4a 0 rooms=15 m/cell median=0.32 min=0.2807 max=0.4502 max/min=1.6
+DH-21.prj            ContamW 2.4a 0 rooms= 7 m/cell median=0.249 min=0.1955 max=0.3048 max/min=1.56
+DH-22.prj            ContamW 2.4a 0 rooms=18 m/cell median=0.369 min=0.2349 max=0.4502 max/min=1.92
+DH-23.prj            ContamW 2.4a 0 rooms=13 m/cell median=0.233 min=0.2093 max=0.4127 max/min=1.97
+DH-24.prj            ContamW 2.4a 0 rooms=15 m/cell median=0.275 min=0.1995 max=0.4065 max/min=2.04
+DH-25.prj            ContamW 2.4a 0 rooms=11 m/cell median=0.215 min=0.1665 max=0.2957 max/min=1.78
+DH-26.prj            ContamW 2.4a 0 rooms= 5 m/cell median=0.193 min=0.1822 max=0.2584 max/min=1.42
+DH-27.prj            ContamW 2.4a 0 rooms=10 m/cell median=0.213 min=0.1665 max=0.2527 max/min=1.52
+DH-28.prj            ContamW 2.4a 0 rooms=17 m/cell median=0.369 min=0.2349 max=0.4502 max/min=1.92
+DH-29.prj            ContamW 2.4a 0 rooms= 6 m/cell median=0.221 min=0.2083 max=0.3048 max/min=1.46
+DH-3.prj             ContamW 2.4a 0 rooms= 5 m/cell median=0.193 min=0.1822 max=0.2584 max/min=1.42
+DH-30.prj            ContamW 2.4a 0 rooms= 9 m/cell median=0.356 min=0.2501 max=0.3855 max/min=1.54
+DH-31.prj            ContamW 2.4a 0 rooms= 9 m/cell median=0.258 min=0.1955 max=0.3622 max/min=1.85
+DH-32.prj            ContamW 2.4a 0 rooms= 8 m/cell median=0.266 min=0.1955 max=0.3622 max/min=1.85
+DH-33.prj            ContamW 2.4a 0 rooms=12 m/cell median=0.393 min=0.2291 max=0.4977 max/min=2.17
+DH-34.prj            ContamW 2.4a 0 rooms= 7 m/cell median=0.249 min=0.1955 max=0.3048 max/min=1.56
+DH-35.prj            ContamW 2.4a 0 rooms= 9 m/cell median=0.356 min=0.2501 max=0.3855 max/min=1.54
+DH-36.prj            ContamW 2.4a 0 rooms=15 m/cell median=0.275 min=0.1995 max=0.3796 max/min=1.9
+DH-37.prj            ContamW 2.4a 0 rooms=13 m/cell median=0.273 min=0.2186 max=0.3569 max/min=1.63
+DH-38.prj            ContamW 2.4a 0 rooms= 7 m/cell median=0.249 min=0.1955 max=0.3048 max/min=1.56
+DH-39.prj            ContamW 2.4a 0 rooms= 8 m/cell median=0.354 min=0.2501 max=0.3681 max/min=1.47
+DH-4.prj             ContamW 2.4a 0 rooms= 8 m/cell median=0.264 min=0.1955 max=0.3622 max/min=1.85
+DH-40.prj            ContamW 2.4a 0 rooms=15 m/cell median=0.275 min=0.1995 max=0.3733 max/min=1.87
+DH-41.prj            ContamW 2.4a 0 rooms=13 m/cell median=0.306 min=0.2489 max=0.3502 max/min=1.41
+DH-42.prj            ContamW 2.4a 0 rooms= 6 m/cell median=0.212 min=0.2021 max=0.2576 max/min=1.27
+DH-43.prj            ContamW 2.4a 0 rooms=16 m/cell median=0.313 min=0.2807 max=0.4502 max/min=1.6
+DH-44.prj            ContamW 2.4a 0 rooms=10 m/cell median=0.217 min=0.17 max=0.2957 max/min=1.74
+DH-45.prj            ContamW 2.4a 0 rooms=16 m/cell median=0.282 min=0.1995 max=0.3733 max/min=1.87
+DH-46.prj            ContamW 2.4a 0 rooms= 6 m/cell median=0.201 min=0.1822 max=0.3353 max/min=1.84
+DH-47.prj            ContamW 2.4a 0 rooms= 8 m/cell median=0.264 min=0.1955 max=0.3622 max/min=1.85
+DH-48.prj            ContamW 2.4a 0 rooms= 8 m/cell median=0.246 min=0.1955 max=0.3048 max/min=1.56
+DH-49.prj            ContamW 2.4a 0 rooms=10 m/cell median=0.213 min=0.1665 max=0.2527 max/min=1.52
+DH-5.prj             ContamW 2.4a 0 rooms= 9 m/cell median=0.258 min=0.1955 max=0.3622 max/min=1.85
+DH-50.prj            ContamW 2.4a 0 rooms=12 m/cell median=0.231 min=0.2093 max=0.3197 max/min=1.53
+DH-51.prj            ContamW 2.4a 0 rooms=16 m/cell median=0.369 min=0.2349 max=0.4502 max/min=1.92
+DH-52.prj            ContamW 2.4a 0 rooms=17 m/cell median=0.369 min=0.2349 max=0.4502 max/min=1.92
+DH-53.prj            ContamW 2.4a 0 rooms= 8 m/cell median=0.354 min=0.2501 max=0.3681 max/min=1.47
+DH-54.prj            ContamW 2.4a 0 rooms= 6 m/cell median=0.221 min=0.2083 max=0.3048 max/min=1.46
+DH-55.prj            ContamW 2.4a 0 rooms= 8 m/cell median=0.266 min=0.1955 max=0.3622 max/min=1.85
+DH-56.prj            ContamW 2.4a 0 rooms=12 m/cell median=0.231 min=0.2093 max=0.3197 max/min=1.53
+DH-57.prj            ContamW 2.4a 0 rooms=10 m/cell median=0.347 min=0.2277 max=0.3855 max/min=1.69
+DH-58.prj            ContamW 2.4a 0 rooms=16 m/cell median=0.317 min=0.2807 max=0.4502 max/min=1.6
+DH-59.prj            ContamW 2.4a 0 rooms=17 m/cell median=0.373 min=0.3197 max=0.5008 max/min=1.57
+DH-6.prj             ContamW 2.4a 0 rooms=13 m/cell median=0.233 min=0.2093 max=0.4127 max/min=1.97
+DH-60.prj            ContamW 2.4a 0 rooms= 9 m/cell median=0.249 min=0.1955 max=0.3622 max/min=1.85
+DH-61.prj            ContamW 2.4a 0 rooms= 6 m/cell median=0.201 min=0.1822 max=0.2584 max/min=1.42
+DH-62.prj            ContamW 2.4a 0 rooms=17 m/cell median=0.373 min=0.3197 max=0.5008 max/min=1.57
+DH-63.prj            ContamW 2.4a 0 rooms=13 m/cell median=0.223 min=0.1754 max=0.4328 max/min=2.47
+DH-64.prj            ContamW 2.4a 0 rooms= 9 m/cell median=0.356 min=0.2501 max=0.3855 max/min=1.54
+DH-65.prj            ContamW 2.4a 0 rooms= 7 m/cell median=0.226 min=0.2083 max=0.3048 max/min=1.46
+DH-66.prj            ContamW 2.4a 0 rooms= 8 m/cell median=0.345 min=0.2501 max=0.3855 max/min=1.54
+DH-67.prj            ContamW 2.4a 0 rooms= 8 m/cell median=0.264 min=0.1955 max=0.3622 max/min=1.85
+DH-68.prj            ContamW 2.4a 0 rooms=12 m/cell median=0.231 min=0.2093 max=0.3197 max/min=1.53
+DH-69.prj            ContamW 2.4a 0 rooms=17 m/cell median=0.369 min=0.2349 max=0.4502 max/min=1.92
+DH-7.prj             ContamW 2.4a 0 rooms=13 m/cell median=0.266 min=0.2186 max=0.3691 max/min=1.69
+DH-70.prj            ContamW 2.4a 0 rooms= 5 m/cell median=0.193 min=0.1822 max=0.2584 max/min=1.42
+DH-71.prj            ContamW 2.4a 0 rooms=13 m/cell median=0.208 min=0.1754 max=0.4328 max/min=2.47
+DH-72.prj            ContamW 2.4a 0 rooms=11 m/cell median=0.341 min=0.2385 max=0.3855 max/min=1.62
+DH-73.prj            ContamW 2.4a 0 rooms=14 m/cell median=0.219 min=0.1754 max=0.4328 max/min=2.47
+DH-74.prj            ContamW 2.4a 0 rooms=14 m/cell median=0.387 min=0.2291 max=0.4977 max/min=2.17
+DH-75.prj            ContamW 2.4a 0 rooms=15 m/cell median=0.433 min=0.2469 max=0.6368 max/min=2.58
+DH-76.prj            ContamW 2.4a 0 rooms=11 m/cell median=0.258 min=0.1742 max=0.3622 max/min=2.08
+DH-77.prj            ContamW 2.4a 0 rooms=15 m/cell median=0.46 min=0.2469 max=0.6368 max/min=2.58
+DH-78.prj            ContamW 2.4a 0 rooms= 8 m/cell median=0.264 min=0.1955 max=0.3622 max/min=1.85
+DH-79.prj            ContamW 2.4a 0 rooms= 8 m/cell median=0.354 min=0.2501 max=0.3681 max/min=1.47
+DH-8.prj             ContamW 2.4a 0 rooms= 9 m/cell median=0.258 min=0.1955 max=0.3622 max/min=1.85
+DH-80.prj            ContamW 2.4a 0 rooms=10 m/cell median=0.337 min=0.2385 max=0.3681 max/min=1.54
+DH-81.prj            ContamW 2.4a 0 rooms=13 m/cell median=0.262 min=0.1995 max=0.4065 max/min=2.04
+DH-82.prj            ContamW 2.4a 0 rooms=10 m/cell median=0.354 min=0.2501 max=0.3855 max/min=1.54
+DH-83.prj            ContamW 2.4a 0 rooms=10 m/cell median=0.213 min=0.1665 max=0.2527 max/min=1.52
+DH-9.prj             ContamW 2.4a 0 rooms=13 m/cell median=0.233 min=0.2093 max=0.4127 max/min=1.97

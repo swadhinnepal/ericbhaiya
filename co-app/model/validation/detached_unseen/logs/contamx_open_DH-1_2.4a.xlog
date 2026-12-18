@@ -1,0 +1,14 @@
+Program:  DH-1.prj
+  Version:  3.4.1.7 release 64bit
+  Compiler: GCC 110400
+Project (_file_name):  DH-1.prj
+cwd: /home/user/f2g_work/t24
+prj arg = DH-1.prj
+_pdrive , _pdir , _prjname DH-1, _pext .prj
+
+Running ContamX 3.4.1.7 on DH-1.prj
+  Calls to SetupSimulation = 1
+
+Reading project file: DH-1.prj
+ERROR  (file prj-read-x, line 135)
+ DH-1.prj Version string is too short: 2.4a

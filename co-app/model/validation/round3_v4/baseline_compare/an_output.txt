@@ -1,0 +1,42 @@
+
+== unmerged  q=1.0  spots 50000  >=70:9305  9-70:13200  <9:27495
+Heme green                                                   OK>=70     0 (  0.0%)  OK 9-70     1  OK>=9     1 ( 0.0%)  low passed   4761 (17.3%)  OKshare  9.5%
+20 ft                                                        OK>=70   362 (  3.9%)  OK 9-70  2611  OK>=9  2973 (13.2%)  low passed  16183 (58.9%)  OKshare 38.3%
+20 ft + downwind (wind>=0.5, no room downwind of gen)        OK>=70   166 (  1.8%)  OK 9-70   809  OK>=9   975 ( 4.3%)  low passed   5873 (21.4%)  OKshare 13.7%
+distance tuned to 0 misses >=70 (>= 10.7 m)                  OK>=70     0 (  0.0%)  OK 9-70   292  OK>=9   292 ( 1.3%)  low passed   9802 (35.7%)  OKshare 20.2%
+distance tuned to 0 misses >=9 (>= 18.9 m)                   OK>=70     0 (  0.0%)  OK 9-70     0  OK>=9     0 ( 0.0%)  low passed    892 ( 3.2%)  OKshare  1.8%
+Heme 3-level >=70: red 97.2% yellow 2.8% green 0.00%
+Heme 3-level 9-70: red 52.6% yellow 47.4% green 0.01%
+Heme 3-level <9: red 3.2% yellow 79.5% green 17.32%
+among spots 20 ft calls OK: 19156  >=70 there 362  Heme red/yellow/green on those: 335 27 0
+  >=9 there 2973  Heme green on those 1  Heme red on those 1131
+  low there 16183  Heme green 4761
+calm: >=70 567  20ft OK 44  Heme green 0
+
+== unmerged  q=0.15  spots 50000  >=70:496  9-70:9855  <9:39649
+Heme green                                                   OK>=70     0 (  0.0%)  OK 9-70     0  OK>=9     0 ( 0.0%)  low passed   6094 (15.4%)  OKshare 12.2%
+20 ft                                                        OK>=70     0 (  0.0%)  OK 9-70   437  OK>=9   437 ( 4.2%)  low passed  18719 (47.2%)  OKshare 38.3%
+20 ft + downwind (wind>=0.5, no room downwind of gen)        OK>=70     0 (  0.0%)  OK 9-70   205  OK>=9   205 ( 2.0%)  low passed   6643 (16.8%)  OKshare 13.7%
+distance tuned to 0 misses >=70 (>= 5.1 m)                   OK>=70     0 (  0.0%)  OK 9-70   804  OK>=9   804 ( 7.8%)  low passed  21228 (53.5%)  OKshare 44.1%
+distance tuned to 0 misses >=9 (>= 10.7 m)                   OK>=70     0 (  0.0%)  OK 9-70     0  OK>=9     0 ( 0.0%)  low passed  10094 (25.5%)  OKshare 20.2%
+Heme 3-level >=70: red 91.7% yellow 8.3% green 0.00%
+Heme 3-level 9-70: red 61.3% yellow 38.7% green 0.00%
+Heme 3-level <9: red 2.4% yellow 82.2% green 15.37%
+among spots 20 ft calls OK: 19156  >=70 there 0  Heme red/yellow/green on those: 0 0 0
+  >=9 there 437  Heme green on those 0  Heme red on those 201
+  low there 18719  Heme green 6094
+calm: >=70 31  20ft OK 0  Heme green 0
+
+== all versions  q=1.0  spots 190204  >=70:35420  9-70:50436  <9:104348
+Heme green                                                   OK>=70     0 (  0.0%)  OK 9-70     7  OK>=9     7 ( 0.0%)  low passed  19618 (18.8%)  OKshare 10.3%
+20 ft                                                        OK>=70  1383 (  3.9%)  OK 9-70 10032  OK>=9 11415 (13.3%)  low passed  61439 (58.9%)  OKshare 38.3%
+20 ft + downwind (wind>=0.5, no room downwind of gen)        OK>=70   641 (  1.8%)  OK 9-70  3206  OK>=9  3847 ( 4.5%)  low passed  23995 (23.0%)  OKshare 14.6%
+distance tuned to 0 misses >=70 (>= 10.7 m)                  OK>=70     0 (  0.0%)  OK 9-70  1130  OK>=9  1130 ( 1.3%)  low passed  37238 (35.7%)  OKshare 20.2%
+distance tuned to 0 misses >=9 (>= 18.9 m)                   OK>=70     0 (  0.0%)  OK 9-70     0  OK>=9     0 ( 0.0%)  low passed   3387 ( 3.2%)  OKshare  1.8%
+Heme 3-level >=70: red 97.2% yellow 2.8% green 0.00%
+Heme 3-level 9-70: red 55.1% yellow 44.9% green 0.01%
+Heme 3-level <9: red 3.6% yellow 77.6% green 18.80%
+among spots 20 ft calls OK: 72854  >=70 there 1383  Heme red/yellow/green on those: 1288 95 0
+  >=9 there 11415  Heme green on those 7  Heme red on those 4755
+  low there 61439  Heme green 19618
+calm: >=70 2158  20ft OK 169  Heme green 0

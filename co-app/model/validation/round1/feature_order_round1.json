@@ -1,0 +1,130 @@
+{
+ "features": [
+  "f_gen_dist_house_m",
+  "f_gen_dist_room_m",
+  "f_gen_downwind_room",
+  "f_gen_crosswind_room_m",
+  "f_exhaust_toward_room",
+  "f_room_area_m2",
+  "f_room_volume_m3",
+  "f_room_floor_z_m",
+  "f_room_ext_wall_len_m",
+  "f_room_faces_gen",
+  "f_room_wind_into_wall",
+  "f_room_open_win_area_m2",
+  "f_house_n_open_win",
+  "f_house_open_win_area_m2",
+  "f_gen_dist_open_win_m",
+  "f_wind_speed_ms",
+  "f_temp_diff_c",
+  "f_leak_factor",
+  "f_house_volume_m3",
+  "f_house_n_rooms",
+  "f_house_height_m",
+  "f_house_ext_wall_len_m",
+  "f_plume_room_max_ppm",
+  "f_plume_room_mean_ppm",
+  "f_plume_room_windward_ppm",
+  "f_plume_room_win_ppm",
+  "f_plume_house_max_ppm",
+  "f_plume_house_mean_ppm",
+  "f_plume_house_windward_ppm",
+  "f_plume_openwin_flux"
+ ],
+ "target": {
+  "column": "y_peak_ppm",
+  "transform": "log10(ppm_at_1kg_per_h + ppm_floor)",
+  "log_base": "10",
+  "ppm_floor": 0.05,
+  "to_ppm": "ppm = (10**prediction - ppm_floor) * generator_kg_per_h  (clip at 0)"
+ },
+ "safety_margin": {
+  "allowed_loho_miss_rate": 0.0,
+  "spot_multiplier": {
+   "1": 18.39,
+   "0.15": 17.02
+  },
+  "room_multiplier": {
+   "1": 72.61,
+   "0.15": 182.59
+  },
+  "multipliers_by_allowed_miss_rate": {
+   "room": {
+    "1": {
+     "0": 72.61,
+     "0.001": 33.37,
+     "0.005": 19.52,
+     "0.01": 15.08,
+     "0.02": 11.12
+    },
+    "0.15": {
+     "0": 182.59,
+     "0.001": 182.59,
+     "0.005": 158.09,
+     "0.01": 120.08,
+     "0.02": 89.66
+    }
+   },
+   "spot": {
+    "1": {
+     "0": 18.39,
+     "0.001": 13.56,
+     "0.005": 6.86,
+     "0.01": 5.04,
+     "0.02": 3.91
+    },
+    "0.15": {
+     "0": 17.02,
+     "0.001": 17.02,
+     "0.005": 12.56,
+     "0.01": 11.84,
+     "0.02": 9.35
+    }
+   }
+  },
+  "how_to_use": "Keys are generator sizes in kg/h. Never show a multiplied number as the room's CO. spot_multiplier: for 'could ANY room reach 70 ppm with the generator here?' - take the highest predicted room ppm for the spot, multiply, compare with 70. room_multiplier: the same test for one room on its own (much larger, because single rooms of an unseen house are harder than the worst room). For generator sizes between 0.15 and 1 kg/h use the larger of the two multipliers. Sized from leave-one-house-out predictions on all 6 houses so that at most allowed_loho_miss_rate of the rooms/spots CONTAM put at >= 70 ppm would still be called below 70."
+ },
+ "risk_rules_ppm": {
+  "higher_at_or_above": 70.0,
+  "lower_below": 9.0
+ },
+ "hyperparameters": {
+  "max_depth": 8,
+  "learning_rate": 0.03,
+  "min_child_weight": 1,
+  "subsample": 1.0,
+  "colsample_bytree": 0.6,
+  "reg_lambda": 3.0,
+  "n_estimators": 377,
+  "tree_method": "hist",
+  "objective": "reg:squarederror"
+ },
+ "monotone_constraints": {
+  "f_gen_dist_house_m": -1,
+  "f_gen_dist_room_m": -1,
+  "f_gen_dist_open_win_m": -1,
+  "f_plume_room_max_ppm": 1,
+  "f_plume_room_mean_ppm": 1,
+  "f_plume_room_windward_ppm": 1,
+  "f_plume_room_win_ppm": 1,
+  "f_plume_house_max_ppm": 1,
+  "f_plume_house_mean_ppm": 1,
+  "f_plume_house_windward_ppm": 1,
+  "f_plume_openwin_flux": 1
+ },
+ "loho_rmse_log10_all_rows": 0.4085,
+ "train_rmse_log10": 0.3174,
+ "n_rows": 533329,
+ "n_cases": 50000,
+ "houses": [
+  "DH-A_(1)_23.prj",
+  "DH-A_(2)_23.prj",
+  "DH-B_(1)_23.prj",
+  "DH-B_(2)_23.prj",
+  "DH-C_(1)_23.prj",
+  "MH-A_(1)_23.prj"
+ ],
+ "table": "/mnt/project-files/co-app/data/features/rooms_v2.parquet",
+ "xgboost_version": "3.4.1",
+ "trained_utc": "2026-12-15T10:00:16Z"
+}

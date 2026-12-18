@@ -1,0 +1,49 @@
+STEP 1 development {"all_merges": {"green": 19625, "green_ge9": 7, "green_removed_by_check": 8731, "green_ge9_after_check": 0, "green_lt9_before": 19618, "green_lt9_after": 10894, "distinct_cases_ge9": 3}, "unmerged": {"green": 4762, "green_ge9": 1, "green_removed_by_check": 1986, "green_ge9_after_check": 0, "green_lt9_before": 4761, "green_lt9_after": 2776, "distinct_cases_ge9": 1}} 2s
+spots 229956 loaded in 7s
+candidate spots 36370 cases 9877 turns [-41.25, -33.0, -24.75, -16.5, -11.25, -8.25, -5.625, 5.625, 8.25, 11.25, 16.5, 24.75, 33.0, 41.25]
+turned rows 2903376 172s
+STEP 2 frozen plain rule: all 84 tables equal ../frozen_house/rates_results.json
+STEP 3 criteria {
+ "a_dangerous_greens_at_1_and_0.45": {
+  "q1|merge0": 0,
+  "q1|all_merges": 0,
+  "q0.45|merge0": 0,
+  "q0.45|all_merges": 0
+ },
+ "a_pass": true,
+ "b_dangerous_greens_at_3_and_1.5": {
+  "q3|merge0": 0,
+  "q3|all_merges": 0,
+  "q1.5|merge0": 0,
+  "q1.5|all_merges": 0
+ },
+ "b_pass": true,
+ "c_kept_share_of_lt9_greens_at_3": {
+  "merge0": 0.4595,
+  "all_merges": 0.4174
+ },
+ "c_kept_over_before": {
+  "merge0": [
+   1864,
+   4057
+  ],
+  "all_merges": [
+   6534,
+   15653
+  ]
+ },
+ "c_pass": true,
+ "all_pass_ship_swift": true
+}
+q3|merge0 {'green_before': 4057, 'green_after': 1864, 'green_lt9_before': 4057, 'green_lt9_after': 1864, 'kept_share_of_lt9_greens': 0.4595, 'green_ge9_before': 0, 'green_ge9_after': 0, 'green_ge70_after': 0}
+q1.5|merge0 {'green_before': 5422, 'green_after': 2783, 'green_lt9_before': 5422, 'green_lt9_after': 2783, 'kept_share_of_lt9_greens': 0.5133, 'green_ge9_before': 0, 'green_ge9_after': 0, 'green_ge70_after': 0}
+q1|merge0 {'green_before': 7221, 'green_after': 4055, 'green_lt9_before': 7219, 'green_lt9_after': 4055, 'kept_share_of_lt9_greens': 0.5617, 'green_ge9_before': 2, 'green_ge9_after': 0, 'green_ge70_after': 0}
+q0.45|merge0 {'green_before': 7475, 'green_after': 4229, 'green_lt9_before': 7474, 'green_lt9_after': 4229, 'kept_share_of_lt9_greens': 0.5658, 'green_ge9_before': 1, 'green_ge9_after': 0, 'green_ge70_after': 0}
+q0.225|merge0 {'green_before': 8757, 'green_after': 5184, 'green_lt9_before': 8757, 'green_lt9_after': 5184, 'kept_share_of_lt9_greens': 0.592, 'green_ge9_before': 0, 'green_ge9_after': 0, 'green_ge70_after': 0}
+q0.15|merge0 {'green_before': 9478, 'green_after': 5731, 'green_lt9_before': 9478, 'green_lt9_after': 5731, 'kept_share_of_lt9_greens': 0.6047, 'green_ge9_before': 0, 'green_ge9_after': 0, 'green_ge70_after': 0}
+q3|all_merges {'green_before': 15653, 'green_after': 6534, 'green_lt9_before': 15653, 'green_lt9_after': 6534, 'kept_share_of_lt9_greens': 0.4174, 'green_ge9_before': 0, 'green_ge9_after': 0, 'green_ge70_after': 0}
+q1.5|all_merges {'green_before': 20897, 'green_after': 10077, 'green_lt9_before': 20897, 'green_lt9_after': 10077, 'kept_share_of_lt9_greens': 0.4822, 'green_ge9_before': 0, 'green_ge9_after': 0, 'green_ge70_after': 0}
+q1|all_merges {'green_before': 27885, 'green_after': 14858, 'green_lt9_before': 27880, 'green_lt9_after': 14858, 'kept_share_of_lt9_greens': 0.5329, 'green_ge9_before': 5, 'green_ge9_after': 0, 'green_ge70_after': 0}
+q0.45|all_merges {'green_before': 28788, 'green_after': 15473, 'green_lt9_before': 28786, 'green_lt9_after': 15473, 'kept_share_of_lt9_greens': 0.5375, 'green_ge9_before': 2, 'green_ge9_after': 0, 'green_ge70_after': 0}
+q0.225|all_merges {'green_before': 33546, 'green_after': 18926, 'green_lt9_before': 33546, 'green_lt9_after': 18926, 'kept_share_of_lt9_greens': 0.5642, 'green_ge9_before': 0, 'green_ge9_after': 0, 'green_ge70_after': 0}
+q0.15|all_merges {'green_before': 36370, 'green_after': 21030, 'green_lt9_before': 36370, 'green_lt9_after': 21030, 'kept_share_of_lt9_greens': 0.5782, 'green_ge9_before': 0, 'green_ge9_after': 0, 'green_ge70_after': 0}

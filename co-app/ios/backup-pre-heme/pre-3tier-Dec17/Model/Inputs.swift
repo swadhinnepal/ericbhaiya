@@ -1,0 +1,138 @@
+import Foundation
+import CoreGraphics
+
+struct GeneratorPlacement: Equatable {
+    var position: CGPoint        // metres, same frame as HouseModel
+    var exhaustAngle: Double     // radians, direction the exhaust points (0 = +x, pi/2 = down the screen)
+}
+
+struct Weather: Equatable {
+    var windSpeed: Double        // m/s at 10 m height
+    /// Where the wind comes FROM, as a TRUE compass bearing: degrees clockwise from true north, as the
+    /// National Weather Service gives it and the screens show it. It is NOT a direction on the house
+    /// plan: the plan's top is only north if HouseModel.planNorthDeg is 0. Anything that puts the
+    /// wind on the plan must use HouseModel.planWindFromDegrees(trueFrom:) or planBlowVector(for:).
+    var windFromDegrees: Double
+    var outdoorTempC: Double
+    /// Indoor temperature (deg C) the user entered for the lived-in rooms. nil = not entered: the
+    /// features then use RoomFeatures.defaultIndoorC(outdoorC:), the middle of the range the model
+    /// was trained on. (In a power outage there is no air conditioning, so it is not always 20 C.)
+    var indoorTempC: Double? = nil
+
+    /// Indoor minus outdoor temperature (deg C) that the training data covered. Training never had
+    /// the inside colder than the outside. Only that side matters (model 3.0 range policy): a bigger
+    /// gap than 32 C does not block an answer.
+    static let trainedIndoorMinusOutdoorC: ClosedRange<Double> = 0.0...32.0
+
+    /// The indoor temperature the features use: the one entered, or the training default.
+    var effectiveIndoorTempC: Double {
+        indoorTempC ?? RoomFeatures.defaultIndoorC(outdoorC: outdoorTempC)
+    }
+
+    /// True when the inside is colder than the outside (or a temperature is not a real number).
+    /// The model never saw that, so it can't answer "Lower" (the range policy on f_temp_diff_c).
+    /// A very cold night with a warm house is fine: there the model over-predicts, so it stays cautious.
+    var indoorTempIsOutsideTraining: Bool {
+        let t = effectiveIndoorTempC
+        guard t.isFinite && outdoorTempC.isFinite else { return true }
+        return t - outdoorTempC < Weather.trainedIndoorMinusOutdoorC.lowerBound - 0.01
+    }
+
+    /// The wind direction, always a real number from 0 to 360. A NaN here would spread into every
+    /// drawing (a NaN coordinate crashes CoreGraphics and SwiftUI), so it is cleaned up once, here.
+    var safeWindFromDegrees: Double {
+        guard windFromDegrees.isFinite else { return 0 }
+        let d = windFromDegrees.truncatingRemainder(dividingBy: 360)
+        return d < 0 ? d + 360 : d
+    }
+
+    /// Unit vector the wind blows TOWARD on a map with true north at the top (x right = east,
+    /// y down = south). Not for drawing on the house plan: use HouseModel.planBlowVector(for:),
+    /// which turns it by the plan's north.
+    var blowVector: CGVector {
+        let to = (safeWindFromDegrees + 180) * .pi / 180
+        return CGVector(dx: sin(to), dy: -cos(to))
+    }
+}
+
+extension Weather {
+    /// The 16 compass points, clockwise from north. Each one is 22.5 degrees from the next.
+    static let compassPoints = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
+                                "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
+
+    /// Where the wind comes from as a compass word, e.g. 225 degrees -> "SW".
+    var windFromCompass: String {
+        // safeWindFromDegrees is 0...360, so this Int conversion can never trap.
+        let i = Int((safeWindFromDegrees / 22.5).rounded())
+        return Weather.compassPoints[((i % 16) + 16) % 16]   // the "+ 16" handles negative angles
+    }
+}
+
+/// One hour of the National Weather Service forecast, already turned into the app's units.
+struct WeatherHour: Identifiable, Equatable {
+    var start: Date               // when this hour begins
+    var windSpeed: Double         // m/s at 10 m height (same as Weather.windSpeed)
+    var windFromDegrees: Double?  // where the wind comes FROM; nil if the forecast gave no direction
+    var tempC: Double             // outdoor temperature, degrees Celsius
+
+    var id: Date { start }        // every hour starts at a different time, so the start works as an ID
+}
+
+enum YearBuilt: String, CaseIterable, Identifiable {
+    case before1960 = "Before 1960", y1960to1980 = "1960-1980", y1980to2000 = "1980-2000", after2000 = "After 2000"
+    var id: String { rawValue }
+    /// How leaky the house is, relative to NIST's typical house (LBNL leakage data, to be fitted).
+    var leakFactor: Double {
+        switch self {
+        case .before1960: return 1.8
+        case .y1960to1980: return 1.4
+        case .y1980to2000: return 1.0
+        case .after2000: return 0.7
+        }
+    }
+}
+
+enum GeneratorType: String, CaseIterable, Identifiable {
+    case conventional = "Conventional"
+    case lowCO = "CO-reducing (UL 2201 / PGMA G300)"
+    var id: String { rawValue }
+    /// CO emission in kg/h. NIST used about 1 kg/h for a 5 kW generator near full load.
+    var coKgPerHour: Double { self == .conventional ? 1.0 : 0.15 }
+}
+
+/// Three answers only. There is deliberately no "safe".
+enum RiskLevel: String {
+    case higher = "Higher risk"
+    case cantTell = "Can't tell - move it farther"
+    case lower = "Lower predicted CO"
+}
+
+struct RoomResult: Identifiable {
+    let id: UUID
+    let name: String
+    let isBedroom: Bool
+    let peakPPM: Double          // cautious (90th percentile) estimate
+    let level: RiskLevel
+    let reason: String
+}
+
+struct Prediction {
+    let rooms: [RoomResult]
+    let overall: RiskLevel
+    let headline: String
+    let nearestOpeningMeters: Double
+    let isPlaceholder: Bool
+    /// Each opening's outdoor CO, 0...1, for drawing.
+    let openingIntensity: [UUID: Double]
+    /// A coarse grid of the yard: risk level at each cell centre (for the green-zone map).
+    let zone: [ZoneCell]
+}
+
+struct ZoneCell: Identifiable {
+    let id = UUID()
+    let center: CGPoint
+    let level: RiskLevel
+    /// The predicted peak CO (ppm) in the worst room with the generator on this square, before any
+    /// safety margin. The Results map compares squares by it. nil when the predictor didn't give one.
+    var worstPPM: Double? = nil
+}

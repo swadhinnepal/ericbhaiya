@@ -1,0 +1,73 @@
+{
+ "rows": 2025443,
+ "cases": 90000,
+ "houses": [
+  "AH-A_(1)_23.prj",
+  "AH-A_(2)_23.prj",
+  "AH-C_(1)_23.prj",
+  "AH-C_(2)_23.prj",
+  "DH-A_(1)_23.prj",
+  "DH-A_(2)_23.prj",
+  "DH-B_(1)_23.prj",
+  "DH-B_(2)_23.prj",
+  "DH-C_(1)_23.prj",
+  "MH-A_(1)_23.prj"
+ ],
+ "families": [
+  "AH-A",
+  "AH-C",
+  "DH-A",
+  "DH-B",
+  "DH-C",
+  "MH-A"
+ ],
+ "held_out_family": "AH-B",
+ "ah_case_id_offset": 1000000,
+ "per_house": {
+  "AH-A_(1)_23.prj": {
+   "rows": 180967,
+   "cases": 10000
+  },
+  "AH-A_(2)_23.prj": {
+   "rows": 201937,
+   "cases": 10000
+  },
+  "AH-C_(1)_23.prj": {
+   "rows": 234635,
+   "cases": 10000
+  },
+  "AH-C_(2)_23.prj": {
+   "rows": 255097,
+   "cases": 10000
+  },
+  "DH-A_(1)_23.prj": {
+   "rows": 138960,
+   "cases": 8333
+  },
+  "DH-A_(2)_23.prj": {
+   "rows": 172938,
+   "cases": 8334
+  },
+  "DH-B_(1)_23.prj": {
+   "rows": 201587,
+   "cases": 8333
+  },
+  "DH-B_(2)_23.prj": {
+   "rows": 269869,
+   "cases": 8334
+  },
+  "DH-C_(1)_23.prj": {
+   "rows": 247413,
+   "cases": 8332
+  },
+  "MH-A_(1)_23.prj": {
+   "rows": 122040,
+   "cases": 8334
+  }
+ },
+ "sha256": "59a4c9d4d8a58f53cae77d23c2b2b947c1c199f245a3a034ce947880ef4bfa74",
+ "inputs_sha256": {
+  "/tmp/r4/data/rooms_v4.parquet": "edfe8f2764ba72fd71e69ee96dd7539decd4cbbdb8d6838603cb4e57e53e9a2c",
+  "/tmp/r4/data/rooms_frozen_ah.parquet": "dc90deab90abf1ceced345f008e3d403dfddaa283e9e2aa3aa4a67c768deb7a8"
+ }
+}

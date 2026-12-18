@@ -1,0 +1,220 @@
+{
+ "name": "D2w",
+ "design": "D2",
+ "w_ah": 0.25,
+ "features": [
+  "f_gen_dist_house_m",
+  "f_gen_dist_room_m",
+  "f_gen_downwind_room",
+  "f_gen_crosswind_room_m",
+  "f_exhaust_toward_room",
+  "f_room_area_m2",
+  "f_room_volume_m3",
+  "f_room_floor_z_m",
+  "f_room_ext_wall_len_m",
+  "f_room_faces_gen",
+  "f_room_wind_into_wall",
+  "f_room_open_win_area_m2",
+  "f_house_n_open_win",
+  "f_house_open_win_area_m2",
+  "f_gen_dist_open_win_m",
+  "f_wind_speed_ms",
+  "f_temp_diff_c",
+  "f_leak_factor",
+  "f_house_volume_m3",
+  "f_house_n_rooms",
+  "f_house_height_m",
+  "f_house_ext_wall_len_m",
+  "f_plume_room_max_ppm",
+  "f_plume_room_mean_ppm",
+  "f_plume_room_windward_ppm",
+  "f_plume_room_win_ppm",
+  "f_plume_house_max_ppm",
+  "f_plume_house_mean_ppm",
+  "f_plume_house_windward_ppm",
+  "f_plume_openwin_flux",
+  "f_house_shared_wall_len_m"
+ ],
+ "families": [
+  "AH-A",
+  "AH-C",
+  "DH-A",
+  "DH-B",
+  "DH-C",
+  "MH-A"
+ ],
+ "folds": {
+  "AH-A": {
+   "m9": {
+    "1.0": {
+     "m9": 68.3882480770845,
+     "n_calib_spots": 4318,
+     "allowed_misses": 4
+    },
+    "0.15": {
+     "m9": 111.69332154351014,
+     "n_calib_spots": 636,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {},
+   "n_rooms_out_of_range": 0,
+   "n_test_rooms": 382904,
+   "train_families": [
+    "AH-C",
+    "DH-A",
+    "DH-B",
+    "DH-C",
+    "MH-A"
+   ]
+  },
+  "AH-C": {
+   "m9": {
+    "1.0": {
+     "m9": 66.46151126162225,
+     "n_calib_spots": 4240,
+     "allowed_misses": 4
+    },
+    "0.15": {
+     "m9": 143.38550461120377,
+     "n_calib_spots": 579,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_room_area_m2": 1322,
+    "f_room_volume_m3": 658,
+    "f_room_floor_z_m": 92914,
+    "f_house_height_m": 234635,
+    "f_plume_house_mean_ppm": 22,
+    "f_plume_house_windward_ppm": 12,
+    "f_plume_openwin_flux": 27,
+    "f_house_shared_wall_len_m": 131220
+   },
+   "n_rooms_out_of_range": 286591,
+   "n_test_rooms": 489732,
+   "train_families": [
+    "AH-A",
+    "DH-A",
+    "DH-B",
+    "DH-C",
+    "MH-A"
+   ]
+  },
+  "DH-A": {
+   "m9": {
+    "1.0": {
+     "m9": 91.8793587192979,
+     "n_calib_spots": 4709,
+     "allowed_misses": 4
+    },
+    "0.15": {
+     "m9": 128.65555624896479,
+     "n_calib_spots": 668,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_room_area_m2": 9282,
+    "f_room_ext_wall_len_m": 9920,
+    "f_room_open_win_area_m2": 1,
+    "f_house_open_win_area_m2": 18,
+    "f_house_volume_m3": 505
+   },
+   "n_rooms_out_of_range": 11714,
+   "n_test_rooms": 311898,
+   "train_families": [
+    "AH-A",
+    "AH-C",
+    "DH-B",
+    "DH-C",
+    "MH-A"
+   ]
+  },
+  "DH-B": {
+   "m9": {
+    "1.0": {
+     "m9": 67.86637604522163,
+     "n_calib_spots": 4416,
+     "allowed_misses": 4
+    },
+    "0.15": {
+     "m9": 240.06247512351558,
+     "n_calib_spots": 574,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_room_volume_m3": 1,
+    "f_house_n_rooms": 143350,
+    "f_plume_room_mean_ppm": 2,
+    "f_plume_room_win_ppm": 4
+   },
+   "n_rooms_out_of_range": 143356,
+   "n_test_rooms": 471456,
+   "train_families": [
+    "AH-A",
+    "AH-C",
+    "DH-A",
+    "DH-C",
+    "MH-A"
+   ]
+  },
+  "DH-C": {
+   "m9": {
+    "1.0": {
+     "m9": 59.39308404848973,
+     "n_calib_spots": 5034,
+     "allowed_misses": 5
+    },
+    "0.15": {
+     "m9": 146.25839110083396,
+     "n_calib_spots": 693,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_house_ext_wall_len_m": 1362,
+    "f_plume_room_max_ppm": 4,
+    "f_plume_room_windward_ppm": 1,
+    "f_plume_house_max_ppm": 31
+   },
+   "n_rooms_out_of_range": 1394,
+   "n_test_rooms": 247413,
+   "train_families": [
+    "AH-A",
+    "AH-C",
+    "DH-A",
+    "DH-B",
+    "MH-A"
+   ]
+  },
+  "MH-A": {
+   "m9": {
+    "1.0": {
+     "m9": 72.38775400578976,
+     "n_calib_spots": 5238,
+     "allowed_misses": 5
+    },
+    "0.15": {
+     "m9": 122.562535307319,
+     "n_calib_spots": 745,
+     "allowed_misses": 0
+    }
+   },
+   "n_rooms_blocking": {
+    "f_house_volume_m3": 3
+   },
+   "n_rooms_out_of_range": 3,
+   "n_test_rooms": 122040,
+   "train_families": [
+    "AH-A",
+    "AH-C",
+    "DH-A",
+    "DH-B",
+    "DH-C"
+   ]
+  }
+ },
+ "runtime_s": 431.92713737487793
+}

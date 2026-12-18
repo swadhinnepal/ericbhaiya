@@ -1,0 +1,26 @@
+rooms_v4 is ready (written 2026-12-15 16:02 UTC by the v4 training-data agent).
+table:   data/features/rooms_v4.parquet  1,152,807 rows from 50,000 cases (0 failed, 0 NaN), sha256 edfe8f2764ba...
+meta:    data/features/rooms_v4.json (features, targets, feature_ranges, design_ranges, merge stats, sha256)
+sweep:   data/sweep/sweep_v4.parquet + sweep_v4.manifest.json (50,000 CONTAM runs, 603 s, code sha1 1c17e07fd7ec)
+WHAT IS NEW (read model/FEATURE_SPEC.md "Changes in v4"):
+  * room-merge augmentation: merge_id 0 = CONTAM's rooms (533,331 rows); merge_id 1-3 = the same case with
+    same-floor neighbouring rooms merged (partial / per_floor / whole house). f_house_n_rooms now 1-15.
+    Merged room: box around members, lowest floor, full height, walls by the app's rule. Labels: peak = max of
+    members (central, cautious), 8-h mean = CONTAM-volume-weighted mean, *_upper = max(central, cautious) of
+    the row. The worst room's peak per (case, merge_id) equals the unmerged worst room exactly (checked).
+    New columns: merge_id, merge_kind, merge_level, n_rooms_true, n_rooms_visible, n_members.
+  * ALL rooms' exterior walls are now found the APP's way (RoomFeatures.extWallPieces), not from NIST's
+    sketch: train features = what the app computes. This shifts f_room_ext_wall_len_m (18 % of rooms),
+    f_house_ext_wall_len_m and the plume wall means vs v3.
+  * houses down to 0.55x per direction (house volume 67-2206 m3, ext wall 17-186 m), wind 0-10 m/s incl.
+    1,500 cases at exactly 0, 0-6 open windows/doors, upstairs floors 2.19-2.93 m (storeys scale with ceil_f),
+    attic/crawl/garage leaks scale with the house (physically consistent ACH when shrinking).
+  * Plume constants and label physics: unchanged from v3.
+groups:  base_house (leave-one-house-out) AND keep every merge_id of a case in the same fold (they share
+         one CONTAM run). Rows per case are ~23 (unmerged ~10.7): consider weighting or subsampling merged
+         rows if they should not dominate; merge_id 0 alone reproduces a v3-style table (with app walls).
+parity:  model/parity_cases.json regenerated for v4 at 16:05 UTC (64 house cases: 48 unmerged incl. 12 small
+         variants, wind 0, up to 6 open + 16 merged versions; 565 rooms; modelOutputs empty -> re-run
+         model/fill_parity.py). The v3 file is kept as model/parity_cases_v3.json.
+ranges:  rooms_v4.json design_ranges (added 16:08 UTC, meta only): use them where given (wind 0-10, distance
+         0.9-20, leak 0.6-2, temp diff 0-32, open 0-6, cosines -1..1), else feature_ranges min/max.

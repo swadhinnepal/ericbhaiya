@@ -1,0 +1,154 @@
+{
+ "NZERTF_Detailed-1.prj": {
+  "version": "ContamW 3.2  0",
+  "n_rooms_drawn": 21,
+  "m_per_cell_median": 0.1,
+  "m_per_cell_min": 0.0772,
+  "m_per_cell_max": 0.1414,
+  "max_over_min": 1.83,
+  "rooms": [
+   [
+    "Basement",
+    0.0946
+   ],
+   [
+    "1Bath",
+    0.1
+   ],
+   [
+    "1Kit/Din/Liv",
+    0.0772
+   ],
+   [
+    "1WDClo",
+    0.1
+   ],
+   [
+    "1Shaft",
+    0.1
+   ],
+   [
+    "1Bed4Clo",
+    0.1
+   ],
+   [
+    "ToBsmtStr",
+    0.1
+   ],
+   [
+    "StrFoyer",
+    0.1414
+   ],
+   [
+    "1Bed4",
+    0.1
+   ],
+   [
+    "2MasBath",
+    0.1
+   ],
+   [
+    "2MasClo1",
+    0.1
+   ],
+   [
+    "2MasBed",
+    0.0912
+   ],
+   [
+    "2MasClo2",
+    0.1
+   ],
+   [
+    "2Bath2Tub",
+    0.1
+   ],
+   [
+    "2Bath2Sink",
+    0.0949
+   ],
+   [
+    "2Shaft",
+    0.1
+   ],
+   [
+    "2Bed2Clo",
+    0.1
+   ],
+   [
+    "2Hall",
+    0.0775
+   ],
+   [
+    "2Bed3Clo",
+    0.1
+   ],
+   [
+    "2Bed2",
+    0.0977
+   ],
+   [
+    "2Bed3",
+    0.1
+   ]
+  ]
+ },
+ "MHB_Detailed-1.prj": {
+  "version": "ContamW 3.2  0",
+  "n_rooms_drawn": 12,
+  "m_per_cell_median": 0.139,
+  "m_per_cell_min": 0.1205,
+  "m_per_cell_max": 0.1817,
+  "max_over_min": 1.51,
+  "rooms": [
+   [
+    "belly",
+    0.1536
+   ],
+   [
+    "Hallbath",
+    0.1463
+   ],
+   [
+    "Bedroom3",
+    0.1384
+   ],
+   [
+    "LVFRKit",
+    0.1205
+   ],
+   [
+    "Closet1",
+    0.1614
+   ],
+   [
+    "Closet3",
+    0.1311
+   ],
+   [
+    "bedroom2",
+    0.1291
+   ],
+   [
+    "Masterbed",
+    0.1401
+   ],
+   [
+    "Utilities",
+    0.1219
+   ],
+   [
+    "Masterbath",
+    0.1603
+   ],
+   [
+    "Closet2",
+    0.1229
+   ],
+   [
+    "garage",
+    0.1817
+   ]
+  ]
+ }
+}

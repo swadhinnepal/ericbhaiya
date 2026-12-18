@@ -1,0 +1,20 @@
+{
+ "rule": "pre-registered round 6: single design D1s (round-5 D1 + stratified m9). Ship possible only if (a), (b)(i), (c) pass in development; then AH-B (a), (b)(ii), (c) and (d) must also hold. No other design.",
+ "designs": {
+  "D1s": {
+   "all_pass": false,
+   "yellow70_sum": 461,
+   "failed": [
+    "c_pass@1.0"
+   ]
+  }
+ },
+ "chosen": null,
+ "ship_possible": false,
+ "record_design": "D1s",
+ "record_spec": {
+  "design": "D1 (30 features, v5 rule) + stratified m9",
+  "w_ah": 1.0,
+  "n_features": 30
+ }
+}

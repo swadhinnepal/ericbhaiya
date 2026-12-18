@@ -1,0 +1,177 @@
+config,study,case,nist_mgm3,fit_weight,ours_mgm3,ratio
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","S1  0.9m upwind, exhaust toward",142,1.0,137.43,0.968
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","S2  0.9m upwind, exhaust away",134,1.0,170.28,1.271
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)",S5  4.6m upwind,21,1.0,25.65,1.221
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig7 0.9m upwind, 0.05 m2 window",129,0.5,138.1,1.071
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig7 4.6m upwind, 0.05 m2 window",19,0.5,25.33,1.333
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)",Fig7 7.6m upwind,3,0.5,5.24,1.746
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)",Fig7 0.9m downwind,1,0.3,2.85,2.845
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)",Fig7 4.6m downwind,1,0.3,0.45,0.449
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s",695,0.5,578.17,0.832
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, dT=-20C",715,1.0,555.77,0.777
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, dT=+10C",15,0.0,540.36,36.024
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 10 m/s",75,0.5,70.27,0.937
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s",85,0.5,72.51,0.853
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s, dT=-20C",89,1.0,72.57,0.815
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 10 m/s",20,0.5,14.37,0.718
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 7.6m, 1 m/s",12,0.5,14.93,1.244
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 7.6m, 10 m/s",3,0.5,2.97,0.99
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, wind 30deg off",3,0.0,427.0,142.333
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 10 m/s, wind 30deg off",3,0.0,49.75,16.582
+original (pipeline DEFAULTS),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s, wind 30deg off",3,0.0,66.95,22.317
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S1 exhaust T d=1.8 m U=1 m/s,1400,,1292.14,0.923
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S2 exhaust T d=4.6 m U=1 m/s,468,,188.1,0.402
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S3 exhaust T d=9.1 m U=1 m/s,13,,15.61,1.201
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S4 exhaust T d=10.7 m U=1 m/s,3,,9.84,3.279
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S5 exhaust T d=1.8 m U=5 m/s,1400,,405.81,0.29
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S6 exhaust T d=4.6 m U=5 m/s,1310,,70.61,0.054
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S7 exhaust T d=9.1 m U=5 m/s,141,,5.5,0.039
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S8 exhaust T d=10.7 m U=5 m/s,117,,3.36,0.029
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S9 exhaust T d=1.8 m U=10 m/s,305,,216.06,0.708
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S10 exhaust T d=4.6 m U=10 m/s,32,,39.85,1.245
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S11 exhaust T d=9.1 m U=10 m/s,46,,3.13,0.068
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S12 exhaust T d=10.7 m U=10 m/s,62,,1.91,0.031
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S25 exhaust A d=1.8 m U=1 m/s,110,,503.06,4.573
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S26 exhaust A d=4.6 m U=1 m/s,3,,110.23,36.743
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S27 exhaust A d=9.1 m U=1 m/s,17,,11.86,0.698
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S28 exhaust A d=10.7 m U=1 m/s,2,,7.8,3.902
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S29 exhaust A d=1.8 m U=5 m/s,224,,186.73,0.834
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S30 exhaust A d=4.6 m U=5 m/s,97,,40.62,0.419
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S31 exhaust A d=9.1 m U=5 m/s,107,,4.03,0.038
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S32 exhaust A d=10.7 m U=5 m/s,84,,2.58,0.031
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S33 exhaust A d=1.8 m U=10 m/s,21,,104.4,4.971
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S34 exhaust A d=4.6 m U=10 m/s,33,,23.11,0.7
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S35 exhaust A d=9.1 m U=10 m/s,31,,2.28,0.074
+original (pipeline DEFAULTS),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S36 exhaust A d=10.7 m U=10 m/s,44,,1.46,0.033
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","S1  0.9m upwind, exhaust toward",142,1.0,137.05,0.965
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","S2  0.9m upwind, exhaust away",134,1.0,170.11,1.269
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)",S5  4.6m upwind,21,1.0,25.64,1.221
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig7 0.9m upwind, 0.05 m2 window",129,0.5,134.98,1.046
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig7 4.6m upwind, 0.05 m2 window",19,0.5,25.23,1.328
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)",Fig7 7.6m upwind,3,0.5,5.24,1.746
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)",Fig7 0.9m downwind,1,0.3,0.0,0.001
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)",Fig7 4.6m downwind,1,0.3,0.0,0.0
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s",695,0.5,577.26,0.831
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, dT=-20C",715,1.0,497.2,0.695
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, dT=+10C",15,0.0,539.76,35.984
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 10 m/s",75,0.5,70.03,0.934
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s",85,0.5,72.49,0.853
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s, dT=-20C",89,1.0,69.84,0.785
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 10 m/s",20,0.5,14.36,0.718
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 7.6m, 1 m/s",12,0.5,14.93,1.244
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 7.6m, 10 m/s",3,0.5,2.97,0.99
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, wind 30deg off",3,0.0,368.63,122.877
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 10 m/s, wind 30deg off",3,0.0,42.87,14.289
+"fix A+B (gate + advection), same fitted constants","TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s, wind 30deg off",3,0.0,55.99,18.663
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S1 exhaust T d=1.8 m U=1 m/s,1400,,1291.88,0.923
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S2 exhaust T d=4.6 m U=1 m/s,468,,188.1,0.402
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S3 exhaust T d=9.1 m U=1 m/s,13,,15.61,1.201
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S4 exhaust T d=10.7 m U=1 m/s,3,,9.84,3.279
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S5 exhaust T d=1.8 m U=5 m/s,1400,,405.67,0.29
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S6 exhaust T d=4.6 m U=5 m/s,1310,,70.61,0.054
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S7 exhaust T d=9.1 m U=5 m/s,141,,5.5,0.039
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S8 exhaust T d=10.7 m U=5 m/s,117,,3.36,0.029
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S9 exhaust T d=1.8 m U=10 m/s,305,,215.96,0.708
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S10 exhaust T d=4.6 m U=10 m/s,32,,39.85,1.245
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S11 exhaust T d=9.1 m U=10 m/s,46,,3.13,0.068
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S12 exhaust T d=10.7 m U=10 m/s,62,,1.91,0.031
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S25 exhaust A d=1.8 m U=1 m/s,110,,503.04,4.573
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S26 exhaust A d=4.6 m U=1 m/s,3,,110.23,36.742
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S27 exhaust A d=9.1 m U=1 m/s,17,,11.86,0.698
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S28 exhaust A d=10.7 m U=1 m/s,2,,7.8,3.902
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S29 exhaust A d=1.8 m U=5 m/s,224,,186.72,0.834
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S30 exhaust A d=4.6 m U=5 m/s,97,,40.62,0.419
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S31 exhaust A d=9.1 m U=5 m/s,107,,4.03,0.038
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S32 exhaust A d=10.7 m U=5 m/s,84,,2.58,0.031
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S33 exhaust A d=1.8 m U=10 m/s,21,,104.39,4.971
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S34 exhaust A d=4.6 m U=10 m/s,33,,23.11,0.7
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S35 exhaust A d=9.1 m U=10 m/s,31,,2.28,0.074
+"fix A+B (gate + advection), same fitted constants","TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S36 exhaust A d=10.7 m U=10 m/s,44,,1.46,0.033
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","S1  0.9m upwind, exhaust toward",142,1.0,71.15,0.501
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","S2  0.9m upwind, exhaust away",134,1.0,171.37,1.279
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)",S5  4.6m upwind,21,1.0,49.66,2.365
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig7 0.9m upwind, 0.05 m2 window",129,0.5,73.67,0.571
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig7 4.6m upwind, 0.05 m2 window",19,0.5,49.35,2.597
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)",Fig7 7.6m upwind,3,0.5,45.6,15.2
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)",Fig7 0.9m downwind,1,0.3,0.01,0.006
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)",Fig7 4.6m downwind,1,0.3,0.0,0.003
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s",695,0.5,1565.64,2.253
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, dT=-20C",715,1.0,1302.29,1.821
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, dT=+10C",15,0.0,1461.03,97.402
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 10 m/s",75,0.5,30.58,0.408
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s",85,0.5,73.58,0.866
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s, dT=-20C",89,1.0,64.01,0.719
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 10 m/s",20,0.5,14.75,0.737
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 7.6m, 1 m/s",12,0.5,17.29,1.441
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 7.6m, 10 m/s",3,0.5,14.39,4.795
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, wind 30deg off",3,0.0,918.62,306.207
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 10 m/s, wind 30deg off",3,0.0,19.8,6.6
+joint refit TN1637+TN1666 (diagnostic only),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s, wind 30deg off",3,0.0,76.3,25.434
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S1 exhaust T d=1.8 m U=1 m/s,1400,,596.28,0.426
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S2 exhaust T d=4.6 m U=1 m/s,468,,65.68,0.14
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S3 exhaust T d=9.1 m U=1 m/s,13,,15.7,1.208
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S4 exhaust T d=10.7 m U=1 m/s,3,,11.4,3.801
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S5 exhaust T d=1.8 m U=5 m/s,1400,,517.66,0.37
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S6 exhaust T d=4.6 m U=5 m/s,1310,,210.63,0.161
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S7 exhaust T d=9.1 m U=5 m/s,141,,44.57,0.316
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S8 exhaust T d=10.7 m U=5 m/s,117,,28.12,0.24
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S9 exhaust T d=1.8 m U=10 m/s,305,,237.01,0.777
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S10 exhaust T d=4.6 m U=10 m/s,32,,109.54,3.423
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S11 exhaust T d=9.1 m U=10 m/s,46,,37.37,0.812
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S12 exhaust T d=10.7 m U=10 m/s,62,,27.11,0.437
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S25 exhaust A d=1.8 m U=1 m/s,110,,68.57,0.623
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S26 exhaust A d=4.6 m U=1 m/s,3,,23.39,7.798
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S27 exhaust A d=9.1 m U=1 m/s,17,,9.04,0.532
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S28 exhaust A d=10.7 m U=1 m/s,2,,7.13,3.567
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S29 exhaust A d=1.8 m U=5 m/s,224,,228.18,1.019
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S30 exhaust A d=4.6 m U=5 m/s,97,,63.13,0.651
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S31 exhaust A d=9.1 m U=5 m/s,107,,16.68,0.156
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S32 exhaust A d=10.7 m U=5 m/s,84,,11.72,0.14
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S33 exhaust A d=1.8 m U=10 m/s,21,,151.31,7.205
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S34 exhaust A d=4.6 m U=10 m/s,33,,55.85,1.692
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S35 exhaust A d=9.1 m U=10 m/s,31,,20.21,0.652
+joint refit TN1637+TN1666 (diagnostic only),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S36 exhaust A d=10.7 m U=10 m/s,44,,15.35,0.349
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","S1  0.9m upwind, exhaust toward",142,1.0,40.45,0.285
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","S2  0.9m upwind, exhaust away",134,1.0,50.78,0.379
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)",S5  4.6m upwind,21,1.0,32.35,1.54
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig7 0.9m upwind, 0.05 m2 window",129,0.5,42.03,0.326
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig7 4.6m upwind, 0.05 m2 window",19,0.5,33.46,1.761
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)",Fig7 7.6m upwind,3,0.5,30.26,10.087
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)",Fig7 0.9m downwind,1,0.3,0.01,0.006
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)",Fig7 4.6m downwind,1,0.3,0.0,0.003
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s",695,0.5,345.61,0.497
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, dT=-20C",715,1.0,306.12,0.428
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, dT=+10C",15,0.0,322.03,21.468
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 10 m/s",75,0.5,19.26,0.257
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s",85,0.5,440.48,5.182
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s, dT=-20C",89,1.0,370.27,4.16
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 10 m/s",20,0.5,13.34,0.667
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 7.6m, 1 m/s",12,0.5,89.11,7.426
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 7.6m, 10 m/s",3,0.5,11.72,3.907
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 1 m/s, wind 30deg off",3,0.0,213.68,71.225
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 0.9m, 10 m/s, wind 30deg off",3,0.0,12.58,4.194
+TN1666-weighted refit (conservative variant),"TN1637 (CFD0, 1-story MH-A)","Fig8 4.6m, 1 m/s, wind 30deg off",3,0.0,280.5,93.5
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S1 exhaust T d=1.8 m U=1 m/s,1400,,1333.69,0.953
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S2 exhaust T d=4.6 m U=1 m/s,468,,289.83,0.619
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S3 exhaust T d=9.1 m U=1 m/s,13,,22.94,1.764
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S4 exhaust T d=10.7 m U=1 m/s,3,,16.19,5.396
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S5 exhaust T d=1.8 m U=5 m/s,1400,,351.79,0.251
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S6 exhaust T d=4.6 m U=5 m/s,1310,,233.38,0.178
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S7 exhaust T d=9.1 m U=5 m/s,141,,86.82,0.616
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S8 exhaust T d=10.7 m U=5 m/s,117,,63.2,0.54
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S9 exhaust T d=1.8 m U=10 m/s,305,,172.05,0.564
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S10 exhaust T d=4.6 m U=10 m/s,32,,120.55,3.767
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S11 exhaust T d=9.1 m U=10 m/s,46,,54.48,1.184
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S12 exhaust T d=10.7 m U=10 m/s,62,,42.11,0.679
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S25 exhaust A d=1.8 m U=1 m/s,110,,87.8,0.798
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S26 exhaust A d=4.6 m U=1 m/s,3,,30.66,10.22
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S27 exhaust A d=9.1 m U=1 m/s,17,,13.07,0.769
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S28 exhaust A d=10.7 m U=1 m/s,2,,10.33,5.166
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S29 exhaust A d=1.8 m U=5 m/s,224,,212.09,0.947
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S30 exhaust A d=4.6 m U=5 m/s,97,,117.05,1.207
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S31 exhaust A d=9.1 m U=5 m/s,107,,48.63,0.454
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S32 exhaust A d=10.7 m U=5 m/s,84,,36.91,0.439
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S33 exhaust A d=1.8 m U=10 m/s,21,,119.19,5.676
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S34 exhaust A d=4.6 m U=10 m/s,33,,74.02,2.243
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S35 exhaust A d=9.1 m U=10 m/s,31,,35.82,1.155
+TN1666-weighted refit (conservative variant),"TN1666 (FDS hot exhaust, 2-story; ours DH-B_(2))",S36 exhaust A d=10.7 m U=10 m/s,44,,28.43,0.646

@@ -1,0 +1,24 @@
+{
+ "note": "Recomputed by paired_miss_check.py from paired_spots data. Simulation only, post-hoc.",
+ "misses": [
+  {
+   "q": "q1",
+   "pair_id": 1329,
+   "slot": 1,
+   "case_id": 2659,
+   "house": "AH-B_(2)_23.prj",
+   "distance_m": 7.56,
+   "simulated_worst_ppm": 9.43,
+   "n_rooms": 9,
+   "wind_ms": 9.327,
+   "max_gen_downwind_room": -0.815,
+   "n_open": 3.0,
+   "lowest_floor_z_m": -2.904,
+   "wind_shadow_blocks": true,
+   "basement_blocks": true
+  }
+ ],
+ "check_prereg_utc": "2026-12-18 09:22",
+ "paired_prereg_utc": "2026-12-18 09:25",
+ "check_fixed_before_paired_test": true
+}

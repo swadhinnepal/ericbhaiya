@@ -1,0 +1,358 @@
+{
+ "features": [
+  "f_gen_dist_house_m",
+  "f_gen_dist_room_m",
+  "f_gen_downwind_room",
+  "f_gen_crosswind_room_m",
+  "f_exhaust_toward_room",
+  "f_room_area_m2",
+  "f_room_volume_m3",
+  "f_room_floor_z_m",
+  "f_room_ext_wall_len_m",
+  "f_room_faces_gen",
+  "f_room_wind_into_wall",
+  "f_room_open_win_area_m2",
+  "f_house_n_open_win",
+  "f_house_open_win_area_m2",
+  "f_gen_dist_open_win_m",
+  "f_wind_speed_ms",
+  "f_temp_diff_c",
+  "f_leak_factor",
+  "f_house_volume_m3",
+  "f_house_n_rooms",
+  "f_house_height_m",
+  "f_house_ext_wall_len_m",
+  "f_plume_room_max_ppm",
+  "f_plume_room_mean_ppm",
+  "f_plume_room_windward_ppm",
+  "f_plume_room_win_ppm",
+  "f_plume_house_max_ppm",
+  "f_plume_house_mean_ppm",
+  "f_plume_house_windward_ppm",
+  "f_plume_openwin_flux"
+ ],
+ "target": {
+  "column": "y_peak_ppm",
+  "quantile_alpha": null,
+  "transform": "log10(ppm_at_1kg_per_h + ppm_floor)",
+  "log_base": "10",
+  "ppm_floor": 0.05,
+  "to_ppm": "ppm = (10**prediction - ppm_floor) * generator_kg_per_h  (clip at 0)"
+ },
+ "role": "central estimate (show this number, rank spots)",
+ "decision": {
+  "rule": "worst = max over rooms of ppm(model output) x kg_per_h for ONE generator spot; HIGHER if worst*m70 >= 70; else LOWER if distance_to_outline_m >= 6.1 and worst*m9 < 9; else CANT_TELL. Always CANT_TELL if distance_to_outline_m < 0.9, wind > 10 m/s, or any feature outside feature_ranges [min, max]. Never call anything 'safe'. No per-room multiplier.",
+  "decision_model_file": "GenSpotCO.mlmodel",
+  "this_file_is_decision_model": true,
+  "margins_apply_to": "this model's output",
+  "m70": {
+   "1": 102.62,
+   "0.15": 46.904
+  },
+  "m9": {
+   "1": 113.678,
+   "0.15": 27.843
+  },
+  "other_generator_sizes": "use the LARGEST m70 and the LARGEST m9 of the listed sizes",
+  "calibrated_against": "y_peak_ppm_upper",
+  "how_sized": "from 6-house leave-one-house-out predictions (every house predicted by a model that never saw it): at most alpha70 of the spots whose worst room is >= 70 ppm stay below 70 after x m70; at most alpha9 of the spots >= 6.1 m away whose worst room is >= 9 ppm stay below 9 after x m9. A spot missed by m70 is answered CAN'T TELL, never LOWER, unless it also passes the m9 test.",
+  "alpha70": 0.001,
+  "alpha9": 0.001,
+  "needed_per_house": {
+   "1": {
+    "DH-A_(1)": {
+     "m70": 41.95,
+     "m9": 15.05
+    },
+    "DH-A_(2)": {
+     "m70": 540.5,
+     "m9": 21.23
+    },
+    "DH-B_(1)": {
+     "m70": 356.05,
+     "m9": 30.23
+    },
+    "DH-B_(2)": {
+     "m70": 2154.08,
+     "m9": 161.37
+    },
+    "DH-C_(1)": {
+     "m70": 28.08,
+     "m9": 47.09
+    },
+    "MH-A_(1)": {
+     "m70": 74.31,
+     "m9": 66.07
+    }
+   },
+   "0.15": {
+    "DH-A_(1)": {
+     "m70": 7.34,
+     "m9": 5.25
+    },
+    "DH-A_(2)": {
+     "m70": 14.13,
+     "m9": 26.26
+    },
+    "DH-B_(1)": {
+     "m70": 7.4,
+     "m9": 24.66
+    },
+    "DH-B_(2)": {
+     "m70": 21.17,
+     "m9": 27.84
+    },
+    "DH-C_(1)": {
+     "m70": 15.83,
+     "m9": 10.0
+    },
+    "MH-A_(1)": {
+     "m70": 46.9,
+     "m9": 14.16
+    }
+   }
+  },
+  "nested_loho_result": null
+ },
+ "safety_margin": {
+  "spot_multiplier": {
+   "1": 102.62,
+   "0.15": 46.904
+  },
+  "room_multiplier": {},
+  "how_to_use": "round-1 key kept for old app code: spot only; see decision for the full rule"
+ },
+ "risk_rules_ppm": {
+  "higher_at_or_above": 70.0,
+  "lower_below": 9.0,
+  "cpsc_floor_m": 6.1,
+  "min_distance_m": 0.9
+ },
+ "feature_ranges": {
+  "f_gen_dist_house_m": {
+   "min": 0.9000458856271685,
+   "p01": 0.9283860391497862,
+   "p99": 19.388510382990624,
+   "max": 19.99876336238199
+  },
+  "f_gen_dist_room_m": {
+   "min": 0.9000692533793355,
+   "p01": 1.1549773785952484,
+   "p99": 34.85659238143004,
+   "max": 54.38591554711941
+  },
+  "f_gen_downwind_room": {
+   "min": -0.9999999999493937,
+   "p01": -0.9995160485529467,
+   "p99": 0.9994624281582262,
+   "max": 0.9999999999878446
+  },
+  "f_gen_crosswind_room_m": {
+   "min": 5.640000429263381e-05,
+   "p01": 0.19054735082263563,
+   "p99": 30.652605096320464,
+   "max": 50.58117318776289
+  },
+  "f_exhaust_toward_room": {
+   "min": -0.9999999999998779,
+   "p01": -0.9999080768339822,
+   "p99": 0.9999021251036755,
+   "max": 0.9999999999999827
+  },
+  "f_room_area_m2": {
+   "min": 2.8762620543373822,
+   "p01": 4.459345920000002,
+   "p99": 189.39069558495,
+   "max": 300.59795935229346
+  },
+  "f_room_volume_m3": {
+   "min": 6.4529353471075845,
+   "p01": 10.871885352960007,
+   "p99": 473.3800080768,
+   "max": 857.8905423662807
+  },
+  "f_room_floor_z_m": {
+   "min": -2.438,
+   "p01": -2.438,
+   "p99": 2.438,
+   "max": 2.438
+  },
+  "f_room_ext_wall_len_m": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 15.529129968432333,
+   "max": 18.221926847296825
+  },
+  "f_room_faces_gen": {
+   "min": -1.0,
+   "p01": -1.0,
+   "p99": 0.9986805561536759,
+   "max": 0.9999999998952203
+  },
+  "f_room_wind_into_wall": {
+   "min": -1.0,
+   "p01": -1.0,
+   "p99": 0.9997610564545516,
+   "max": 0.9999999999487563
+  },
+  "f_room_open_win_area_m2": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 0.7879879999999888,
+   "max": 1.7999
+  },
+  "f_house_n_open_win": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 3.0,
+   "max": 3.0
+  },
+  "f_house_open_win_area_m2": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 2.1687,
+   "max": 4.9558
+  },
+  "f_gen_dist_open_win_m": {
+   "min": 0.9028931790714355,
+   "p01": 1.9079063739842457,
+   "p99": 50.0,
+   "max": 50.0
+  },
+  "f_wind_speed_ms": {
+   "min": 0.10001566316727778,
+   "p01": 0.11142403494690976,
+   "p99": 9.655217654775608,
+   "max": 9.999372766428941
+  },
+  "f_temp_diff_c": {
+   "min": 6.833426863295244e-05,
+   "p01": 0.11786251257460734,
+   "p99": 28.772303578691165,
+   "max": 31.826757663367744
+  },
+  "f_leak_factor": {
+   "min": 0.6000236053602499,
+   "p01": 0.61380234692983,
+   "p99": 1.9861642060298106,
+   "max": 1.9999848092565564
+  },
+  "f_house_volume_m3": {
+   "min": 155.0296382934416,
+   "p01": 213.91426125506482,
+   "p99": 1493.3337906077015,
+   "max": 1936.6160664517283
+  },
+  "f_house_n_rooms": {
+   "min": 7.0,
+   "p01": 7.0,
+   "p99": 15.0,
+   "max": 15.0
+  },
+  "f_house_height_m": {
+   "min": 2.194294780908126,
+   "p01": 2.2266159019856673,
+   "p99": 5.347259431063884,
+   "max": 5.363573602470487
+  },
+  "f_house_ext_wall_len_m": {
+   "min": 32.11943944949822,
+   "p01": 35.644147762341845,
+   "p99": 127.09375660829842,
+   "max": 135.7971692337221
+  },
+  "f_plume_room_max_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 448.07105308319655,
+   "max": 5364.3704459640985
+  },
+  "f_plume_room_mean_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 261.700615615901,
+   "max": 2098.491968926492
+  },
+  "f_plume_room_windward_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 278.1106679473118,
+   "max": 2452.949936207436
+  },
+  "f_plume_room_win_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 53.107363173335465,
+   "max": 2211.9266326239663
+  },
+  "f_plume_house_max_ppm": {
+   "min": 5.105492633130897e-07,
+   "p01": 0.0004458918357492098,
+   "p99": 1411.1395958610608,
+   "max": 5364.3704459640985
+  },
+  "f_plume_house_mean_ppm": {
+   "min": 4.08253475620973e-08,
+   "p01": 7.299666683630269e-05,
+   "p99": 152.91507750878648,
+   "max": 244.61222021795857
+  },
+  "f_plume_house_windward_ppm": {
+   "min": 9.117554118149381e-09,
+   "p01": 1.7868520297008706e-05,
+   "p99": 227.32357105998034,
+   "max": 656.4633447417624
+  },
+  "f_plume_openwin_flux": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 159.22931070823878,
+   "max": 2265.00896577903
+  }
+ },
+ "hyperparameters": {
+  "max_depth": 8,
+  "learning_rate": 0.03,
+  "min_child_weight": 1,
+  "subsample": 1.0,
+  "colsample_bytree": 0.6,
+  "reg_lambda": 3.0,
+  "n_estimators": 377,
+  "tree_method": "hist",
+  "objective": "reg:squarederror"
+ },
+ "monotone_constraints": {
+  "f_gen_dist_house_m": -1,
+  "f_gen_dist_room_m": -1,
+  "f_gen_dist_open_win_m": -1,
+  "f_plume_room_max_ppm": 1,
+  "f_plume_room_mean_ppm": 1,
+  "f_plume_room_windward_ppm": 1,
+  "f_plume_room_win_ppm": 1,
+  "f_plume_house_max_ppm": 1,
+  "f_plume_house_mean_ppm": 1,
+  "f_plume_house_windward_ppm": 1,
+  "f_plume_openwin_flux": 1
+ },
+ "train_rmse_log10": 0.4786963305643306,
+ "n_rows": 533329,
+ "n_cases": 50000,
+ "houses": [
+  "DH-A_(1)_23.prj",
+  "DH-A_(2)_23.prj",
+  "DH-B_(1)_23.prj",
+  "DH-B_(2)_23.prj",
+  "DH-C_(1)_23.prj",
+  "MH-A_(1)_23.prj"
+ ],
+ "table": "/mnt/project-files/co-app/data/features/rooms_v3.parquet",
+ "table_sha256": "07bbda4296356dadbfe91f9c2fc994267230b0bcd037e438829fcefef5d54464",
+ "source_sweep_sha256": "c6ab10e002f0816ba6fdafcce3bf930bb5072481cc980548350ba016002f703d",
+ "features_code_sha1": "ba67eecef3cf",
+ "plume_params_features": "central (plume.DEFAULTS); see source sweep manifest",
+ "xgboost_version": "3.4.1",
+ "python": "3.13.18",
+ "model_sha256_16": "3cd3d15afc0be5ff",
+ "trained_utc": "2026-12-15T12:28:15Z",
+ "command": "ship.py --table /mnt/project-files/co-app/data/features/rooms_v3.parquet --out /tmp/genspot_r2/ship_v3 --cache /tmp/genspot_r2/cache --tag v3 --decision-model xgb --decision-truth y_peak_ppm_upper --alpha70 0.001 --alpha9 0.001 --results None"
+}

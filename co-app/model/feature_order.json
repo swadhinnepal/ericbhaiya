@@ -1,0 +1,1656 @@
+{
+ "features": [
+  "f_gen_dist_house_m",
+  "f_gen_dist_room_m",
+  "f_gen_downwind_room",
+  "f_gen_crosswind_room_m",
+  "f_exhaust_toward_room",
+  "f_room_area_m2",
+  "f_room_volume_m3",
+  "f_room_floor_z_m",
+  "f_room_ext_wall_len_m",
+  "f_room_faces_gen",
+  "f_room_wind_into_wall",
+  "f_room_open_win_area_m2",
+  "f_house_n_open_win",
+  "f_house_open_win_area_m2",
+  "f_gen_dist_open_win_m",
+  "f_wind_speed_ms",
+  "f_temp_diff_c",
+  "f_leak_factor",
+  "f_house_volume_m3",
+  "f_house_n_rooms",
+  "f_house_height_m",
+  "f_house_ext_wall_len_m",
+  "f_plume_room_max_ppm",
+  "f_plume_room_mean_ppm",
+  "f_plume_room_windward_ppm",
+  "f_plume_room_win_ppm",
+  "f_plume_house_max_ppm",
+  "f_plume_house_mean_ppm",
+  "f_plume_house_windward_ppm",
+  "f_plume_openwin_flux"
+ ],
+ "target": {
+  "column": "y_peak_ppm",
+  "quantile_alpha": null,
+  "transform": "log10(ppm_at_1kg_per_h + ppm_floor)",
+  "log_base": "10",
+  "ppm_floor": 0.05,
+  "to_ppm": "ppm = (10**prediction - ppm_floor) * generator_kg_per_h  (clip at 0)"
+ },
+ "role": "central estimate (show this number, rank spots)",
+ "decision": {
+  "rule": "SHIPPING RULE since 2026-12-17 (details in app_rule; the earlier m70 rule is kept word for word in legacy_rule_m70). worst = max over rooms of ppm(model output) x kg_per_h for ONE generator spot (the model's middle estimate, no multiplier). HIGHER ('High risk') if distance_to_outline_m < 0.9144 (3 ft, by rule) or worst x 3 >= 9, i.e. worst >= 3 ppm (red trigger factor k = 3, since 2026-12-17 evening; also when a feature is out of range); else LOWER ('Lower risk') only if distance_to_outline_m >= 6.1 and worst*m9 < 9 and wind <= 10 m/s and no room has a feature outside feature_ranges (beyond min/max by more than range_policy.tolerance_fraction_of_range x (max - min)) on a side that range_policy marks block_lower, and an opening leads outside, and no opening is left unchecked; else CANT_TELL ('Warning'). Out of range never blocks Higher. m70 decides nothing. Never call anything 'safe'. No per-room multiplier.",
+  "decision_model_file": "GenSpotCO.mlmodel",
+  "this_file_is_decision_model": true,
+  "margins_apply_to": "this model's output",
+  "m70": {
+   "1": 96.67,
+   "0.15": 55.063
+  },
+  "m9": {
+   "1": 67.774,
+   "0.15": 132.271
+  },
+  "other_generator_sizes": "use the LARGEST m70 and the LARGEST m9 of the listed sizes",
+  "calibrated_against": "y_peak_ppm_upper",
+  "how_sized": "from 6-house leave-one-house-out predictions (every house predicted by a model that never saw it): at most alpha70 of the spots whose worst room is >= 70 ppm stay below 70 after x m70; at most alpha9 of the spots >= 6.1 m away whose worst room is >= 9 ppm stay below 9 after x m9. A spot missed by m70 is answered CAN'T TELL, never LOWER, unless it also passes the m9 test.",
+  "alpha70": 0.001,
+  "alpha9": 0.001,
+  "needed_per_house": {
+   "1": {
+    "DH-A_(1)": {
+     "m70": 86.57,
+     "m9": 72.31
+    },
+    "DH-A_(2)": {
+     "m70": 63.68,
+     "m9": 78.5
+    },
+    "DH-B_(1)": {
+     "m70": 112.41,
+     "m9": 51.77
+    },
+    "DH-B_(2)": {
+     "m70": 4846.61,
+     "m9": 112.55
+    },
+    "DH-C_(1)": {
+     "m70": 74.85,
+     "m9": 85.08
+    },
+    "MH-A_(1)": {
+     "m70": 98.14,
+     "m9": 15.99
+    }
+   },
+   "0.15": {
+    "DH-A_(1)": {
+     "m70": 17.85,
+     "m9": 15.51
+    },
+    "DH-A_(2)": {
+     "m70": 12.41,
+     "m9": 17.11
+    },
+    "DH-B_(1)": {
+     "m70": 9.55,
+     "m9": 96.36
+    },
+    "DH-B_(2)": {
+     "m70": 35.55,
+     "m9": 35.43
+    },
+    "DH-C_(1)": {
+     "m70": 23.58,
+     "m9": 132.26
+    },
+    "MH-A_(1)": {
+     "m70": 55.06,
+     "m9": 20.03
+    }
+   }
+  },
+  "nested_loho_result": {
+   "all_versions(every merge level)": {
+    "y_peak_ppm|1": {
+     "app": {
+      "cm": [
+       [
+        26591,
+        34340,
+        47070
+       ],
+       [
+        16,
+        1435,
+        46503
+       ],
+       [
+        0,
+        32,
+        34217
+       ]
+      ],
+      "miss70": 32,
+      "hot_called_lower": 0,
+      "n_hot": 34249,
+      "false_higher": 93573,
+      "n_cold": 155955,
+      "lower_but_ge9": 16,
+      "n_lower": 26607,
+      "lt9_called_lower": 26591,
+      "n_lt9": 108001,
+      "share_higher": 0.6718575844882337,
+      "share_cant": 0.18825576749174572
+     },
+     "app_with_range_policy": {
+      "cm": [
+       [
+        19618,
+        41313,
+        47070
+       ],
+       [
+        7,
+        1444,
+        46503
+       ],
+       [
+        0,
+        32,
+        34217
+       ]
+      ],
+      "miss70": 32,
+      "hot_called_lower": 0,
+      "n_hot": 34249,
+      "false_higher": 93573,
+      "n_cold": 155955,
+      "lower_but_ge9": 7,
+      "n_lower": 19625,
+      "lt9_called_lower": 19618,
+      "n_lt9": 108001,
+      "share_higher": 0.6718575844882337,
+      "share_cant": 0.2249637231603962
+     },
+     "rule_20ft": {
+      "cm": [
+       [
+        63624,
+        0,
+        44377
+       ],
+       [
+        7877,
+        0,
+        40077
+       ],
+       [
+        1316,
+        0,
+        32933
+       ]
+      ],
+      "miss70": 1316,
+      "hot_called_lower": 1316,
+      "n_hot": 34249,
+      "false_higher": 84454,
+      "n_cold": 155955,
+      "lower_but_ge9": 9193,
+      "n_lower": 72817,
+      "lt9_called_lower": 63624,
+      "n_lt9": 108001,
+      "share_higher": 0.617163676894282,
+      "share_cant": 0.0
+     }
+    },
+    "y_peak_ppm|0.15": {
+     "app": {
+      "cm": [
+       [
+        35260,
+        87263,
+        29540
+       ],
+       [
+        4,
+        1253,
+        35129
+       ],
+       [
+        0,
+        9,
+        1746
+       ]
+      ],
+      "miss70": 9,
+      "hot_called_lower": 0,
+      "n_hot": 1755,
+      "false_higher": 64669,
+      "n_cold": 188449,
+      "lower_but_ge9": 4,
+      "n_lower": 35264,
+      "lt9_called_lower": 35260,
+      "n_lt9": 152063,
+      "share_higher": 0.3491777249689807,
+      "share_cant": 0.4654213370907026
+     },
+     "app_with_range_policy": {
+      "cm": [
+       [
+        25350,
+        97173,
+        29540
+       ],
+       [
+        0,
+        1257,
+        35129
+       ],
+       [
+        0,
+        9,
+        1746
+       ]
+      ],
+      "miss70": 9,
+      "hot_called_lower": 0,
+      "n_hot": 1755,
+      "false_higher": 64669,
+      "n_cold": 188449,
+      "lower_but_ge9": 0,
+      "n_lower": 25350,
+      "lt9_called_lower": 25350,
+      "n_lt9": 152063,
+      "share_higher": 0.3491777249689807,
+      "share_cant": 0.5175443208344724
+     },
+     "rule_20ft": {
+      "cm": [
+       [
+        71221,
+        0,
+        80842
+       ],
+       [
+        1596,
+        0,
+        34790
+       ],
+       [
+        0,
+        0,
+        1755
+       ]
+      ],
+      "miss70": 0,
+      "hot_called_lower": 0,
+      "n_hot": 1755,
+      "false_higher": 115632,
+      "n_cold": 188449,
+      "lower_but_ge9": 1596,
+      "n_lower": 72817,
+      "lt9_called_lower": 71221,
+      "n_lt9": 152063,
+      "share_higher": 0.617163676894282,
+      "share_cant": 0.0
+     }
+    },
+    "y_peak_ppm_upper|1": {
+     "app": {
+      "cm": [
+       [
+        26591,
+        34197,
+        43560
+       ],
+       [
+        16,
+        1571,
+        48849
+       ],
+       [
+        0,
+        39,
+        35381
+       ]
+      ],
+      "miss70": 39,
+      "hot_called_lower": 0,
+      "n_hot": 35420,
+      "false_higher": 92409,
+      "n_cold": 154784,
+      "lower_but_ge9": 16,
+      "n_lower": 26607,
+      "lt9_called_lower": 26591,
+      "n_lt9": 104348,
+      "share_higher": 0.6718575844882337,
+      "share_cant": 0.18825576749174572
+     },
+     "app_with_range_policy": {
+      "cm": [
+       [
+        19618,
+        41170,
+        43560
+       ],
+       [
+        7,
+        1580,
+        48849
+       ],
+       [
+        0,
+        39,
+        35381
+       ]
+      ],
+      "miss70": 39,
+      "hot_called_lower": 0,
+      "n_hot": 35420,
+      "false_higher": 92409,
+      "n_cold": 154784,
+      "lower_but_ge9": 7,
+      "n_lower": 19625,
+      "lt9_called_lower": 19618,
+      "n_lt9": 104348,
+      "share_higher": 0.6718575844882337,
+      "share_cant": 0.2249637231603962
+     },
+     "rule_20ft": {
+      "cm": [
+       [
+        61424,
+        0,
+        42924
+       ],
+       [
+        10013,
+        0,
+        40423
+       ],
+       [
+        1380,
+        0,
+        34040
+       ]
+      ],
+      "miss70": 1380,
+      "hot_called_lower": 1380,
+      "n_hot": 35420,
+      "false_higher": 83347,
+      "n_cold": 154784,
+      "lower_but_ge9": 11393,
+      "n_lower": 72817,
+      "lt9_called_lower": 61424,
+      "n_lt9": 104348,
+      "share_higher": 0.617163676894282,
+      "share_cant": 0.0
+     }
+    },
+    "y_peak_ppm_upper|0.15": {
+     "app": {
+      "cm": [
+       [
+        35260,
+        86976,
+        28547
+       ],
+       [
+        4,
+        1538,
+        36009
+       ],
+       [
+        0,
+        11,
+        1859
+       ]
+      ],
+      "miss70": 11,
+      "hot_called_lower": 0,
+      "n_hot": 1870,
+      "false_higher": 64556,
+      "n_cold": 188334,
+      "lower_but_ge9": 4,
+      "n_lower": 35264,
+      "lt9_called_lower": 35260,
+      "n_lt9": 150783,
+      "share_higher": 0.3491777249689807,
+      "share_cant": 0.4654213370907026
+     },
+     "app_with_range_policy": {
+      "cm": [
+       [
+        25350,
+        96886,
+        28547
+       ],
+       [
+        0,
+        1542,
+        36009
+       ],
+       [
+        0,
+        11,
+        1859
+       ]
+      ],
+      "miss70": 11,
+      "hot_called_lower": 0,
+      "n_hot": 1870,
+      "false_higher": 64556,
+      "n_cold": 188334,
+      "lower_but_ge9": 0,
+      "n_lower": 25350,
+      "lt9_called_lower": 25350,
+      "n_lt9": 150783,
+      "share_higher": 0.3491777249689807,
+      "share_cant": 0.5175443208344724
+     },
+     "rule_20ft": {
+      "cm": [
+       [
+        71144,
+        0,
+        79639
+       ],
+       [
+        1673,
+        0,
+        35878
+       ],
+       [
+        0,
+        0,
+        1870
+       ]
+      ],
+      "miss70": 0,
+      "hot_called_lower": 0,
+      "n_hot": 1870,
+      "false_higher": 115517,
+      "n_cold": 188334,
+      "lower_but_ge9": 1673,
+      "n_lower": 72817,
+      "lt9_called_lower": 71144,
+      "n_lt9": 150783,
+      "share_higher": 0.617163676894282,
+      "share_cant": 0.0
+     }
+    }
+   },
+   "confusion_tables(truth|kg_per_h|room_list|rule)": {
+    "y_peak_ppm|1|unmerged|app rule": {
+     "cm": [
+      [
+       6999,
+       9297,
+       12161
+      ],
+      [
+       3,
+       398,
+       12145
+      ],
+      [
+       0,
+       8,
+       8989
+      ]
+     ],
+     "cm_20ft": [
+      [
+       16754,
+       0,
+       11703
+      ],
+      [
+       2048,
+       0,
+       10498
+      ],
+      [
+       344,
+       0,
+       8653
+      ]
+     ]
+    },
+    "y_peak_ppm|1|unmerged|app rule + range policy (fold ranges)": {
+     "cm": [
+      [
+       4761,
+       11535,
+       12161
+      ],
+      [
+       1,
+       400,
+       12145
+      ],
+      [
+       0,
+       8,
+       8989
+      ]
+     ],
+     "cm_20ft": [
+      [
+       16754,
+       0,
+       11703
+      ],
+      [
+       2048,
+       0,
+       10498
+      ],
+      [
+       344,
+       0,
+       8653
+      ]
+     ]
+    },
+    "y_peak_ppm|1|all|app rule": {
+     "cm": [
+      [
+       26591,
+       34340,
+       47070
+      ],
+      [
+       16,
+       1435,
+       46503
+      ],
+      [
+       0,
+       32,
+       34217
+      ]
+     ],
+     "cm_20ft": [
+      [
+       63624,
+       0,
+       44377
+      ],
+      [
+       7877,
+       0,
+       40077
+      ],
+      [
+       1316,
+       0,
+       32933
+      ]
+     ]
+    },
+    "y_peak_ppm|1|all|app rule + range policy (fold ranges)": {
+     "cm": [
+      [
+       19618,
+       41313,
+       47070
+      ],
+      [
+       7,
+       1444,
+       46503
+      ],
+      [
+       0,
+       32,
+       34217
+      ]
+     ],
+     "cm_20ft": [
+      [
+       63624,
+       0,
+       44377
+      ],
+      [
+       7877,
+       0,
+       40077
+      ],
+      [
+       1316,
+       0,
+       32933
+      ]
+     ]
+    },
+    "y_peak_ppm|0.15|unmerged|app rule": {
+     "cm": [
+      [
+       9382,
+       23300,
+       7302
+      ],
+      [
+       1,
+       342,
+       9207
+      ],
+      [
+       0,
+       2,
+       464
+      ]
+     ],
+     "cm_20ft": [
+      [
+       18730,
+       0,
+       21254
+      ],
+      [
+       416,
+       0,
+       9134
+      ],
+      [
+       0,
+       0,
+       466
+      ]
+     ]
+    },
+    "y_peak_ppm|0.15|unmerged|app rule + range policy (fold ranges)": {
+     "cm": [
+      [
+       6094,
+       26588,
+       7302
+      ],
+      [
+       0,
+       343,
+       9207
+      ],
+      [
+       0,
+       2,
+       464
+      ]
+     ],
+     "cm_20ft": [
+      [
+       18730,
+       0,
+       21254
+      ],
+      [
+       416,
+       0,
+       9134
+      ],
+      [
+       0,
+       0,
+       466
+      ]
+     ]
+    },
+    "y_peak_ppm|0.15|all|app rule": {
+     "cm": [
+      [
+       35260,
+       87263,
+       29540
+      ],
+      [
+       4,
+       1253,
+       35129
+      ],
+      [
+       0,
+       9,
+       1746
+      ]
+     ],
+     "cm_20ft": [
+      [
+       71221,
+       0,
+       80842
+      ],
+      [
+       1596,
+       0,
+       34790
+      ],
+      [
+       0,
+       0,
+       1755
+      ]
+     ]
+    },
+    "y_peak_ppm|0.15|all|app rule + range policy (fold ranges)": {
+     "cm": [
+      [
+       25350,
+       97173,
+       29540
+      ],
+      [
+       0,
+       1257,
+       35129
+      ],
+      [
+       0,
+       9,
+       1746
+      ]
+     ],
+     "cm_20ft": [
+      [
+       71221,
+       0,
+       80842
+      ],
+      [
+       1596,
+       0,
+       34790
+      ],
+      [
+       0,
+       0,
+       1755
+      ]
+     ]
+    },
+    "y_peak_ppm_upper|1|unmerged|app rule": {
+     "cm": [
+      [
+       6999,
+       9257,
+       11239
+      ],
+      [
+       3,
+       436,
+       12761
+      ],
+      [
+       0,
+       10,
+       9295
+      ]
+     ],
+     "cm_20ft": [
+      [
+       16179,
+       0,
+       11316
+      ],
+      [
+       2606,
+       0,
+       10594
+      ],
+      [
+       361,
+       0,
+       8944
+      ]
+     ]
+    },
+    "y_peak_ppm_upper|1|unmerged|app rule + range policy (fold ranges)": {
+     "cm": [
+      [
+       4761,
+       11495,
+       11239
+      ],
+      [
+       1,
+       438,
+       12761
+      ],
+      [
+       0,
+       10,
+       9295
+      ]
+     ],
+     "cm_20ft": [
+      [
+       16179,
+       0,
+       11316
+      ],
+      [
+       2606,
+       0,
+       10594
+      ],
+      [
+       361,
+       0,
+       8944
+      ]
+     ]
+    },
+    "y_peak_ppm_upper|1|all|app rule": {
+     "cm": [
+      [
+       26591,
+       34197,
+       43560
+      ],
+      [
+       16,
+       1571,
+       48849
+      ],
+      [
+       0,
+       39,
+       35381
+      ]
+     ],
+     "cm_20ft": [
+      [
+       61424,
+       0,
+       42924
+      ],
+      [
+       10013,
+       0,
+       40423
+      ],
+      [
+       1380,
+       0,
+       34040
+      ]
+     ]
+    },
+    "y_peak_ppm_upper|1|all|app rule + range policy (fold ranges)": {
+     "cm": [
+      [
+       19618,
+       41170,
+       43560
+      ],
+      [
+       7,
+       1580,
+       48849
+      ],
+      [
+       0,
+       39,
+       35381
+      ]
+     ],
+     "cm_20ft": [
+      [
+       61424,
+       0,
+       42924
+      ],
+      [
+       10013,
+       0,
+       40423
+      ],
+      [
+       1380,
+       0,
+       34040
+      ]
+     ]
+    },
+    "y_peak_ppm_upper|0.15|unmerged|app rule": {
+     "cm": [
+      [
+       9382,
+       23223,
+       7044
+      ],
+      [
+       1,
+       418,
+       9436
+      ],
+      [
+       0,
+       3,
+       493
+      ]
+     ],
+     "cm_20ft": [
+      [
+       18710,
+       0,
+       20939
+      ],
+      [
+       436,
+       0,
+       9419
+      ],
+      [
+       0,
+       0,
+       496
+      ]
+     ]
+    },
+    "y_peak_ppm_upper|0.15|unmerged|app rule + range policy (fold ranges)": {
+     "cm": [
+      [
+       6094,
+       26511,
+       7044
+      ],
+      [
+       0,
+       419,
+       9436
+      ],
+      [
+       0,
+       3,
+       493
+      ]
+     ],
+     "cm_20ft": [
+      [
+       18710,
+       0,
+       20939
+      ],
+      [
+       436,
+       0,
+       9419
+      ],
+      [
+       0,
+       0,
+       496
+      ]
+     ]
+    },
+    "y_peak_ppm_upper|0.15|all|app rule": {
+     "cm": [
+      [
+       35260,
+       86976,
+       28547
+      ],
+      [
+       4,
+       1538,
+       36009
+      ],
+      [
+       0,
+       11,
+       1859
+      ]
+     ],
+     "cm_20ft": [
+      [
+       71144,
+       0,
+       79639
+      ],
+      [
+       1673,
+       0,
+       35878
+      ],
+      [
+       0,
+       0,
+       1870
+      ]
+     ]
+    },
+    "y_peak_ppm_upper|0.15|all|app rule + range policy (fold ranges)": {
+     "cm": [
+      [
+       25350,
+       96886,
+       28547
+      ],
+      [
+       0,
+       1542,
+       36009
+      ],
+      [
+       0,
+       11,
+       1859
+      ]
+     ],
+     "cm_20ft": [
+      [
+       71144,
+       0,
+       79639
+      ],
+      [
+       1673,
+       0,
+       35878
+      ],
+      [
+       0,
+       0,
+       1870
+      ]
+     ]
+    }
+   },
+   "confusion_layout": "cm[truth_class][answer]; truth classes <9, 9-70, >=70 ppm; answers Lower, Can't tell, Higher"
+  },
+  "legacy_rule_m70": "worst = max over rooms of ppm(model output) x kg_per_h for ONE generator spot; HIGHER if distance_to_outline_m < 0.9 (too close, by rule) or worst*m70 >= 70 (also when a feature is out of range); else LOWER only if distance_to_outline_m >= 6.1 and worst*m9 < 9 and wind <= 10 m/s and no room has a feature outside feature_ranges (beyond min/max by more than range_policy.tolerance_fraction_of_range x (max - min)) on a side that range_policy marks block_lower; else CANT_TELL. Out of range never blocks Higher. Never call anything 'safe'. No per-room multiplier.",
+  "app_rule": {
+   "since": "2026-12-17",
+   "levels": [
+    "higher",
+    "cantTell",
+    "lower"
+   ],
+   "app_code": "GenSpot/Services/CoreMLPredictor.swift spotLevel(); thresholds in SafetyRules (GenSpot/Services/COPredictor.swift)",
+   "rule_file": "model/validation/round3_v4/three_level_rule.md",
+   "worst": "max over rooms of ppm = (10**model_output - ppm_floor) x kg_per_h for one generator spot: the model's middle estimate, no safety multiplier",
+   "red": {
+    "stored_as": "higher",
+    "label": "High risk",
+    "when": "distance_to_outline_m < 0.9144 (3 ft, by rule) OR worst x red_trigger_factor >= 9 ppm, i.e. worst >= 3 ppm. Out of range never blocks red.",
+    "min_distance_m": 0.9144,
+    "high_risk_ppm": 9.0,
+    "red_trigger_factor": 3.0,
+    "red_line_ppm": 3.0,
+    "red_trigger_evidence": "model/validation/red_sooner/k_table.md: at 3 kg/h, >= 70 ppm spots shown yellow 4.2 % -> 1.1 % (hidden-house) and 4.0 % -> 0.8 % (never-seen townhouses) going from k=1 to k=3; cost: < 9 ppm spots shown red 5 % -> 20 % and 22 % -> 38 %. At 1 kg/h: 2.8 % -> 0.7 % and 3.1 % -> 0.6 % yellow-dangerous; 3.5 % -> 13.4 % and 18.7 % -> 30.0 % low spots red. Green unchanged, 0 green >= 70 ppm at every k.",
+    "uses_multiplier": false
+   },
+   "green": {
+    "stored_as": "lower",
+    "label": "Lower risk",
+    "when": "unchanged validated rule: distance_to_outline_m >= 6.1 (20 ft) AND worst x m9 < 9 ppm AND wind <= 10 m/s AND no room has a feature outside feature_ranges on a side range_policy marks block_lower (tolerance = range_tolerance_fraction x (max - min)) AND an opening leads outside AND no opening is left unchecked",
+    "min_distance_m": 6.1,
+    "lower_ppm": 9.0,
+    "multiplier": "m9",
+    "max_wind_ms": 10.0,
+    "never_within_20ft": true
+   },
+   "yellow": {
+    "stored_as": "cantTell",
+    "label": "Warning",
+    "when": "everything else"
+   },
+   "m9_choice": "the m9 entry whose key equals the generator's kg/h ('1' = conventional, '0.15' = CO-reducing); any other size uses the largest m9; never below 1",
+   "uses_m70": false,
+   "same_green_as_before": "The green (LOWER) test is the same as in the earlier rule, so its validation counts carry over; only the red/yellow split changed.",
+   "not_a_safety_device": "Always use a CO alarm."
+  },
+  "legacy_m70_note": "Since 2026-12-17 the app no longer uses m70 or the red rule 'worst x m70 >= 70 ppm'. The m70 table, alpha70, the m70 parts of how_sized and needed_per_house, legacy_rule_m70 and the 'Higher' rows of nested_loho_result describe that earlier rule and are kept for reference only. The app still checks that m70 is present (hasDecisionRule) but no answer depends on it. safety_margin_json 'spot' holds the same m70 values (also legacy).",
+  "nested_loho_result_note": "nested_loho_result scores the earlier rule (Higher = distance < 0.9 m or worst x m70 >= 70). Its LOWER (green) counts, such as lower_but_ge9 and n_lower, use the same green test the app ships. Its Higher / Can't tell split does not match the shipping red / yellow split: see validation_three_level.",
+  "validation_three_level": {
+   "status": "Development score, not a frozen test: the alpha, the range policy and the 9 ppm red line were chosen while looking at leave-one-house-out results on these same 6 houses.",
+   "sources": [
+    "model/validation/round3_v4/three_level_rule.md",
+    "model/validation/round3_v4/revalidation_dec17/README.md",
+    "model/validation/round3_v4/revalidation_dec17/audit/AUDIT.md",
+    "model/validation/round3_v4/baseline_compare/README.md"
+   ],
+   "data": "predictions/v4_spots.parquet: nested leave-one-house-out (round 3), rooms as CONTAM has them, 50,000 spots, upper truth (y_peak_ppm_upper), with range policy",
+   "shipping_red_line_k3": "The app ships red at worst >= 3 ppm (k = 3). The held_out_* tables below are for the earlier 9 ppm red line (k = 1); green is the same in both. With k = 3 (model/validation/red_sooner/k_table.md, rooms as CONTAM has them, upper truth): hidden-house 1 kg/h: >= 70 ppm 0.7 % yellow, 9-70 ppm 19.2 % yellow, < 9 ppm 13.4 % red, all spots 47/43/9 % red/yellow/green; 0.15 kg/h: 1.0 % / 11.2 % / 9.6 %; 3 kg/h: 1.1 % / 12.5 % / 20.4 %. Never-seen townhouses 1 kg/h: 0.6 % / 17.0 % / 30.0 %; 3 kg/h: 0.8 % / 9.4 % / 37.8 %. 0 green >= 70 ppm everywhere.",
+   "held_out_1kg_per_h": {
+    "truth_lt_9ppm": "3.2 % red / 79.5 % yellow / 17.3 % green (old rule: 40.9 % Higher)",
+    "truth_9_to_70ppm": "52.6 % red / 47.4 % yellow / 0.01 % green (1 spot) (old rule: 96.7 % Higher)",
+    "truth_ge_70ppm": "97.2 % red / 2.8 % yellow / 0 green (old rule: 99.9 % Higher)",
+    "share_of_all_spots": "red 34 %, yellow 57 %, green 10 % (old: Higher 67 %)",
+    "green_within_20ft": 0,
+    "source": "model/validation/round3_v4/three_level_rule.md"
+   },
+   "held_out_0.15kg_per_h": {
+    "truth_lt_9ppm": "2.4 % red / 82.2 % yellow / 15.4 % green (old rule: 17.8 % Higher)",
+    "truth_9_to_70ppm": "61.3 % red / 38.7 % yellow / 0 green (old rule: 95.7 % Higher)",
+    "truth_ge_70ppm": "91.7 % red / 8.3 % yellow / 0 green (old rule: 99.4 % Higher)",
+    "source": "model/validation/round3_v4/three_level_rule.md"
+   },
+   "every_merged_version": "190,204 spots, central truth: >= 70 ppm 98 % red, 2 % yellow, 0 green",
+   "reproduced_2026_12_17": {
+    "ge_70ppm_1kg_per_h": "existing code recomputed 97.15 / 2.85 / 0; blind rebuild 97.15 / 2.85 / 0; blind, exact app red line (< 0.9144 m) 97.19 / 2.81 / 0 (% red / yellow / green)",
+    "dangerous_spots_green": "0 of 9,305 spots >= 70 ppm green (all three checks)",
+    "leakage": "no leakage: the held-out house (all variants and merges) is never used for fitting, feature ranges or margin (m9) calibration",
+    "source": "model/validation/round3_v4/revalidation_dec17/README.md"
+   },
+   "vs_placement_rules_1kg_per_h": {
+    "heme_green": "0 of 9,305 spots >= 70 ppm called OK; 1 of 22,505 spots >= 9 ppm; 4,761 (17.3 %) of 27,495 low (< 9 ppm) spots",
+    "20ft_rule": "362 of 9,305 spots >= 70 ppm called OK (361 at the app's 6.1 m); 2,973 >= 9 ppm; 16,183 (58.9 %) low spots",
+    "distance_cut_tuned_for_0_misses_at_9ppm_loho": "0 >= 70 ppm; 1 >= 9 ppm; 924 (3.4 %) low spots",
+    "wording": "2-5x more truly low spots than a distance rule held to the same miss level (the ~5x figure is fragile)",
+    "source": "model/validation/round3_v4/baseline_compare/README.md"
+   },
+   "green_ge_9ppm_every_merge_version": "7 Lower >= 9 ppm (model file, every merge version; central and upper truth both 7; blind rebuild 8)",
+   "green_misses": "A green call that was really >= 9 ppm: 7-8 m from the house, truth 17-24 ppm, predicted 0.08-0.15 ppm (100-300x underprediction), all from 3 situations. None >= 70 ppm.",
+   "caveats": [
+    "The range policy blocks all green on DH-B_(2) and DH-C_(1), so every green comes from 4 houses. Without it, 3 spots >= 9 ppm would be green (still 0 >= 70).",
+    "Tree count (377) was tuned on all 6 houses (effect < 1 % RMSE).",
+    "Only ~4 independent house families (DH-A and DH-B each have a sibling plan).",
+    "The 9 ppm red line was picked after also checking 35 and 70 ppm on these held-out numbers; it changes only the red/yellow split, not green.",
+    "Fix: score a frozen house never used in any decision (NIST AH-* attached houses)."
+   ],
+   "not_validated_here": "These numbers check the rule against CONTAM simulations, not real houses. The 'opening leads outside' and 'openings confirmed' gates are not modelled in the test."
+  }
+ },
+ "safety_margin": {
+  "spot_multiplier": {
+   "1": 96.67,
+   "0.15": 55.063
+  },
+  "room_multiplier": {},
+  "how_to_use": "round-1 key kept for old app code: spot only; see decision for the full rule"
+ },
+ "risk_rules_ppm": {
+  "higher_at_or_above": 70.0,
+  "lower_below": 9.0,
+  "cpsc_floor_m": 6.1,
+  "min_distance_m": 0.9
+ },
+ "feature_ranges": {
+  "f_gen_dist_house_m": {
+   "min": 0.9000031400433457,
+   "p01": 0.928567407333371,
+   "p99": 19.383869778147627,
+   "max": 19.999886364754808
+  },
+  "f_gen_dist_room_m": {
+   "min": 0.9000723490710012,
+   "p01": 1.042315454267257,
+   "p99": 32.33847603339615,
+   "max": 52.71415928317287
+  },
+  "f_gen_downwind_room": {
+   "min": -0.9999999999997601,
+   "p01": -0.9995001681279474,
+   "p99": 0.9994844564556101,
+   "max": 0.9999999999920951
+  },
+  "f_gen_crosswind_room_m": {
+   "min": 3.737972870926365e-06,
+   "p01": 0.175908284118794,
+   "p99": 28.748876250729424,
+   "max": 50.37349003259237
+  },
+  "f_exhaust_toward_room": {
+   "min": -1.0000000000000002,
+   "p01": -0.9999659319113944,
+   "p99": 0.9999610998806471,
+   "max": 1.0000000000000002
+  },
+  "f_room_area_m2": {
+   "min": 1.3684619001426008,
+   "p01": 2.9527107602351985,
+   "p99": 224.16357113738556,
+   "max": 481.63673992490163
+  },
+  "f_room_volume_m3": {
+   "min": 3.0943351924872236,
+   "p01": 7.421726491524039,
+   "p99": 661.9197490476737,
+   "max": 1362.8225174512568
+  },
+  "f_room_floor_z_m": {
+   "min": -2.9255876926698283,
+   "p01": -2.808613082255933,
+   "p99": 2.893471797657709,
+   "max": 2.9255876926698283
+  },
+  "f_room_ext_wall_len_m": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 52.45613522479239,
+   "max": 79.04747080850441
+  },
+  "f_room_faces_gen": {
+   "min": -1.0,
+   "p01": -1.0,
+   "p99": 0.999441307749833,
+   "max": 0.9999999998740194
+  },
+  "f_room_wind_into_wall": {
+   "min": -1.0,
+   "p01": -1.0,
+   "p99": 0.9998627247369924,
+   "max": 0.9999999996809574
+  },
+  "f_room_open_win_area_m2": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 1.6755,
+   "max": 6.2594
+  },
+  "f_house_n_open_win": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 6.0,
+   "max": 6.0
+  },
+  "f_house_open_win_area_m2": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 3.3135,
+   "max": 6.2594
+  },
+  "f_gen_dist_open_win_m": {
+   "min": 0.9042436343127243,
+   "p01": 1.599019952367657,
+   "p99": 50.0,
+   "max": 50.0
+  },
+  "f_wind_speed_ms": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 9.653469000573315,
+   "max": 9.999459865387083
+  },
+  "f_temp_diff_c": {
+   "min": 0.0005591710011074724,
+   "p01": 0.12491544347405537,
+   "p99": 28.67818601754758,
+   "max": 31.811482727433827
+  },
+  "f_leak_factor": {
+   "min": 0.6000160684013811,
+   "p01": 0.6139271007713359,
+   "p99": 1.9854580486802114,
+   "max": 1.9999955826483662
+  },
+  "f_house_volume_m3": {
+   "min": 66.90141702768491,
+   "p01": 125.39229217105347,
+   "p99": 1339.320586439357,
+   "max": 2206.3569657749176
+  },
+  "f_house_n_rooms": {
+   "min": 1.0,
+   "p01": 1.0,
+   "p99": 15.0,
+   "max": 15.0
+  },
+  "f_house_height_m": {
+   "min": 2.194300296763312,
+   "p01": 2.2292941122128496,
+   "p99": 5.821244223875549,
+   "max": 5.851175385339657
+  },
+  "f_house_ext_wall_len_m": {
+   "min": 16.90494210141054,
+   "p01": 29.07578912537014,
+   "p99": 141.42720000000003,
+   "max": 186.06557268649368
+  },
+  "f_plume_room_max_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 625.9994614605661,
+   "max": 5172.5730494072495
+  },
+  "f_plume_room_mean_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 285.4900609290804,
+   "max": 2406.6573304016933
+  },
+  "f_plume_room_windward_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 315.4745250282702,
+   "max": 2704.3504910013075
+  },
+  "f_plume_room_win_ppm": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 181.45903132253048,
+   "max": 3267.0414401812486
+  },
+  "f_plume_house_max_ppm": {
+   "min": 7.860711540860966e-07,
+   "p01": 0.000396384597026268,
+   "p99": 1397.2349670778888,
+   "max": 5172.5730494072495
+  },
+  "f_plume_house_mean_ppm": {
+   "min": 7.390755655569703e-08,
+   "p01": 7.101100913235476e-05,
+   "p99": 181.6409848571026,
+   "max": 382.9707757950473
+  },
+  "f_plume_house_windward_ppm": {
+   "min": 1.9056280906267753e-08,
+   "p01": 1.824931752069105e-05,
+   "p99": 247.0451604953846,
+   "max": 1061.6428361084654
+  },
+  "f_plume_openwin_flux": {
+   "min": 0.0,
+   "p01": 0.0,
+   "p99": 284.28938348437833,
+   "max": 2885.714504540068
+  }
+ },
+ "range_policy": {
+  "version": "round 3 (v4)",
+  "tolerance_fraction_of_range": 0.0001,
+  "how_to_use": "For each room and each feature f with training range [min, max] (feature_ranges), let tol = tolerance_fraction_of_range x (max - min): if f < min - tol and block_lower_below, or f > max + tol and block_lower_above, this generator spot cannot be LOWER (answer CANT_TELL, unless worst x m70 >= 70 -> HIGHER). A side marked false does not block: flat extrapolation is conservative there (CO goes down or does not change beyond the boundary), so use the model as is (clamping the input to [min, max] gives the same tree output). The tolerance stops float noise at a design bound (e.g. leak factor exactly 2.0 vs a training max of 1.9999956, a cosine of exactly 1.0) from counting as out of range. Out of range never blocks HIGHER. The separate rules stay: < 0.9 m from the outline -> HIGHER; wind > 10 m/s -> CANT_TELL; LOWER only >= 6.1 m from the outline.",
+  "evidence": "validation/round3_v4/range_probes.md",
+  "features": {
+   "f_gen_dist_house_m": {
+    "block_lower_below": true,
+    "block_lower_above": false,
+    "why_below": "closer than 0.9 m: outside training; the app answers Higher by rule",
+    "why_above": "CONTAM (300 situations, v4 physics): moving the generator from 20 m to 25 / 30 / 40 m lowers the worst room to x0.72 / x0.56 / x0.38 (median), higher in 1 % of situations; the leave-one-house-out v4 model's truth/prediction q95 falls from x2.1 to x1.5. The model is monotone in distance, so flat trees over-predict out there (conservative)",
+    "min": 0.9000031400433457,
+    "max": 19.999886364754808
+   },
+   "f_gen_dist_room_m": {
+    "block_lower_below": true,
+    "block_lower_above": false,
+    "why_below": "closer than any training spot: generator against the wall (Higher by the 0.9 m rule)",
+    "why_above": "CONTAM (300 situations, v4 physics): moving the generator from 20 m to 25 / 30 / 40 m lowers the worst room to x0.72 / x0.56 / x0.38 (median), higher in 1 % of situations; the leave-one-house-out v4 model's truth/prediction q95 falls from x2.1 to x1.5. The model is monotone in distance, so flat trees over-predict out there (conservative)",
+    "min": 0.9000723490710012,
+    "max": 52.71415928317287
+   },
+   "f_gen_downwind_room": {
+    "block_lower_below": false,
+    "block_lower_above": false,
+    "why_below": "never out of range in practice: a direction cosine bounded to [-1, 1]; the app should clamp to [min, max] instead of refusing (in v4 some training min/max sit a hair inside +-1, e.g. 0.9999999997, so an exact -1 or +1 would otherwise count as out of range)",
+    "why_above": "never out of range in practice: a direction cosine bounded to [-1, 1]; the app should clamp to [min, max] instead of refusing (in v4 some training min/max sit a hair inside +-1, e.g. 0.9999999997, so an exact -1 or +1 would otherwise count as out of range)",
+    "min": -0.9999999999997601,
+    "max": 0.9999999999920951
+   },
+   "f_gen_crosswind_room_m": {
+    "block_lower_below": false,
+    "block_lower_above": false,
+    "why_below": "0 is the physical lower bound (room centre on the wind line); the training min is 4e-6 m (v4), so exactly 0 must not count as out of range",
+    "why_above": "farther to the side of the wind line = further from the plume: same evidence as distance (CONTAM (300 situations, v4 physics): moving the generator fr...)",
+    "min": 3.737972870926365e-06,
+    "max": 50.37349003259237
+   },
+   "f_exhaust_toward_room": {
+    "block_lower_below": false,
+    "block_lower_above": false,
+    "why_below": "never out of range in practice: a direction cosine bounded to [-1, 1]; the app should clamp to [min, max] instead of refusing (in v4 some training min/max sit a hair inside +-1, e.g. 0.9999999997, so an exact -1 or +1 would otherwise count as out of range)",
+    "why_above": "never out of range in practice: a direction cosine bounded to [-1, 1]; the app should clamp to [min, max] instead of refusing (in v4 some training min/max sit a hair inside +-1, e.g. 0.9999999997, so an exact -1 or +1 would otherwise count as out of range)",
+    "min": -1.0000000000000002,
+    "max": 1.0000000000000002
+   },
+   "f_room_area_m2": {
+    "block_lower_below": true,
+    "block_lower_above": true,
+    "why_below": "smaller than any training room: no data; a small room with an outside wall fills fastest (high air-change rate)",
+    "why_above": "a room bigger than any training room is usually a scan merge, which hides its worst part: the only wrong Lower at 0.15 kg/h in the v3 leave-one-house-out test (DH-A_(2)) had a room bigger than any training room; a scan that merges rooms: with v3 (no merges in training) the leave-one-house-out model's worst-room prediction fell x0.92 (median; p10 x0.56) when rooms were merged pairwise and x0.68 (p10 x0.35) when every floor became one room (3,000 spots), and the far-spot truth/prediction q95 grew x7.2 -> x13. Fewer / bigger rooms than training is the unsafe direction",
+    "min": 1.3684619001426008,
+    "max": 481.63673992490163
+   },
+   "f_room_volume_m3": {
+    "block_lower_below": true,
+    "block_lower_above": true,
+    "why_below": "as f_room_area_m2 (below)",
+    "why_above": "as f_room_area_m2 (above)",
+    "min": 3.0943351924872236,
+    "max": 1362.8225174512568
+   },
+   "f_room_floor_z_m": {
+    "block_lower_below": true,
+    "block_lower_above": true,
+    "why_below": "basement deeper than any training basement: no data",
+    "why_above": "a floor higher than the 2nd storey: no data (stack effect and plume height differ)",
+    "min": -2.9255876926698283,
+    "max": 2.9255876926698283
+   },
+   "f_room_ext_wall_len_m": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "0 is the physical lower bound (interior room)",
+    "why_above": "a longer outside wall than any training room is a merged/very large room: as f_room_area_m2 (above)",
+    "min": 0.0,
+    "max": 79.04747080850441
+   },
+   "f_room_faces_gen": {
+    "block_lower_below": false,
+    "block_lower_above": false,
+    "why_below": "never out of range in practice: a direction cosine bounded to [-1, 1]; the app should clamp to [min, max] instead of refusing (in v4 some training min/max sit a hair inside +-1, e.g. 0.9999999997, so an exact -1 or +1 would otherwise count as out of range); -1 = no outside wall, which is in training",
+    "why_above": "never out of range in practice: a direction cosine bounded to [-1, 1]; the app should clamp to [min, max] instead of refusing (in v4 some training min/max sit a hair inside +-1, e.g. 0.9999999997, so an exact -1 or +1 would otherwise count as out of range)",
+    "min": -1.0,
+    "max": 0.9999999998740194
+   },
+   "f_room_wind_into_wall": {
+    "block_lower_below": false,
+    "block_lower_above": false,
+    "why_below": "never out of range in practice: a direction cosine bounded to [-1, 1]; the app should clamp to [min, max] instead of refusing (in v4 some training min/max sit a hair inside +-1, e.g. 0.9999999997, so an exact -1 or +1 would otherwise count as out of range); -1 = no outside wall, which is in training",
+    "why_above": "never out of range in practice: a direction cosine bounded to [-1, 1]; the app should clamp to [min, max] instead of refusing (in v4 some training min/max sit a hair inside +-1, e.g. 0.9999999997, so an exact -1 or +1 would otherwise count as out of range)",
+    "min": -1.0,
+    "max": 0.9999999996809574
+   },
+   "f_room_open_win_area_m2": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "0 = nothing open, which is in training",
+    "why_above": "a bigger open area than training (e.g. a wide sliding door wide open): CONTAM (300 situations, v4 physics): with 8 / 10 openings instead of 6 (the v4 maximum), the worst room is higher in 23 / 36 % of situations >= 6.1 m (p90 x1.37 / x1.59, median x1.00). More openings let more CO in, so this is the unsafe direction, although the v4 model's error tail did not grow in the probe (truth/prediction q95 x7.4 -> x6.7 / x6.1). Cheap to block: the user can close windows",
+    "min": 0.0,
+    "max": 6.2594
+   },
+   "f_house_n_open_win": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "0 = nothing open, which is in training",
+    "why_above": "CONTAM (300 situations, v4 physics): with 8 / 10 openings instead of 6 (the v4 maximum), the worst room is higher in 23 / 36 % of situations >= 6.1 m (p90 x1.37 / x1.59, median x1.00). More openings let more CO in, so this is the unsafe direction, although the v4 model's error tail did not grow in the probe (truth/prediction q95 x7.4 -> x6.7 / x6.1). Cheap to block: the user can close windows",
+    "min": 0.0,
+    "max": 6.0
+   },
+   "f_house_open_win_area_m2": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "0 = nothing open, which is in training",
+    "why_above": "CONTAM (300 situations, v4 physics): with 8 / 10 openings instead of 6 (the v4 maximum), the worst room is higher in 23 / 36 % of situations >= 6.1 m (p90 x1.37 / x1.59, median x1.00). More openings let more CO in, so this is the unsafe direction, although the v4 model's error tail did not grow in the probe (truth/prediction q95 x7.4 -> x6.7 / x6.1). Cheap to block: the user can close windows",
+    "min": 0.0,
+    "max": 6.2594
+   },
+   "f_gen_dist_open_win_m": {
+    "block_lower_below": true,
+    "block_lower_above": false,
+    "why_below": "an open window closer than 0.9 m: the generator is against the house (Higher by rule)",
+    "why_above": "capped at 50 m by definition (50 = no window open), so never above",
+    "min": 0.9042436343127243,
+    "max": 50.0
+   },
+   "f_wind_speed_ms": {
+    "block_lower_below": false,
+    "block_lower_above": false,
+    "why_below": "0 m/s is in v4 training (cannot be below). Evidence kept from v3: CONTAM wind 0 vs 0.1 m/s changed the worst room by x1.000 (median; >= 6.1 m p90 x1.03): the plume formula floors the local wind at 0.3 m/s and wind pressure is negligible that low",
+    "why_above": "CONTAM (v4 physics): 12 / 15 m/s vs 10 m/s lowers the worst room (x0.84 / x0.68 median, higher in 0 % of situations >= 6.1 m); v4 model error tail x9.4 -> x9.7 / x10.0. NOTE: the app's separate rule 'wind > 10 m/s -> Can't tell' (steady-wind assumption, forecast gusts) is kept; this entry only says the range itself is not the reason",
+    "min": 0.0,
+    "max": 9.999459865387083
+   },
+   "f_temp_diff_c": {
+    "block_lower_below": true,
+    "block_lower_above": false,
+    "why_below": "indoor colder than outdoor (e.g. generator-powered air conditioning on a hot day): CONTAM (300 situations, v4 physics) shows the reversed stack effect raises the worst room in 50-57 % of situations >= 6.1 m (median x1.02-x1.10, p90 x235 because the boundary case is near zero), and the v4 leave-one-house-out model's truth/prediction q95 jumps x5.4 -> x31-x37 (m9 needed at 0.15 kg/h x49; v3: 2 of 121 far situations were a WRONG Lower). Clear evidence: block",
+    "why_above": "very cold outside (indoor - outdoor 42 / 52 C vs 32 C): CONTAM worst room x0.97 / x0.94 (median; >= 6.1 m p90 x1.07-x1.08); v4 model error tail unchanged (q95 x4.3 -> x4.2)",
+    "min": 0.0005591710011074724,
+    "max": 31.811482727433827
+   },
+   "f_leak_factor": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "tighter house: CONTAM (v4 physics) 0.3 vs 0.6 lowers the worst room (x0.82 median; >= 6.1 m x0.92, higher in 7 %)",
+    "why_above": "leakier house: CONTAM 2.5 / 3.0 vs 2.0 raises it (x1.02 median, higher in 52 % of situations >= 6.1 m, p90 x1.11-x1.19). The app maps year built to 0.7-1.8, so this never fires today",
+    "min": 0.6000160684013811,
+    "max": 1.9999955826483662
+   },
+   "f_house_volume_m3": {
+    "block_lower_below": true,
+    "block_lower_above": true,
+    "why_below": "CONTAM size probe (300 situations, v4 physics, plan scaled 0.4 / 0.45x vs the v4 minimum 0.55x at the same distance): the worst room rises x1.16 / x1.10 (median, all spots); at >= 6.1 m x1.04 / x1.03, higher in 55-58 %, p90 x1.23 / x1.14. Smaller is the (mildly) unsafe direction; the v4 model coped in the probe (truth/prediction q95 x5.0 -> x4.6) but there is no training house that small",
+    "why_above": "CONTAM size probe (300 situations, v4 physics): 1.5x plan vs the v4 maximum 1.25x lowers the worst room over all spots (x0.87 median) because air changes fall, but at the spots that can be Lower (>= 6.1 m) it is mixed: median x0.98, yet higher in 42 % of situations with p90 x1.46 - as large as the open-window case we block. The v4 model's error tail barely moved (truth/prediction q95 x6.0 -> x6.2, m9 needed x7.7 -> x8.2, far below the shipped m9), so the evidence is mixed rather than unsafe; we block because a house this big (> 2,200 m3 / > 186 m of outside wall) is rare, so blocking costs almost nothing",
+    "min": 66.90141702768491,
+    "max": 2206.3569657749176
+   },
+   "f_house_n_rooms": {
+    "block_lower_below": true,
+    "block_lower_above": true,
+    "why_below": "a scan that merges rooms: with v3 (no merges in training) the leave-one-house-out model's worst-room prediction fell x0.92 (median; p10 x0.56) when rooms were merged pairwise and x0.68 (p10 x0.35) when every floor became one room (3,000 spots), and the far-spot truth/prediction q95 grew x7.2 -> x13. Fewer / bigger rooms than training is the unsafe direction (v4 trains merges down to 1 room, so this side cannot fire on v4: 0 rooms means no scan)",
+    "why_above": "a finer split than any training house: no evidence, and in the v3 leave-one-house-out test all 3 wrong Lower calls at 1 kg/h were in the held-out house with more rooms than any training house (DH-B_(2), 15 vs 13)",
+    "min": 1.0,
+    "max": 15.0
+   },
+   "f_house_height_m": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "CONTAM ceiling probe (v4 physics, 0.8x vs 0.9x): worst room x1.00 (median; >= 6.1 m x0.99, p90 x1.05); v4 model error tail x4.7 -> x4.4",
+    "why_above": "taller than any training house = a 3rd storey: not in the NIST set (a 1.35x ceiling probe gave x1.01 median, p90 x1.37, but an extra storey is not a taller ceiling)",
+    "min": 2.194300296763312,
+    "max": 5.851175385339657
+   },
+   "f_house_ext_wall_len_m": {
+    "block_lower_below": true,
+    "block_lower_above": true,
+    "why_below": "CONTAM size probe (300 situations, v4 physics, plan scaled 0.4 / 0.45x vs the v4 minimum 0.55x at the same distance): the worst room rises x1.16 / x1.10 (median, all spots); at >= 6.1 m x1.04 / x1.03, higher in 55-58 %, p90 x1.23 / x1.14. Smaller is the (mildly) unsafe direction; the v4 model coped in the probe (truth/prediction q95 x5.0 -> x4.6) but there is no training house that small",
+    "why_above": "CONTAM size probe (300 situations, v4 physics): 1.5x plan vs the v4 maximum 1.25x lowers the worst room over all spots (x0.87 median) because air changes fall, but at the spots that can be Lower (>= 6.1 m) it is mixed: median x0.98, yet higher in 42 % of situations with p90 x1.46 - as large as the open-window case we block. The v4 model's error tail barely moved (truth/prediction q95 x6.0 -> x6.2, m9 needed x7.7 -> x8.2, far below the shipped m9), so the evidence is mixed rather than unsafe; we block because a house this big (> 2,200 m3 / > 186 m of outside wall) is rare, so blocking costs almost nothing",
+    "min": 16.90494210141054,
+    "max": 186.06557268649368
+   },
+   "f_plume_room_max_ppm": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "0 is the physical lower bound",
+    "why_above": "beyond the largest outdoor CO in training; the model is monotone increasing in every plume feature, so flat trees UNDER-predict above the max. In practice these spots are Higher anyway",
+    "min": 0.0,
+    "max": 5172.5730494072495
+   },
+   "f_plume_room_mean_ppm": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "0 is the physical lower bound",
+    "why_above": "beyond the largest outdoor CO in training; the model is monotone increasing in every plume feature, so flat trees UNDER-predict above the max. In practice these spots are Higher anyway",
+    "min": 0.0,
+    "max": 2406.6573304016933
+   },
+   "f_plume_room_windward_ppm": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "0 is the physical lower bound",
+    "why_above": "beyond the largest outdoor CO in training; the model is monotone increasing in every plume feature, so flat trees UNDER-predict above the max. In practice these spots are Higher anyway",
+    "min": 0.0,
+    "max": 2704.3504910013075
+   },
+   "f_plume_room_win_ppm": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "0 is the physical lower bound",
+    "why_above": "beyond the largest outdoor CO in training; the model is monotone increasing in every plume feature, so flat trees UNDER-predict above the max. In practice these spots are Higher anyway",
+    "min": 0.0,
+    "max": 3267.0414401812486
+   },
+   "f_plume_house_max_ppm": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "less outdoor CO than anything in training means less indoor CO (monotone increasing feature): flat trees over-predict (conservative)",
+    "why_above": "beyond the largest outdoor CO in training; the model is monotone increasing in every plume feature, so flat trees UNDER-predict above the max. In practice these spots are Higher anyway",
+    "min": 7.860711540860966e-07,
+    "max": 5172.5730494072495
+   },
+   "f_plume_house_mean_ppm": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "less outdoor CO than anything in training means less indoor CO (monotone increasing feature): flat trees over-predict (conservative)",
+    "why_above": "beyond the largest outdoor CO in training; the model is monotone increasing in every plume feature, so flat trees UNDER-predict above the max. In practice these spots are Higher anyway",
+    "min": 7.390755655569703e-08,
+    "max": 382.9707757950473
+   },
+   "f_plume_house_windward_ppm": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "less outdoor CO than anything in training means less indoor CO (monotone increasing feature): flat trees over-predict (conservative)",
+    "why_above": "beyond the largest outdoor CO in training; the model is monotone increasing in every plume feature, so flat trees UNDER-predict above the max. In practice these spots are Higher anyway",
+    "min": 1.9056280906267753e-08,
+    "max": 1061.6428361084654
+   },
+   "f_plume_openwin_flux": {
+    "block_lower_below": false,
+    "block_lower_above": true,
+    "why_below": "0 is the physical lower bound",
+    "why_above": "beyond the largest outdoor CO in training; the model is monotone increasing in every plume feature, so flat trees UNDER-predict above the max. In practice these spots are Higher anyway",
+    "min": 0.0,
+    "max": 2885.714504540068
+   }
+  }
+ },
+ "hyperparameters": {
+  "max_depth": 8,
+  "learning_rate": 0.03,
+  "min_child_weight": 1,
+  "subsample": 1.0,
+  "colsample_bytree": 0.6,
+  "reg_lambda": 3.0,
+  "n_estimators": 377,
+  "tree_method": "hist",
+  "objective": "reg:squarederror"
+ },
+ "monotone_constraints": {
+  "f_gen_dist_house_m": -1,
+  "f_gen_dist_room_m": -1,
+  "f_gen_dist_open_win_m": -1,
+  "f_plume_room_max_ppm": 1,
+  "f_plume_room_mean_ppm": 1,
+  "f_plume_room_windward_ppm": 1,
+  "f_plume_room_win_ppm": 1,
+  "f_plume_house_max_ppm": 1,
+  "f_plume_house_mean_ppm": 1,
+  "f_plume_house_windward_ppm": 1,
+  "f_plume_openwin_flux": 1
+ },
+ "train_rmse_log10": 0.501807686376946,
+ "n_rows": 1152807,
+ "n_cases": 50000,
+ "houses": [
+  "DH-A_(1)_23.prj",
+  "DH-A_(2)_23.prj",
+  "DH-B_(1)_23.prj",
+  "DH-B_(2)_23.prj",
+  "DH-C_(1)_23.prj",
+  "MH-A_(1)_23.prj"
+ ],
+ "table": "/mnt/project-files/co-app/data/features/rooms_v4.parquet",
+ "table_sha256": "edfe8f2764ba72fd71e69ee96dd7539decd4cbbdb8d6838603cb4e57e53e9a2c",
+ "source_sweep_sha256": "2ec92c2cd50f492fcbb12d5dc6d0197784ea74223a7b692ddb3b3111e3de0c1a",
+ "features_code_sha1": "1c17e07fd7ec",
+ "plume_params_features": "central (plume.DEFAULTS); see source sweep manifest",
+ "xgboost_version": "3.4.1",
+ "python": "3.13.18",
+ "model_sha256_16": "e52ba5b2c7b1b249",
+ "trained_utc": "2026-12-15T16:13:23Z",
+ "command": "ship.py --table /tmp/v4work/data/rooms_v4.parquet --out /tmp/v4work/ship_v4 --cache /tmp/v4work/cache --tag v4 --decision-model xgb --decision-truth y_peak_ppm_upper --alpha70 0.001 --alpha9 0.001 --results None --r3-results /tmp/v4work/r3out/round3_results.json --range-policy /tmp/v4work/r3out/range_policy.json --version-note round 3 (v4 table: merged rooms, small houses, calm wind)",
+ "table_note": "trained from a byte-identical /tmp copy (same sha256 as table_sha256)",
+ "model_version": "3.0 (round 3, rooms_v4)",
+ "hyperparameter_check": {
+  "file": "validation/round3_v4/hp_v4.json",
+  "kept": "round-1 settings (depth 8, lr 0.03, mcw 1, colsample 0.6, lambda 3, 377 trees)",
+  "why": "best alternative (mcw 10, colsample 0.8, 500 trees) was ~1 % lower house RMSE (0.5757 vs 0.5812) on a 50 % subsample; too small to justify changing the shipped settings"
+ }
+}

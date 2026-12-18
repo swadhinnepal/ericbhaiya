@@ -1,0 +1,28 @@
+fit pair_01 houses=4 rows=840909 trees=377 136.5s
+fit pair_02 houses=4 rows=812260 trees=377 111.1s
+fit pair_03 houses=4 rows=743978 trees=377 96.2s
+fit pair_04 houses=4 rows=766434 trees=377 37.8s
+fit pair_05 houses=4 rows=891807 trees=377 12.1s
+fit pair_12 houses=4 rows=778282 trees=377 12.4s
+fit pair_13 houses=4 rows=710000 trees=377 12.3s
+fit pair_14 houses=4 rows=732456 trees=377 9.7s
+fit pair_15 houses=4 rows=857829 trees=377 11.9s
+fit pair_23 houses=4 rows=681351 trees=377 8.8s
+fit pair_24 houses=4 rows=703807 trees=377 9.0s
+fit pair_25 houses=4 rows=829180 trees=377 10.9s
+fit pair_34 houses=4 rows=635525 trees=377 9.0s
+fit pair_35 houses=4 rows=760898 trees=377 9.5s
+fit pair_45 houses=4 rows=783354 trees=377 9.6s
+fit outer_0 houses=5 rows=1013847 trees=377 15.2s
+DH-A_(1)_23.prj {'1.0': {'m9': 56.51828516263846, 'n_calib_spots': 2551, 'allowed_misses': 2}, '0.15': {'m9': 91.32100413270813, 'n_calib_spots': 384, 'allowed_misses': 0}} {'m0|1.0': 18.922624513402333, 'all|1.0': 18.922624513402333, 'm0|0.15': 10.693842872461476, 'all|0.15': 10.693842872461476} 540s
+fit outer_1 houses=5 rows=979869 trees=377 12.1s
+DH-A_(2)_23.prj {'1.0': {'m9': 61.38974526999801, 'n_calib_spots': 2501, 'allowed_misses': 2}, '0.15': {'m9': 117.70875956200626, 'n_calib_spots': 377, 'allowed_misses': 0}} {'m0|1.0': 18.922624513402333, 'all|1.0': 18.922624513402333, 'm0|0.15': 10.693842872461476, 'all|0.15': 10.693842872461476} 554s
+fit outer_2 houses=5 rows=951220 trees=377 12.7s
+DH-B_(1)_23.prj {'1.0': {'m9': 61.2466953283672, 'n_calib_spots': 2444, 'allowed_misses': 2}, '0.15': {'m9': 125.22427736625058, 'n_calib_spots': 343, 'allowed_misses': 0}} {'m0|1.0': 18.922624513402333, 'all|1.0': 18.922624513402333, 'm0|0.15': 10.693842872461476, 'all|0.15': 10.693842872461476} 568s
+fit outer_3 houses=5 rows=882938 trees=377 11.7s
+DH-B_(2)_23.prj {'1.0': {'m9': 69.25886402221616, 'n_calib_spots': 2315, 'allowed_misses': 2}, '0.15': {'m9': 139.46540305930188, 'n_calib_spots': 324, 'allowed_misses': 0}} {'m0|1.0': 18.672903022203503, 'all|1.0': 18.672903022203503, 'm0|0.15': 10.693842872461476, 'all|0.15': 10.693842872461476} 582s
+fit outer_4 houses=5 rows=905394 trees=377 14.2s
+DH-C_(1)_23.prj {'1.0': {'m9': 47.54518605181054, 'n_calib_spots': 2410, 'allowed_misses': 2}, '0.15': {'m9': 66.0224469847078, 'n_calib_spots': 350, 'allowed_misses': 0}} {'m0|1.0': 18.922624513402333, 'all|1.0': 18.922624513402333, 'm0|0.15': 10.575706308201942, 'all|0.15': 10.575706308201942} 598s
+fit outer_5 houses=5 rows=1030767 trees=377 15.4s
+MH-A_(1)_23.prj {'1.0': {'m9': 92.91990377345206, 'n_calib_spots': 2614, 'allowed_misses': 2}, '0.15': {'m9': 110.81067597521489, 'n_calib_spots': 402, 'allowed_misses': 0}} {'m0|1.0': 18.922624513402333, 'all|1.0': 18.922624513402333, 'm0|0.15': 10.693842872461476, 'all|0.15': 10.693842872461476} 616s
+done 615.9520909786224

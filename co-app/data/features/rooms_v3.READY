@@ -1,0 +1,12 @@
+rooms_v3 is ready (written 2026-12-15 12:13 UTC by the round-2 physics/data agent).
+table:   data/features/rooms_v3.parquet  533,329 rows (rooms) from 50,000 cases, 0 failed, 0 NaN
+meta:    data/features/rooms_v3.json (features, targets, feature_ranges, sha256)
+sweep:   data/sweep/sweep_v3.parquet + sweep_v3.manifest.json (code sha1 ba67eecef3cf)
+labels:  y_peak_ppm / y_mean_ppm            central plume (NIST TN 1637 fit)
+         y_peak_ppm_cautious / y_mean_ppm_cautious   cautious plume (NIST TN 1666 fit)
+         y_peak_ppm_upper / y_mean_ppm_upper         max(central, cautious) per room
+         NOTE: cautious is NOT >= central in every row (20 % of rooms are < half of central);
+         use *_upper as the upper estimate.
+features: the same 30 names/order as v2; f_temp_diff_c is now indoor - outdoor; plume features use
+         the new central constants and fixes A/B. Read model/FEATURE_SPEC.md "Changes in v3".
+groups:  base_house (leave-one-house-out). DH-B_(1) leakage corrected in v3.
